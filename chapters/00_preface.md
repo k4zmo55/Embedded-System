@@ -49,7 +49,7 @@ Kitap bu katmanları aşağıdan yukarıya kurar. Her katman bir öncekinin üze
 | <b>I — Başlarken</b> | [1. Gömülü Sistemlere Giriş ve Geliştirme Ortamı](01_introduction.md) | Kartı tanı, araçları kur, HAL'siz ilk programını yükle |
 | | [2. Datasheet ve Reference Manual Okumak](02_reading_datasheets.md) | Datasheet, reference manual, errata ve şematikte aradığını bul |
 | <b>II — Gömülü Sistemler için C</b> | [3. Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](03_data_types.md) | İkilik/onaltılık sistem, `stdint.h`, taşma, endianness |
-| | 4. Bit Düzeyinde İşlemler | SET, CLEAR, TOGGLE, CHECK; register alanlarını güvenle değiştir |
+| | [4. Bit Düzeyinde İşlemler](04_bitwise_operations.md) | SET, CLEAR, TOGGLE, CHECK; register alanlarını güvenle değiştir |
 | | 5. `volatile`, `const`, `static`, `extern` | Değişkenlerin bellekte nerede yaşadığını ve derleyicinin onlara ne yaptığını gör |
 | | 6. İşaretçiler ve Fonksiyon İşaretçileri | Adreslerle çalış, callback ve atlama tabloları yaz |
 | | 7. Struct, Union, Bit-field ve Register Haritalama | Padding'i hesapla, kendi `stm32f407xx.h` başlığını yaz |

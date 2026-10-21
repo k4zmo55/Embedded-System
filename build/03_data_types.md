@@ -369,7 +369,7 @@ printf("reg  = 0x%02" PRIX8 "\n", reg);
 | `UINT32_C(1000)` | `uint32_t`'ye uygun sabit (`<stdint.h>`) |
 | `UINT64_C(1000)` | `uint64_t`'ye uygun sabit |
 
-Register maskelerinde `1u << 3` yazmamızın sebebi buydu: `1 << 31` işaretli `int`'te taşar (tanımsız), `1u << 31` ise tanımlıdır (Bölüm 4).
+Register maskelerinde `1u << 3` yazmamızın sebebi buydu: `1 << 31` işaretli `int`'te taşar (tanımsız), `1u << 31` ise tanımlıdır ([Bölüm 4](04_bitwise_operations.md)).
 
 ---
 
@@ -883,7 +883,7 @@ int32_t sign_extend(uint32_t value, unsigned bits)
 }
 ```
 
-`(value ^ sign) - sign` hilesi: işaret biti 0 ise XOR onu 1 yapar, çıkarma geri alır (değer aynı). İşaret biti 1 ise XOR onu 0 yapar, çıkarma 2<sup>N−1</sup> çıkarır; sonuç işaretsizde sarar ve `int32_t`'ye çevrilince doğru negatif sayı olur. `bits == 32` özel durumu, `1u << 32`'nin tanımsız olmasındandır (Bölüm 4).
+`(value ^ sign) - sign` hilesi: işaret biti 0 ise XOR onu 1 yapar, çıkarma geri alır (değer aynı). İşaret biti 1 ise XOR onu 0 yapar, çıkarma 2<sup>N−1</sup> çıkarır; sonuç işaretsizde sarar ve `int32_t`'ye çevrilince doğru negatif sayı olur. `bits == 32` özel durumu, `1u << 32`'nin tanımsız olmasındandır ([Bölüm 4](04_bitwise_operations.md)).
 
 <b>Lab 3.4 — Hata bul.</b> [`bugs.c`](../code/03_data_types/lab/bugs.c)'deki üç fonksiyonun her biri yanlış sonuç veriyor. Derleyici uyarılarını ve çıktıyı oku, hataları bul.
 
@@ -1107,4 +1107,4 @@ if (~flags == 0xF0) {
 
 ---
 
-[← Bölüm 2: Datasheet ve Reference Manual Okumak](02_reading_datasheets.md) · [İçindekiler](README.md)
+[← Bölüm 2: Datasheet ve Reference Manual Okumak](02_reading_datasheets.md) · [İçindekiler](README.md) · [Bölüm 4: Bit Düzeyinde İşlemler →](04_bitwise_operations.md)

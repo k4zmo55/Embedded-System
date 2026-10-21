@@ -20,6 +20,7 @@ Gömülü yazılıma sıfırdan başlayanlar için adım adım bir rehber: göm�
 **Kısım II — Gömülü Sistemler için C**
 
 - [Bölüm 3 — Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](build/03_data_types.md)
+- [Bölüm 4 — Bit Düzeyinde İşlemler](build/04_bitwise_operations.md)
 
 ## Bu Repo Nasıl Çalışır?
 

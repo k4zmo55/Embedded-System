@@ -377,7 +377,7 @@ int main(void)
 - `^= (1u << 12)`: "Bit 12'yi tersle." 1 ise 0, 0 ise 1 olur.
 - `delay()`: İşlemciyi boş bir döngüde döndürerek bekletir. Kaba bir yöntemdir; doğrusunu Bölüm 19'da SysTick ile yapacağız.
 
-Bit işlemleri Bölüm 4'ün konusu. Şimdilik "belgede bit 3 diyorsa koddaki `1u << 3` ona karşılık gelir" demen yeterli.
+Bit işlemleri [Bölüm 4](04_bitwise_operations.md)'ün konusu. Şimdilik "belgede bit 3 diyorsa koddaki `1u << 3` ona karşılık gelir" demen yeterli.
 
 <b>`startup.c`:</b> İşlemci reset'ten çıkınca `main`'i bilmez. Flash'ın en başındaki <b>vektör tablosuna</b> bakar: ilk 4 byte stack'in başlangıç adresi, sonraki 4 byte ilk çalışacak fonksiyonun (`Reset_Handler`) adresidir.
 
@@ -526,7 +526,7 @@ arm-none-eabi-nm -n blink.elf
 arm-none-eabi-objdump -d blink.elf | grep -A7 '<main>:'
 ```
 
-Tek satırlık C kodu üç adımlı bir işlemdir: register'ı <b>oku</b> (`ldr`), bit 3'ü <b>değiştir</b> (`orr #8`), sonucu geri <b>yaz</b> (`str`). Bu read-modify-write dizisinin arasına bir kesme girerse ne olacağı, Bölüm 4 ve 17'de önemli bir mülakat konusu olarak karşına çıkacak.
+Tek satırlık C kodu üç adımlı bir işlemdir: register'ı <b>oku</b> (`ldr`), bit 3'ü <b>değiştir</b> (`orr #8`), sonucu geri <b>yaz</b> (`str`). Bu read-modify-write dizisinin arasına bir kesme girerse ne olacağı, [Bölüm 4](04_bitwise_operations.md) ve 17'de önemli bir mülakat konusu olarak karşına çıkacak.
 
 ---
 
@@ -845,7 +845,7 @@ Konuşarak yaz: "Önce saati açıyorum, çünkü STM32'de çevre birimleri saat
 - `MODER`'de pin başına 2 bit olduğunu unutup `1u << 12` yazmak.
 - `=` ile yazıp diğer pinlerin ayarlarını silmek.
 - `volatile`'ı unutmak.
-- `1 << 31` gibi işaretli kaydırma (tanımsız davranış; `1u` kullan, Bölüm 4).
+- `1 << 31` gibi işaretli kaydırma (tanımsız davranış; `1u` kullan, [Bölüm 4](04_bitwise_operations.md)).
 
 <b>Ek puan:</b> "ODR yerine BSRR kullanırsam yazma atomik olur, kesme araya girse bile başka pinleri bozmam" demek (Bölüm 16).
 
