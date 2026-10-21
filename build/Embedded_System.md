@@ -16,6 +16,10 @@
 - [Bölüm 3 — Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](#c3-bölüm-3--veri-tipleri-sayı-sistemleri-ve-bellekte-gösterim)
 - [Bölüm 4 — Bit Düzeyinde İşlemler](#c4-bölüm-4--bit-düzeyinde-i̇şlemler)
 - [Bölüm 5 — `volatile`, `const`, `static`, `extern`: Anahtar Kelimeler ve Bellek](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek)
+- [Bölüm 6 — İşaretçiler ve Fonksiyon İşaretçileri](#c6-bölüm-6--i̇şaretçiler-ve-fonksiyon-i̇şaretçileri)
+- [Bölüm 7 — Struct, Union, Bit-field ve Register Haritalama](#c7-bölüm-7--struct-union-bit-field-ve-register-haritalama)
+- [Bölüm 8 — Bellek Yönetimi: Stack, Heap ve Statik Bellek](#c8-bölüm-8--bellek-yönetimi-stack-heap-ve-statik-bellek)
+- [Bölüm 9 — Önişlemci, Makrolar ve Inline Fonksiyonlar](#c9-bölüm-9--önişlemci-makrolar-ve-inline-fonksiyonlar)
 
 <div class="page-break"></div>
 
@@ -72,10 +76,10 @@ Kitap bu katmanları aşağıdan yukarıya kurar. Her katman bir öncekinin üze
 | <b>II — Gömülü Sistemler için C</b> | [3. Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](#c3-bölüm-3--veri-tipleri-sayı-sistemleri-ve-bellekte-gösterim) | İkilik/onaltılık sistem, `stdint.h`, taşma, endianness |
 | | [4. Bit Düzeyinde İşlemler](#c4-bölüm-4--bit-düzeyinde-i̇şlemler) | SET, CLEAR, TOGGLE, CHECK; register alanlarını güvenle değiştir |
 | | [5. `volatile`, `const`, `static`, `extern`](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek) | Değişkenlerin bellekte nerede yaşadığını ve derleyicinin onlara ne yaptığını gör |
-| | 6. İşaretçiler ve Fonksiyon İşaretçileri | Adreslerle çalış, callback ve atlama tabloları yaz |
-| | 7. Struct, Union, Bit-field ve Register Haritalama | Padding'i hesapla, kendi `stm32f407xx.h` başlığını yaz |
-| | 8. Bellek Yönetimi: Stack, Heap ve Statik Bellek | Stack taşmasını ölç, memory pool yaz |
-| | 9. Önişlemci, Makrolar ve Inline Fonksiyonlar | Güvenli makrolar, X-macro, GCC öznitelikleri |
+| | [6. İşaretçiler ve Fonksiyon İşaretçileri](#c6-bölüm-6--i̇şaretçiler-ve-fonksiyon-i̇şaretçileri) | Adreslerle çalış, callback ve atlama tabloları yaz |
+| | [7. Struct, Union, Bit-field ve Register Haritalama](#c7-bölüm-7--struct-union-bit-field-ve-register-haritalama) | Padding'i hesapla, kendi `stm32f407xx.h` başlığını yaz |
+| | [8. Bellek Yönetimi: Stack, Heap ve Statik Bellek](#c8-bölüm-8--bellek-yönetimi-stack-heap-ve-statik-bellek) | Stack taşmasını ölç, memory pool yaz |
+| | [9. Önişlemci, Makrolar ve Inline Fonksiyonlar](#c9-bölüm-9--önişlemci-makrolar-ve-inline-fonksiyonlar) | Güvenli makrolar, X-macro, GCC öznitelikleri |
 | <b>III — Mimari, Derleme ve Açılış</b> | 10. ARM Cortex-M4 Mimarisi | Register'lar, MSP/PSP, modlar, istisna stack çerçevesi |
 | | 11. C Kodundan Makine Koduna: Derleme Süreci | `-E`, `-S`, `-c`, link; ELF'i `objdump` ve `readelf` ile incele |
 | | 12. Bellek Haritası, Bus Mimarisi ve Memory-Mapped I/O | Adres uzayı, bus matrisi, bit-banding |
@@ -728,7 +732,7 @@ int main(void)
 
 Şimdilik satırları şöyle oku:
 
-- `#define RCC_AHB1ENR (*(volatile uint32_t *)0x40023830u)`: "`RCC_AHB1ENR` dediğim yer, `0x40023830` adresindeki 32 bitlik değerdir." Bu satırdan sonra register'ı bir değişken gibi okuyup yazabilirsin. Neden böyle yazıldığı Bölüm 6 (işaretçiler) ve [Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek)'te (`volatile`) açıklanıyor.
+- `#define RCC_AHB1ENR (*(volatile uint32_t *)0x40023830u)`: "`RCC_AHB1ENR` dediğim yer, `0x40023830` adresindeki 32 bitlik değerdir." Bu satırdan sonra register'ı bir değişken gibi okuyup yazabilirsin. Neden böyle yazıldığı [Bölüm 6](#c6-bölüm-6--i̇şaretçiler-ve-fonksiyon-i̇şaretçileri) (işaretçiler) ve [Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek)'te (`volatile`) açıklanıyor.
 - `|= (1u << 3)`: "Bit 3'ü 1 yap, diğer bitlere dokunma." `1u << 3` sayısı `0b1000`'dir.
 - `&= ~(3u << 24)`: "Bit 25 ve 24'ü 0 yap, diğerlerine dokunma." İki adımlı bu temizle-yaz kalıbının adı <b>read-modify-write</b>'tır.
 - `^= (1u << 12)`: "Bit 12'yi tersle." 1 ise 0, 0 ise 1 olur.
@@ -1521,13 +1525,13 @@ Bu şekli bir kez anladığında `MODER`, `OTYPER`, `PUPDR`, `IDR`, `ODR`, `BSRR
 
 Reference manual birden fazla yonga ailesini anlattığı için bazen aynı çevre biriminin <b>iki ayrı bölümü</b> olur. RM0090'da RCC için iki bölüm var. Bir PDF okuyucuda `RCC_APB1ENR` diye aradığında ilk bulduğun yanlış olabilir:
 
-![pdfgrep ile RM0090'da RCC_APB1ENR araması: sayfa 184 (Bölüm 6) ve sayfa 246 (Bölüm 7)](../images/datasheet/01_pdfgrep.png)
+![pdfgrep ile RM0090'da RCC_APB1ENR araması: sayfa 184 (6. bölüm) ve sayfa 246 (7. bölüm)](../images/datasheet/01_pdfgrep.png)
 
 ```bash
 pdfgrep -n "RCC APB1 peripheral clock enable register" RM0090.pdf
 ```
 
-![RM0090: Bölüm 6 ve Bölüm 7 sayfa başlıkları ve Bölüm 7.3.13 RCC_APB1ENR register'ı; USART2EN biti işaretli](../images/datasheet/rm_two_rcc.png)
+![RM0090: 6. ve 7. bölümlerin sayfa başlıkları ve 7.3.13 RCC_APB1ENR register'ı; USART2EN biti işaretli](../images/datasheet/rm_two_rcc.png)
 
 <sub>Kaynak: RM0090 Rev 22, s. 184 (Bölüm 6.3.13) ve s. 246 (Bölüm 7.3.13)</sub>
 
@@ -1723,7 +1727,7 @@ Reference manual'da NVIC, SysTick ve SCB (System Control Block) register'ların�
 | SysTick zamanlayıcısı | `0xE000 E010` | Bölüm 19 |
 | NVIC (kesme denetleyicisi) | `0xE000 E100` | Bölüm 17 |
 | SCB (sistem kontrol bloğu: VTOR, fault register'ları...) | `0xE000 ED00` | Bölüm 14, 17, 30 |
-| MPU, FPU | `0xE000 ED90`, `0xE000 EF30` | Bölüm 8, 10 |
+| MPU, FPU | `0xE000 ED90`, `0xE000 EF30` | Bölüm 10, 30 |
 
 Bu adresler `0xE000 0000`'dan başlayan <b>Private Peripheral Bus (PPB)</b> bölgesindedir; bu bölge Cortex-M mimarisinin bir parçasıdır (Bölüm 12). Bir NXP veya Nordic yongasında da SysTick `0xE000 E010`'dadır. Arm'ın kendi belgesi olan <i>Cortex-M4 Devices Generic User Guide</i> (DUI 0553) aynı içeriği verir; PM0214 buna STM32'ye özgü ayrıntıları ekler (ör. STM32F4'te kesme önceliği için 4 bit kullanıldığı).
 
@@ -1824,7 +1828,7 @@ Bölüm 15'te 168 MHz'e çıkarken kullanacağımız 8 MHz'lik HSE'nin kaynağı
 - <b>Yer imleri (bookmarks):</b> PDF okuyucunun yan panelindeki içindekiler ağacını açık tut; RM0090'da 1741 sayfa arasında gezinmenin en hızlı yolu budur.
 - <b>Metin olarak ara:</b> Linux'ta `pdfgrep` (veya `pdftotext` + `grep`) ile bir ifadenin geçtiği bütün sayfaları bir anda listelersin ([2.4](#c2-24-reference-manualın-anatomisi)'teki görüntü).
 - <b>Revizyonu not et:</b> Kodunda bir register'ın davranışına dayanıyorsan yorumuna belgenin adını, revizyonunu ve bölümünü yaz (`/* RM0090 Rev 22, 7.3.10 */`). Bu kitaptaki kodlar böyle yazıldı.
-- <b>Kendi özetini çıkar:</b> Sık kullandığın register'ların adres, bit ve anlamlarını bir sayfalık bir tabloda topla. Bölüm 7'de bu tabloyu bir C başlık dosyasına (`stm32f407xx.h`) çevireceğiz.
+- <b>Kendi özetini çıkar:</b> Sık kullandığın register'ların adres, bit ve anlamlarını bir sayfalık bir tabloda topla. [Bölüm 7](#c7-bölüm-7--struct-union-bit-field-ve-register-haritalama)'de bu tabloyu bir C başlık dosyasına (`stm32f407xx.h`) çevireceğiz.
 
 ---
 
@@ -1946,7 +1950,7 @@ int main(void)
 Dikkat edilecek noktalar:
 
 - `FLASH_SIZE_KB` bir `uint16_t` işaretçisiyle okunuyor; çünkü belge bu alanı 16 bit olarak tanımlıyor. 32 bit okusaydın yanındaki 2 byte'ı da alırdın.
-- `UID_BASE` bir dizi gibi kullanılıyor: `UID_BASE[1]` = `0x1FFF 7A14`. İşaretçi aritmetiği Bölüm 6'da.
+- `UID_BASE` bir dizi gibi kullanılıyor: `UID_BASE[1]` = `0x1FFF 7A14`. İşaretçi aritmetiği [Bölüm 6](#c6-bölüm-6--i̇şaretçiler-ve-fonksiyon-i̇şaretçileri)'da.
 - `info` yerel bir değişken; çünkü [Bölüm 1](#c1-bölüm-1--gömülü-sistemlere-giriş-ve-geliştirme-ortamı)'in en küçük startup kodu global değişkenleri hazırlamıyor.
 - Saat açıldıktan sonraki geri okuma, [2.9](#c2-29-errata-okumak)'daki errata maddesinin uygulamasıdır.
 
@@ -1991,7 +1995,7 @@ Beklenen: <b>yeşil</b> (DEV_ID = 0x413) ve <b>turuncu</b> (1024 KB) LED yanık,
 10. `|=` önce register'ı okur; o an kurulu olan bütün bekleyen bitler 1 olarak geri yazılır ve hepsi temizlenir. Diğer hatların kesmeleri kaybolur.
 11. RCC'de saat biti yazıldıktan sonra çevre biriminin etkin olması 2 AHB çevrimi (APB'de 1 + ön bölücü) sürebilir; bu sürede yapılan yazmalar kaybolabilir. Çözümler: `DSB`, n tane `NOP`, aynı RCC register'ını bir kez okumak.
 12. SB lehim köprüsüdür (solder bridge); lehimle kapatılan/açılan bağlantı. "Not Fitted" parçanın kartta takılı olmadığını gösterir.
-13. Sayfa başlığına bakarak: "Reset and clock control for STM32F405xx/07xx and STM32F415xx/17xx" yazan Bölüm 7 bizimkidir; Bölüm 6 F42x/43x içindir.
+13. Sayfa başlığına bakarak: "Reset and clock control for STM32F405xx/07xx and STM32F415xx/17xx" yazan 7. bölüm bizimkidir; 6. bölüm F42x/43x içindir.
 
 ---
 
@@ -2451,7 +2455,7 @@ Bir mimaride C tiplerinin boyutlarını o mimarinin <b>ABI</b>'si (Application B
 
 <sub>Kaynak: Arm IHI 0042 AAPCS32 (Procedure Call Standard for the Arm Architecture), 2024Q3, Bölüm 5.1 "Fundamental Data Types", s. 13</sub>
 
-Tablo makine tiplerini verir: word 4 byte ve 4 byte hizalı, işaretçiler 4 byte. "Bit 0 of a code pointer indicates the target instruction set type (0 Arm, 1 Thumb)" notu, [1.8](#c1-18-derle-yükle-çalıştır)'de vektör tablosunda gördüğümüz <b>+1 Thumb bitinin</b> kaynağıdır. C tiplerinin bu makine tiplerine eşlenmesi ise Bölüm 8'deki tablodadır:
+Tablo makine tiplerini verir: word 4 byte ve 4 byte hizalı, işaretçiler 4 byte. "Bit 0 of a code pointer indicates the target instruction set type (0 Arm, 1 Thumb)" notu, [1.8](#c1-18-derle-yükle-çalıştır)'de vektör tablosunda gördüğümüz <b>+1 Thumb bitinin</b> kaynağıdır. C tiplerinin bu makine tiplerine eşlenmesi ise belgenin 8. bölümündeki tablodadır:
 
 ![AAPCS32 Bölüm 8.1.1: C tiplerinin Arm makine tiplerine eşlenmesi; char satırı ve long satırları işaretli](../images/types/aapcs_c_types.png)
 
@@ -2469,7 +2473,7 @@ Belgeyi doğrulamanın en kesin yolu derleyiciye sormaktır. GCC, hedef için ta
 echo | arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -dM -E - | grep -E "__SIZEOF_|__CHAR_UNSIGNED__|__INT32_TYPE__"
 ```
 
-Bu yöntem kartı hiç bağlamadan, sadece derleyiciyle doğruluk kontrolü yapmanı sağlar. Bölüm 7'de aynı amaçla `_Static_assert` kullanacağız.
+Bu yöntem kartı hiç bağlamadan, sadece derleyiciyle doğruluk kontrolü yapmanı sağlar. [Bölüm 7](#c7-bölüm-7--struct-union-bit-field-ve-register-haritalama)'de aynı amaçla `_Static_assert` kullanacağız.
 
 ### <a name="c3-charın-işareti"></a>`char`'ın işareti
 
@@ -2506,7 +2510,7 @@ Gömülü yazılımda bir değişkenin boyutu çoğu zaman donanım tarafından 
 | Tam genişlik (exact-width) | `uint8_t`, `int16_t`, `uint32_t`, `int64_t` | Tam olarak n bit | Register'lar, protokol alanları, bellek düzeninin önemli olduğu her yer |
 | En az (least) | `uint_least16_t` | En az n bit, en küçük tip | Tam genişliğin bulunmadığı egzotik mimariler |
 | Hızlı (fast) | `uint_fast8_t` | En az n bit, en hızlı tip | Döngü sayaçları, yerel hesaplar |
-| İşaretçi boyutunda | `uintptr_t`, `intptr_t` | Bir adresi tutabilecek tamsayı | Adresle aritmetik (Bölüm 6) |
+| İşaretçi boyutunda | `uintptr_t`, `intptr_t` | Bir adresi tutabilecek tamsayı | Adresle aritmetik ([Bölüm 6](#c6-bölüm-6--i̇şaretçiler-ve-fonksiyon-i̇şaretçileri)) |
 | En büyük | `uintmax_t` | En geniş tamsayı | Nadiren |
 
 Cortex-M4'te `uint_fast8_t` ve `uint_fast16_t` aslında 32 bittir ([3.5](#c3-35-cnin-tamsayı-tipleri-ve-boyutları)'teki derleyici çıktısı: `__INT_FAST8_TYPE__ int`). Çünkü 32 bitlik bir işlemci 8 bitlik değişkenle hesap yaparken sonucu her adımda 8 bite kırpmak için fazladan komut harcar. Sadece bir döngü sayacı için `uint8_t` yerine `uint32_t` (veya `uint_fast8_t`) kullanmak hem daha hızlı hem de [Lab 3.4](#c3-315-uygulamalı-lab-ve-kodlama-soruları)'teki tuzaktan uzak tutar.
@@ -2717,7 +2721,7 @@ make endian_arm.lst
 Yani taşınabilir C yazmak performanstan feda etmek anlamına gelmiyor. (Doğrudan komutu istersen GCC'nin `__builtin_bswap32()` fonksiyonu da aynı `REV`'e derlenir.)
 
 > [!WARNING]
-> Bir byte tamponunu doğrudan `uint32_t *`'a çevirip okumak (`*(uint32_t *)&buf[1]`) cazip gelir ama iki sorunu vardır: adres 4'ün katı değilse <b>hizasız erişim</b> olur (Cortex-M4'te bazı komutlarda fault, Bölüm 7) ve C'nin <b>strict aliasing</b> kuralını çiğner (Bölüm 6). `load_be32` gibi byte byte okuyan fonksiyonlar veya `memcpy` kullan.
+> Bir byte tamponunu doğrudan `uint32_t *`'a çevirip okumak (`*(uint32_t *)&buf[1]`) cazip gelir ama iki sorunu vardır: adres 4'ün katı değilse <b>hizasız erişim</b> olur (Cortex-M4'te bazı komutlarda fault, [Bölüm 7](#c7-bölüm-7--struct-union-bit-field-ve-register-haritalama)) ve C'nin <b>strict aliasing</b> kuralını çiğner ([Bölüm 6](#c6-bölüm-6--i̇şaretçiler-ve-fonksiyon-i̇şaretçileri)). `load_be32` gibi byte byte okuyan fonksiyonlar veya `memcpy` kullan.
 
 ---
 
@@ -2910,7 +2914,7 @@ Belleğin herhangi bir bölgesini `xxd` biçiminde döken bir `hexdump()` fonksi
  ofset 8 byte, onaltılık        ASCII (yazdırılamayanlar '.')
 ```
 
-- Girdi `const void *data, size_t len`: herhangi bir tipin adresi verilebilsin (`void *` Bölüm 6'da).
+- Girdi `const void *data, size_t len`: herhangi bir tipin adresi verilebilsin (`void *` [Bölüm 6](#c6-bölüm-6--i̇şaretçiler-ve-fonksiyon-i̇şaretçileri)'da).
 - İçeride `const uint8_t *`'a çevir ve byte byte oku. Byte byte okumak her zaman güvenlidir: `uint8_t` (char tipleri) her nesneyi okumaya izinlidir.
 - Son satır 8 byte'tan kısaysa onaltılık sütunu boşlukla doldur ki ASCII sütunu hizalı kalsın.
 
@@ -2963,7 +2967,7 @@ make run
 - `0x12345678` → `78 56 34 12`: little-endian.
 - `int16_t -2` → `fe ff`: `0xFFFE`, ikiye tümleyen.
 - `1.0f` → `00 00 80 3f` (`0x3F80 0000`), `0.1f` → `cd cc cc 3d` (`0x3DCC CCCD`): [3.10](#c3-310-kayan-nokta-ve-sabit-nokta-sayılar)'daki desenler.
-- `"STM32F4"` 8 byte'tır: sondaki `00` dizginin bitiş işaretidir (Bölüm 6).
+- `"STM32F4"` 8 byte'tır: sondaki `00` dizginin bitiş işaretidir ([Bölüm 6](#c6-bölüm-6--i̇şaretçiler-ve-fonksiyon-i̇şaretçileri)).
 
 <b>Genişletme:</b> `hexdump()`'a bir başlangıç adresi parametresi ekle ve ofset yerine gerçek adresi yazdır (`0x2000 0000:` gibi). Bölüm 23'te kartın RAM'ini bu biçimde dökeceğiz.
 
@@ -3253,7 +3257,7 @@ if (~flags == 0xF0) {
 
 <b>İdeal cevap:</b> Değer 31 536 000'dir ve 32 bitlik `int`'e sığar, ama 16 bitlik `int`'li bir platformda taşar (tanımsız davranış). Taşınabilir yazım: `#define SECONDS_PER_YEAR (60UL * 60UL * 24UL * 365UL)`; `UL` ile hesap en az 32 bitlik `unsigned long`'da yapılır. Aynı tuzağın 32 bitte gerçekleşen hali: 30 günün milisaniyesi (`1000 * 60 * 60 * 24 * 30`) `INT_MAX`'ı aşar ([Lab 3.4](#c3-315-uygulamalı-lab-ve-kodlama-soruları)).
 
-<b>Mülakatçı neyi ölçüyor?</b> Sabitlerin tipini ve önişlemcinin sadece metin değiştirdiğini bilmeni (makrolar Bölüm 9'da).
+<b>Mülakatçı neyi ölçüyor?</b> Sabitlerin tipini ve önişlemcinin sadece metin değiştirdiğini bilmeni (makrolar [Bölüm 9](#c9-bölüm-9--önişlemci-makrolar-ve-inline-fonksiyonlar)'da).
 
 ---
 
@@ -3485,11 +3489,11 @@ Aynı kalıpları her seferinde elle yazmak hem yorucu hem hataya açıktır. Bu
     ((reg) = ((reg) & ~(msk)) | FIELD_PREP((value), (msk), (pos)))
 ```
 
-Makrolardaki her argümanın parantez içinde olduğuna dikkat et: `BIT(n + 1)` yazıldığında `1u << (n + 1)` açılır, `1u << n + 1` değil. Makro yazmanın kuralları ve tuzakları Bölüm 9'da. Aynı işlemleri tip denetimli `static inline` fonksiyonlarla da yazabilirsin; ikisinin karşılaştırması da orada.
+Makrolardaki her argümanın parantez içinde olduğuna dikkat et: `BIT(n + 1)` yazıldığında `1u << (n + 1)` açılır, `1u << n + 1` değil. Makro yazmanın kuralları ve tuzakları [Bölüm 9](#c9-bölüm-9--önişlemci-makrolar-ve-inline-fonksiyonlar)'da. Aynı işlemleri tip denetimli `static inline` fonksiyonlarla da yazabilirsin; ikisinin karşılaştırması da orada.
 
 ### <a name="c4-cmsis-adlandırması-_pos-ve-_msk"></a>CMSIS adlandırması: `_Pos` ve `_Msk`
 
-Arm'ın CMSIS standardı ve ST'nin aygıt başlıkları her alan için iki sabit tanımlar. Kitap boyunca aynı adlandırmayı kullanacağız (kendi `stm32f407xx.h` başlığımız Bölüm 7'de):
+Arm'ın CMSIS standardı ve ST'nin aygıt başlıkları her alan için iki sabit tanımlar. Kitap boyunca aynı adlandırmayı kullanacağız (kendi `stm32f407xx.h` başlığımız [Bölüm 7](#c7-bölüm-7--struct-union-bit-field-ve-register-haritalama)'de):
 
 ```c
 #define RCC_PLLCFGR_PLLN_Pos    6u                               /* en düşük bit  */
@@ -3842,7 +3846,7 @@ static const struct field pllcfgr_fields[] = {
 };
 ```
 
-`GPIOx_MODER` gibi her pin için aynı alanın tekrarlandığı register'lar için `repeat` alanı kullanılır: 16 pin × 2 bit. (`struct` ve diziler Bölüm 6 ve 7'de ayrıntılı anlatılıyor; burada sadece veri tutmak için kullanılıyorlar.)
+`GPIOx_MODER` gibi her pin için aynı alanın tekrarlandığı register'lar için `repeat` alanı kullanılır: 16 pin × 2 bit. (`struct` ve diziler [Bölüm 6](#c6-bölüm-6--i̇şaretçiler-ve-fonksiyon-i̇şaretçileri) ve 7'de ayrıntılı anlatılıyor; burada sadece veri tutmak için kullanılıyorlar.)
 
 ### <a name="c4-kod"></a>Kod
 
@@ -4108,7 +4112,7 @@ Ama kullanmam: `a` ve `b` aynı bellek konumunu gösteriyorsa (ör. `swap(&x, &x
 
 <b>S9. Register erişimi için bit-field struct mı kullanırsın, maske makroları mı?</b>
 
-<b>İdeal cevap:</b> Maske makroları. Bit-field'ların bellekteki sırası, hizalaması ve erişim genişliği C standardında derleyiciye bırakılmıştır; derleyiciden derleyiciye değişebilir. Ayrıca her bit-field ataması derleyicinin ürettiği bir oku-değiştir-yaz'dır ve birden fazla alanı tek yazmada değiştirmek (bazı register'lar bunu gerektirir) mümkün olmaz. CMSIS ve ST başlıkları da bu yüzden struct + `_Pos`/`_Msk` makrosu kullanır. Bit-field'ları sadece taşınabilirliğin önemli olmadığı, yazılım içi veri yapılarında kullanırım (ayrıntısı Bölüm 7).
+<b>İdeal cevap:</b> Maske makroları. Bit-field'ların bellekteki sırası, hizalaması ve erişim genişliği C standardında derleyiciye bırakılmıştır; derleyiciden derleyiciye değişebilir. Ayrıca her bit-field ataması derleyicinin ürettiği bir oku-değiştir-yaz'dır ve birden fazla alanı tek yazmada değiştirmek (bazı register'lar bunu gerektirir) mümkün olmaz. CMSIS ve ST başlıkları da bu yüzden struct + `_Pos`/`_Msk` makrosu kullanır. Bit-field'ları sadece taşınabilirliğin önemli olmadığı, yazılım içi veri yapılarında kullanırım (ayrıntısı [Bölüm 7](#c7-bölüm-7--struct-union-bit-field-ve-register-haritalama)).
 
 ---
 
@@ -4191,7 +4195,7 @@ Masaüstü programlarında değişkenlerin nerede durduğu pek düşünülmez. M
 | `.data` | İlk değeri sıfırdan farklı global ve `static` değişkenler | RAM'de çalışır, ilk değerleri Flash'ta saklanır | `uint32_t boot_count = 7;` |
 | `.bss` | İlk değeri olmayan veya 0 olan global ve `static` değişkenler | RAM, açılışta sıfırlanır | `uint32_t error_count;` |
 | stack | Fonksiyonların yerel değişkenleri, dönüş adresleri | RAM'in sonundan aşağı büyür | `uint32_t local[4];` |
-| heap | `malloc` ile ayrılan bellek | RAM (varsa) | Bölüm 8 |
+| heap | `malloc` ile ayrılan bellek | RAM (varsa) | [Bölüm 8](#c8-bölüm-8--bellek-yönetimi-stack-heap-ve-statik-bellek) |
 
 Teori yerine doğrudan bakalım. [`sections.c`](../code/05_keywords/sections/sections.c) farklı türde değişkenler tanımlıyor:
 
@@ -4386,7 +4390,7 @@ Bir de daha nadir bir kullanım: `setjmp`/`longjmp` arasında değeri korunması
 |---|---|
 | `0x40020C14u` | Register'ın adresi, işaretsiz bir tamsayı |
 | `(volatile uint32_t *)` | Bu sayıyı "volatile uint32_t'ye işaretçi" tipine çevir |
-| `*( ... )` | O adresteki değeri al: okunabilir ve yazılabilir bir nesne (Bölüm 6) |
+| `*( ... )` | O adresteki değeri al: okunabilir ve yazılabilir bir nesne ([Bölüm 6](#c6-bölüm-6--i̇şaretçiler-ve-fonksiyon-i̇şaretçileri)) |
 
 ### <a name="c5-volatile-atomiklik-sağlamaz"></a>`volatile` atomiklik sağlamaz
 
@@ -4471,7 +4475,7 @@ while ((*USART2_SR & (1u << 7)) == 0u) { }   /* TXE'yi bekle: her turda okunur *
 *USART2_SR = 0;                              /* derleme hatası: salt okunur */
 ```
 
-[5.2](#c5-52-volatile-derleyiciye-bu-değer-senin-bilmediğin-yollarla-değişir-demek)'teki C11 örneği de aynı fikirdir: `extern const volatile int real_time_clock;`. CMSIS başlıkları bunun için `__I` (`volatile const`), `__O` (`volatile`, sadece yazılır), `__IO` (`volatile`) makrolarını tanımlar; Bölüm 7'de kendi başlığımızda kullanacağız.
+[5.2](#c5-52-volatile-derleyiciye-bu-değer-senin-bilmediğin-yollarla-değişir-demek)'teki C11 örneği de aynı fikirdir: `extern const volatile int real_time_clock;`. CMSIS başlıkları bunun için `__I` (`volatile const`), `__O` (`volatile`, sadece yazılır), `__IO` (`volatile`) makrolarını tanımlar; [Bölüm 7](#c7-bölüm-7--struct-union-bit-field-ve-register-haritalama)'de kendi başlığımızda kullanacağız.
 
 ### <a name="c5-const-cde-sabit-ifade-değildir"></a>`const` C'de "sabit ifade" değildir
 
@@ -4635,8 +4639,8 @@ Bütün kombinasyonlar tek tabloda:
 | Anahtar kelime | Anlamı | Gömülüde |
 |---|---|---|
 | `register` | "Bu değişkeni register'da tut" önerisi; adresi alınamaz | Modern derleyiciler yok sayar; kullanma (C++17'de kaldırıldı) |
-| `restrict` (C99) | Bu işaretçinin gösterdiği belleğe başka bir işaretçiden erişilmeyecek sözü | DSP ve `memcpy` gibi fonksiyonlarda derleyicinin daha agresif optimize etmesini sağlar. Söz tutulmazsa tanımsız davranış. `memcpy`'nin parametreleri `restrict`'tir; çakışan bölgeler için `memmove` gerekir (Bölüm 6). |
-| `inline` (C99) | Fonksiyonun çağrı yerine gömülmesi önerisi | Başlıklarda `static inline` olarak kullanılır; makrolara tip denetimli alternatif (Bölüm 9) |
+| `restrict` (C99) | Bu işaretçinin gösterdiği belleğe başka bir işaretçiden erişilmeyecek sözü | DSP ve `memcpy` gibi fonksiyonlarda derleyicinin daha agresif optimize etmesini sağlar. Söz tutulmazsa tanımsız davranış. `memcpy`'nin parametreleri `restrict`'tir; çakışan bölgeler için `memmove` gerekir ([Bölüm 6](#c6-bölüm-6--i̇şaretçiler-ve-fonksiyon-i̇şaretçileri)). |
+| `inline` (C99) | Fonksiyonun çağrı yerine gömülmesi önerisi | Başlıklarda `static inline` olarak kullanılır; makrolara tip denetimli alternatif ([Bölüm 9](#c9-bölüm-9--önişlemci-makrolar-ve-inline-fonksiyonlar)) |
 | `_Atomic` (C11) | Atomik nesne: işlemleri kesintisiz yapılır | Cortex-M3/M4'te 32 bitlik işlemler `LDREX/STREX` ile yapılır; 64 bit ve Cortex-M0'da kütüphane çağrısı gerekir. `<stdatomic.h>`. Bölüm 32. |
 
 ---
@@ -4701,7 +4705,7 @@ SysTick, Cortex-M çekirdeğinin içindeki 24 bitlik, aşağı sayan bir zamanla
 
 N saat çevriminde bir kesme için `RELOAD = N − 1`. Reset sonrası işlemci 16 MHz HSI ile çalıştığı için 1 ms = 16 000 çevrim, `RELOAD = 15 999`.
 
-Kesme fonksiyonunun adı `SysTick_Handler`'dır; startup kodundaki vektör tablosunun 15. girişi bu adı gösterir. Startup'ta bu ad `weak` olarak `Default_Handler`'a bağlı; bizim yazdığımız aynı adlı fonksiyon onun yerini alır (Bölüm 9 ve 14).
+Kesme fonksiyonunun adı `SysTick_Handler`'dır; startup kodundaki vektör tablosunun 15. girişi bu adı gösterir. Startup'ta bu ad `weak` olarak `Default_Handler`'a bağlı; bizim yazdığımız aynı adlı fonksiyon onun yerini alır ([Bölüm 9](#c9-bölüm-9--önişlemci-makrolar-ve-inline-fonksiyonlar) ve 14).
 
 ### <a name="c5-kod"></a>Kod
 
@@ -5091,4 +5095,3642 @@ Sayaç 32 bit ve hizalı olduğu için okuma atomik; ISR'ın `++`'ı ana kod tar
 - Interrupt (Memfault), ["From Zero to main(): Demystifying Firmware Linker Scripts"](https://interrupt.memfault.com/blog/how-to-write-linker-scripts-for-firmware) (`.data`/`.bss` yerleşimi).
 - Peter van der Linden, <i>Expert C Programming</i>, Bölüm 3 ("Unscrambling Declarations in C": `const`/`volatile` okuma kuralı).
 - Joseph Yiu, <i>The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors</i>, 3. baskı. Bölüm 5.7 (exclusive erişim), Bölüm 9.5 (SysTick).
+
+
+<div class="page-break"></div>
+
+# <a name="c6-bölüm-6--i̇şaretçiler-ve-fonksiyon-i̇şaretçileri"></a>Bölüm 6 — İşaretçiler ve Fonksiyon İşaretçileri
+
+> <b>Bu bölümde:</b>
+> - Adres, işaretçi, `*` ve `&` kavramlarını bellek şemasıyla öğrenecek, işaretçi aritmetiğinin neden tip boyutuna göre ilerlediğini C standardından okuyacaksın.
+> - Dizi ile işaretçinin ilişkisini, bir dizinin fonksiyona geçerken neden işaretçiye dönüştüğünü ve bunun `sizeof` tuzağını göreceksin.
+> - Mülakatların bir numaralı canlı kodlama sorularını (`strlen`, `strcpy`, `memcpy`, `memset`, `memmove`) yazacak, derleyicinin kendi `memset`'ini nasıl sonsuz özyinelemeye çevirdiğini gerçek Cortex-M4 koduyla göreceksin.
+> - `const` işaretçi kombinasyonlarını, işaretçinin işaretçisini ve `void *` ile genel fonksiyonları öğreneceksin.
+> - Reference manual'dan bir register adresini okuyup işaretçiyle eriştiğin kodu yazacak, adrese ofset eklerken yapılan klasik hatayı assembly'de yakalayacaksın.
+> - Fonksiyon işaretçileriyle callback, atlama tablosu ve durum makinesi kuracak; vektör tablosunun aslında bir fonksiyon işaretçisi dizisi olduğunu göreceksin.
+> - NULL, sarkan, başıboş ve hizasız işaretçileri; strict aliasing kuralını ve STM32F4'te NULL'a erişmenin neden hata vermediğini öğreneceksin.
+> - Fonksiyon işaretçisi tablosuyla çalışan, bilgisayarda ve kartta aynı kodla derlenen bir komut yorumlayıcı yazacaksın.
+>
+> <b>Ön koşul:</b> [Bölüm 3](#c3-bölüm-3--veri-tipleri-sayı-sistemleri-ve-bellekte-gösterim) — tip boyutları ve endianness, [Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek) — `volatile`, `const` ve bellek bölümleri.
+
+---
+
+## <a name="c6-61-adres-i̇şaretçi--ve-"></a>6.1 Adres, İşaretçi, `*` ve `&`
+
+Bellek, her byte'ının bir numarası (<b>adresi</b>) olan uzun bir dizidir. STM32F407'de SRAM `0x2000 0000`'dan, Flash `0x0800 0000`'dan başlar; çevre birimlerinin register'ları da `0x4000 0000` civarında birer adrestir ([2.6](#c2-26-register-haritası-ve-adres-hesabı)). <b>İşaretçi</b> (pointer), değeri bir adres olan değişkendir.
+
+```c
+int  x = 10;
+int *p = &x;        /* p: "int'e işaretçi", değeri x'in adresi */
+```
+
+Bu iki satırdan sonra RAM'in görünüşü (adresler örnek):
+
+```text
+Adres          İçerik          Anlamı
+0x2000 0100    0x0000 000A     x        (10)
+0x2000 0104    0x2000 0100     p        (x'in adresi)
+```
+
+İki operatör var ve birbirinin tersidir:
+
+| İfade | Okunuşu | Değeri (yukarıdaki örnekte) |
+|---|---|---|
+| `&x` | x'in adresi | `0x2000 0100` |
+| `p` | p'nin değeri | `0x2000 0100` |
+| `*p` | p'nin gösterdiği nesne | `10`; `*p = 20` yazınca `x` 20 olur |
+| `&p` | p'nin kendi adresi | `0x2000 0104` |
+
+`*` iki farklı yerde görünür: bildirimde (`int *p`) "p bir işaretçidir" demektir, ifadede (`*p = 20`) "p'nin gösterdiği yere eriş" demektir. Bildirimi şöyle okumak kolaylaştırır: "`*p` bir `int`'tir".
+
+C'de fonksiyon argümanları <b>her zaman değerle</b> (by value) geçer. Bir fonksiyonun çağıranın değişkenini değiştirebilmesinin tek yolu, o değişkenin adresini almasıdır:
+
+```c
+static void set_to_42(int *p)
+{
+    *p = 42;                 /* p'nin gösterdiği yere yaz */
+}
+
+set_to_42(&x);               /* x artık 42 */
+```
+
+[`basics.c`](../code/06_pointers/basics.c) bunları ve sonraki başlıkların konularını sırayla deniyor. Adresler her çalıştırmada ve her platformda farklı olduğundan program adreslerin kendisini değil, <b>farklarını</b> yazdırıyor:
+
+![basics programının çıktısı: işaretçiyle değer değiştirme, p + 1'in tipe göre kaç byte ilerlediği, dizi ve işaretçi eşdeğerliği ve *p++ ile (*p)++ farkı](../images/pointers/01_basics.png)
+
+```bash
+cd ~/Embedded_System/code/06_pointers
+make basics
+./basics
+```
+
+### <a name="c6-i̇şaretçinin-boyutu"></a>İşaretçinin boyutu
+
+Bir işaretçi, gösterdiği tip ne olursa olsun bir adres tutar; boyutu da adres genişliğidir. Cortex-M4 32 bitlik bir işlemcidir: `char *`, `uint32_t *`, `double *`, bir yapıya veya fonksiyona işaretçi, hepsi <b>4 byte</b>'tır (`__SIZEOF_POINTER__ = 4`, [3.5](#c3-35-cnin-tamsayı-tipleri-ve-boyutları)). Bilgisayardaki 64 bitlik programda 8 byte'tır; yukarıdaki çıktıda `sizeof(q) = 8` bu yüzden. Bir işaretçiyi tamsayı olarak saklamak gerekiyorsa `uint32_t` değil `uintptr_t` kullan: her platformda işaretçiye yetecek genişliktedir.
+
+> [!NOTE]
+> Terminal görüntülerindeki host programları gerçekten derlenip çalıştırıldı. Görüntüdeki `sizeof(q) = 8` 64 bitlik bilgisayara aittir; aynı kod kartta 4 verir. Kitap boyunca platforma bağlı bir değer görürsen yanında ARM'daki karşılığı da yazılıdır.
+
+---
+
+## <a name="c6-62-adres-aritmetiği-ve-diziler"></a>6.2 Adres Aritmetiği ve Diziler
+
+Bir işaretçiye 1 eklemek adresi 1 byte değil, <b>gösterilen tipin boyutu kadar</b> ilerletir. `basics` çıktısının ikinci kısmı bunu gösteriyor: `char *` 1, `uint16_t *` 2, `uint32_t *` 4, `double *` 8, 8 byte'lık bir yapıya işaretçi 8 byte ilerliyor. Yani `p + n` adresi şudur:
+
+```text
+(char *)p + n * sizeof(*p)
+```
+
+Kural C standardında şöyle yazılı:
+
+![C11 6.5.6 paragraf 8-9: işaretçiye tamsayı eklemek, dizinin bir ötesi ve ptrdiff_t](../images/pointers/c11_pointer_arith.png)
+
+<sub>Kaynak: ISO/IEC 9899:201x (C11) taslağı N1570, §6.5.6 paragraf 8–9, s. 93</sub>
+
+① `P` dizinin i. elemanını gösteriyorsa `P + N` i+n. elemanı, `P - N` i−n. elemanı gösterir. Birim byte değil, <b>eleman</b>dır.
+
+② Dizinin son elemanından <b>bir sonrası</b>nı gösteren işaretçi geçerlidir (döngü sınırı olarak karşılaştırmak için), ama `*` ile okunamaz. Dizinin dışına daha fazla çıkmak tanımsız davranıştır; adres sadece hesaplansa bile.
+
+③ İki işaretçinin farkı, aradaki <b>eleman sayısıdır</b> ve tipi `ptrdiff_t`'dir (işaretli). `basics`'teki `end - q = 5 eleman = 20 byte` satırı bunu gösteriyor. İki işaretçi aynı dizinin içini göstermiyorsa farkları tanımsızdır.
+
+### <a name="c6-dizinin-adı-bir-işaretçiye-dönüşür"></a>Dizinin adı bir işaretçiye dönüşür
+
+Bir dizinin adı, neredeyse her ifadede dizinin <b>ilk elemanının adresine</b> dönüşür. Köşeli parantez de aslında işaretçi aritmetiğinin kısaltmasıdır:
+
+![C11 6.3.2.1 paragraf 3 (dizi ifadesinin işaretçiye dönüşmesi) ve 6.5.2.1 paragraf 2 (E1[E2], *((E1)+(E2)) ile özdeştir)](../images/pointers/c11_arrays.png)
+
+<sub>Kaynak: ISO/IEC 9899:201x (C11) taslağı N1570, §6.3.2.1 paragraf 3, s. 54 ve §6.5.2.1 paragraf 2, s. 80</sub>
+
+① `sizeof`, `&` ve dizi ilklendiren metin sabiti dışında, "T dizisi" tipindeki her ifade "T'ye işaretçi"ye çevrilir ve ilk elemanı gösterir. Buna dizinin <b>bozunması</b> (array decay) denir.
+
+② `E1[E2]`, `*((E1) + (E2))` ile <b>özdeştir</b>. Bu yüzden `a[2]`, `*(a + 2)`, `q[2]` ve `*(q + 2)` aynı şeydir. Toplama değişmeli olduğu için `2[a]` da geçerlidir (çıktıda görüyorsun); bunu kodda değil, sadece mülakatta kullan.
+
+Dizi ile işaretçi aynı şey <b>değildir</b>. Farkları:
+
+| | `int a[5];` | `int *q = a;` |
+|---|---|---|
+| Bellekte ne var? | 5 tane `int` (20 byte) | Bir adres (ARM'da 4 byte) |
+| `sizeof` | 20 | 4 (bilgisayarda 8) |
+| Atanabilir mi? | Hayır: `a = q;` derlenmez | Evet: `q = &a[2];` |
+| `&` sonucu | `&a`: "5 int'lik diziye işaretçi" (`int (*)[5]`) | `&q`: "int işaretçisine işaretçi" (`int **`) |
+
+Eleman sayısını bulmanın klasik yolu `sizeof(a) / sizeof(a[0])`'dır. Bu sadece dizinin <b>kendisi</b> görünürken çalışır.
+
+### <a name="c6-fonksiyon-parametresindeki-dizi"></a>Fonksiyon parametresindeki dizi
+
+Bir fonksiyon parametresini dizi gibi yazsan da derleyici onu işaretçi olarak okur. `void print_size(int arr[10])` aslında `void print_size(int *arr)`'dır; `10` hiçbir şey ifade etmez:
+
+![decay programı: GCC sizeof on array function parameter uyarısı veriyor; main içinde sizeof 40, fonksiyon içinde 8](../images/pointers/02_decay.png)
+
+```bash
+make decay
+./decay
+```
+
+GCC bunu `-Wall` ile yakalıyor. Fonksiyon içindeki `sizeof(arr)` işaretçinin boyutudur: kartta 4, bilgisayarda 8. Bu yüzden C'de dizi alan her fonksiyon <b>uzunluğu ayrı bir parametre</b> olarak alır: `memcpy(dst, src, n)`, `sum(const int *arr, size_t n)`. Gömülü kodda en sık görülen taşma hatalarından biri, uzunluk yerine `sizeof(parametre)` kullanmaktır ([Lab 6.5](#c6-614-uygulamalı-lab-ve-kodlama-soruları)).
+
+### <a name="c6-p-p-ve-p"></a>`*p++`, `(*p)++` ve `*++p`
+
+Bu ifadeler sürücü kodunda (tampon doldururken, metin işlerken) sürekli geçer. Son ek `++`, `*`'dan önce bağlanır ama değeri <b>artırmadan önceki</b> değerdir:
+
+| İfade | Ne yapar? | `basics` çıktısında |
+|---|---|---|
+| `v = *p++` | `*p`'yi oku, sonra `p`'yi ilerlet | `v = 10`, `q` artık `a[1]`'de |
+| `(*p)++` | Gösterilen değeri artır, `p` yerinde | `a[1]` 20'den 21'e |
+| `v = *++p` | Önce `p`'yi ilerlet, sonra oku | `v = 30`, `q` artık `a[2]`'de |
+| `++*p` | Gösterilen değeri artır, yeni değeri ver | ([Lab 6.1](#c6-614-uygulamalı-lab-ve-kodlama-soruları)) |
+
+---
+
+## <a name="c6-63-dizgiler-ve-kendi-string-fonksiyonlarımız"></a>6.3 Dizgiler ve Kendi String Fonksiyonlarımız
+
+C'de metin (string), sonu `'\0'` (değeri 0 olan byte) ile işaretlenmiş bir `char` dizisidir. `"LED"` metni bellekte 4 byte kaplar: `'L' 'E' 'D' '\0'`. Uzunluk bilgisi hiçbir yerde saklanmaz; onu bulmanın tek yolu `'\0'`'a kadar saymaktır.
+
+İki bildirim çok benzer görünür ama bellekte bambaşkadır ([5.4](#c5-54-const-salt-okunur)):
+
+```c
+char        buf[] = "LED";   /* 4 byte'lık dizi: RAM'de, değiştirilebilir */
+const char *msg   = "LED";   /* işaretçi: metin .rodata'da (Flash), DEĞİŞTİRİLEMEZ */
+```
+
+`msg[0] = 'l';` C'de tanımsız davranıştır. Kartta metin Flash'ta olduğu için yazma hiçbir şey yapmaz (veya Flash denetleyicisi bir hata bayrağı kurar). Bilgisayarda metin salt okunur sayfadadır ve program çöker. C, tarihi sebeplerle metin sabitlerini `const char` değil `char` dizisi sayar; bu yüzden `char *msg = "LED";` uyarısız derlenir. `-Wwrite-strings` bayrağı bu boşluğu kapatır ([Lab 6.5](#c6-614-uygulamalı-lab-ve-kodlama-soruları)).
+
+### <a name="c6-beş-fonksiyon"></a>Beş fonksiyon
+
+Mülakatlarda en sık istenen canlı kodlama soruları bunlardır. [`mystring.c`](../code/06_pointers/mystring.c)'deki çözümler (kütüphanedekilerle karışmasın diye `my_` önekli):
+
+```c
+size_t my_strlen(const char *s)
+{
+    const char *p = s;
+    while (*p != '\0') {
+        p++;
+    }
+    return (size_t)(p - s);           /* işaretçi farkı = karakter sayısı */
+}
+
+char *my_strcpy(char *dst, const char *src)
+{
+    char *ret = dst;
+    while ((*dst++ = *src++) != '\0') {
+        /* atama, karşılaştırma ve ilerleme tek satırda */
+    }
+    return ret;
+}
+
+void *my_memcpy(void *dst, const void *src, size_t n)
+{
+    uint8_t *d = dst;                 /* void * byte'lara erişmek için çevrilir */
+    const uint8_t *s = src;
+    while (n--) {
+        *d++ = *s++;
+    }
+    return dst;
+}
+
+void *my_memset(void *dst, int c, size_t n)
+{
+    uint8_t *d = dst;
+    while (n--) {
+        *d++ = (uint8_t)c;
+    }
+    return dst;
+}
+```
+
+Dikkat edilecekler (mülakatçı bunları sorar):
+
+- Okunan taraf `const`: fonksiyonun kaynağı değiştirmeyeceğinin sözü. `strcpy` ve `memcpy` hedef işaretçiyi döndürür; bu, `strcpy(a, b)`'yi başka bir ifadenin içinde kullanmaya izin verir.
+- `strcpy` hedefin yeterince büyük olduğunu <b>kontrol etmez</b>. Gömülü kodda tampon taşmasının bir numaralı sebebidir. Standart `strncpy` ise kaynak uzunsa hedefi `'\0'` ile <b>bitirmez</b>; o da güvenli değildir. `mystring.c`'deki `my_strlcpy` (BSD `strlcpy`'nin karşılığı) en fazla `size - 1` karakter kopyalar ve sonucu her zaman `'\0'` ile bitirir.
+- `memcpy` ve `memset`, `void *` alır: her tipe çalışırlar. İçeride byte'lara erişmek için `uint8_t *`'a çevrilir ([6.6](#c6-66-void--ve-genel-fonksiyonlar)).
+- `memset`'in değer parametresi `int`'tir ama her byte'a `(uint8_t)c` yazılır. `memset(arr, 1, sizeof arr)` bir `int` dizisinin elemanlarını 1 değil, `0x01010101` yapar.
+
+### <a name="c6-çakışan-bölgeler-memcpy-ve-memmove"></a>Çakışan bölgeler: `memcpy` ve `memmove`
+
+![C11 7.24.2.1 memcpy (bölgeler çakışırsa tanımsız) ve 7.24.2.2 memmove (geçici diziye kopyalanmış gibi)](../images/pointers/c11_memcpy_memmove.png)
+
+<sub>Kaynak: ISO/IEC 9899:201x (C11) taslağı N1570, §7.24.2.1–7.24.2.2, s. 362–363</sub>
+
+① `memcpy`'de kaynak ve hedef çakışırsa davranış tanımsızdır. ② `memmove` ise "n karakter önce geçici bir diziye, oradan hedefe kopyalanmış gibi" çalışır: çakışma olsa da sonuç doğrudur.
+
+Geçici dizi gerekmez; kopyalama yönünü seçmek yeter. Hedef kaynaktan <b>önde</b> ise baştan sona, <b>arkada</b> ise sondan başa kopyalanır:
+
+```c
+void *my_memmove(void *dst, const void *src, size_t n)
+{
+    uint8_t *d = dst;
+    const uint8_t *s = src;
+    if (d == s || n == 0) {
+        return dst;
+    }
+    if (d < s) {                      /* hedef önde: baştan sona güvenli */
+        while (n--) {
+            *d++ = *s++;
+        }
+    } else {                          /* hedef arkada: sondan başa */
+        d += n;
+        s += n;
+        while (n--) {
+            *--d = *--s;
+        }
+    }
+    return dst;
+}
+```
+
+Fark çıktıda açıkça görünüyor. `"123456789"` metnini 2 byte sağa kaydırıyoruz:
+
+![mystring programı: my_memmove doğru sonuç verirken aynı kaydırmayı my_memcpy ile yapmak metni bozuyor; bütün testler OK](../images/pointers/03_mystring.png)
+
+```bash
+make mystring
+./mystring
+```
+
+`my_memcpy` baştan sona kopyaladığı için `'1'`'i 3. byte'a yazdığında, 3. byte'taki `'3'`'ü okumadan ezmiş olur; sonra o `'1'`'i tekrar kopyalar ve desen `"1212..."` diye tekrarlanır. Ring buffer'da veriyi kaydırmak, bir protokol paketinin başlığını atmak gibi işler tam bu durumdur: bölgeler çakışıyorsa `memmove` kullan.
+
+> [!TIP]
+> Gerçek `memcpy` uygulamaları byte byte değil, mümkün olduğunda 4'er byte (Cortex-M4'te `LDR`/`STR`, hatta `LDM`/`STM` ile 16–32 byte) kopyalar. Bunun için önce adresleri hizalar, sonra büyük parçaları kopyalar, kalan byte'ları tek tek bitirir. Mülakatta byte'lık çözümü yazdıktan sonra bunu söylemek artı puandır; hizasız erişimin bedeli [6.9](#c6-69-tehlikeli-adresler-null-sarkan-hizasız)'da.
+
+### <a name="c6-derleyici-tuzağı-kendi-memsetin-kendini-çağırıyor"></a>Derleyici tuzağı: kendi `memset`'in kendini çağırıyor
+
+Kütüphanesiz (`-nostdlib`) bir projede `memset` ve `memcpy`'yi kendin yazman gerekir; çünkü derleyici büyük bir yapıyı sıfırlarken veya kopyalarken bu fonksiyonları <b>kendisi çağırır</b>. Ama `-O2`'de GCC bir şey daha yapar: "byte byte doldur" döngüsünü tanır ve yerine `memset` çağrısı koyar. Fonksiyonun adı `memset` ise sonuç şudur ([`memset_arm.c`](../code/06_pointers/memset_arm.c)):
+
+![memset_arm.lst: memset fonksiyonu döngü yerine kendini bl ile çağırıyor, clear_buffer de memset'e dallanıyor; -fno-tree-loop-distribute-patterns ile döngü geri geliyor](../images/pointers/04_memset_trap.png)
+
+```bash
+make memset_arm.lst memset_arm_fixed.lst
+```
+
+`memset`'in gövdesinde döngü yok: `bl 0 <memset>` ile <b>kendini</b> çağırıyor. Kartta bu, her çağrıda stack'e 8 byte daha koyan sonsuz bir özyinelemedir; stack RAM'in altına taşar ve program HardFault'a düşer (stack taşması [Bölüm 8](#c8-bölüm-8--bellek-yönetimi-stack-heap-ve-statik-bellek)'de, HardFault Bölüm 30'da). Sıradan `clear_buffer` fonksiyonu da döngü yerine `memset`'e dallanıyor; bu normaldir ve genellikle daha hızlıdır.
+
+Çözüm, kendi `memset`/`memcpy`'ni derlerken bu dönüşümü kapatmaktır: `-fno-tree-loop-distribute-patterns` (ikinci liste) ya da bütün projeyi `-ffreestanding` ile derlemek. `mystring` programı da bu yüzden bu bayrakla derleniyor; yoksa `my_memcpy`'nin çakışma örneği kütüphanenin `memcpy`'sine dönüşüp farklı bir sonuç verebilirdi.
+
+---
+
+## <a name="c6-64-const-ile-i̇şaretçiler-dört-kombinasyon"></a>6.4 `const` ile İşaretçiler: Dört Kombinasyon
+
+Bir işaretçili bildirimde iki şey sabit olabilir: <b>gösterilen değer</b> ve <b>işaretçinin kendisi</b>. Bildirimi değişken adından başlayıp sağdan sola oku ([5.4](#c5-54-const-salt-okunur)):
+
+| Bildirim | Okunuşu | `*p = 5` | `p = &b` | Tipik kullanım |
+|---|---|---|---|---|
+| `int *p` | int'e işaretçi | ✓ | ✓ | Değiştirilecek çıktı parametresi |
+| `const int *p` (= `int const *p`) | const int'e işaretçi | ✗ | ✓ | Salt okunan girdi: `strlen(const char *s)` |
+| `int *const p` | int'e const işaretçi | ✓ | ✗ | Sabit adresli register |
+| `const int *const p` | const int'e const işaretçi | ✗ | ✗ | Flash'taki sabit tablo, salt okunur register |
+
+`const`, `*`'ın solundaysa gösterilen değere, sağındaysa işaretçiye aittir. `const int` ile `int const` aynıdır.
+
+İki dönüşüm kuralı fonksiyon arayüzlerinde önemlidir:
+
+- `int *` → `const int *` dönüşümü <b>otomatiktir</b> (ve güvenlidir): `strlen(buf)` çağrısında `char *buf` sorunsuzca `const char *` parametreye geçer.
+- Ters yön (`const int *` → `int *`) uyarı verir. Bir `const`'u cast ile atıp gösterilen değeri değiştirmek, nesne gerçekten `const` tanımlanmışsa tanımsız davranıştır (ve Flash'taki bir tabloya yazmaya çalışmaktır).
+
+Bir fonksiyonun parametresindeki `const` bir <b>sözleşmedir</b>: `void uart_write(const uint8_t *data, size_t len)` imzasını gören herkes `data`'nın değiştirilmeyeceğini bilir ve Flash'taki bir diziyi bile güvenle verebilir.
+
+---
+
+## <a name="c6-65-adresin-adresi-adres-dizileri-ve-çok-boyutlu-diziler"></a>6.5 Adresin Adresi, Adres Dizileri ve Çok Boyutlu Diziler
+
+### <a name="c6-i̇şaretçinin-işaretçisi"></a>İşaretçinin işaretçisi
+
+`int **pp` "int'e işaretçiye işaretçi"dir. En sık iki kullanımı:
+
+<b>1. Fonksiyonun, çağıranın işaretçisini değiştirmesi.</b> Bir ayrıştırıcının (parser) okuduğu kadar ilerlemesi gibi:
+
+```c
+/* *pp'nin gösterdiği metinden bir sayı okur ve *pp'yi sayının sonrasına ilerletir */
+uint32_t parse_number(const char **pp)
+{
+    uint32_t v = 0;
+    while (**pp >= '0' && **pp <= '9') {
+        v = v * 10u + (uint32_t)(**pp - '0');
+        (*pp)++;                    /* çağıranın işaretçisi ilerler */
+    }
+    return v;
+}
+
+const char *cursor = "115200,8N1";
+uint32_t baud = parse_number(&cursor);   /* baud = 115200, cursor artık ",8N1"'i gösteriyor */
+```
+
+İşaretçiyi değerle (`const char *p`) alsaydık, fonksiyon kendi kopyasını ilerletirdi; `cursor` yerinde kalırdı. Kural genel: <b>bir şeyi değiştirmek için onun adresini ver</b>. O şey bir işaretçiyse, işaretçinin adresini.
+
+<b>2. Bağlı listede özel durumsuz silme.</b> Listeden düğüm silerken "silinen baş düğüm mü?" sorusu genellikle ayrı bir `if` gerektirir. "Değiştirilecek bağın adresini" tutan bir `struct node **` bu özel durumu ortadan kaldırır ([`list.c`](../code/06_pointers/lab/list.c), [Lab 6.4](#c6-614-uygulamalı-lab-ve-kodlama-soruları)):
+
+```c
+static void remove_all(struct node **pp, int value)
+{
+    while (*pp != NULL) {
+        if ((*pp)->value == value) {
+            *pp = (*pp)->next;        /* bağı atla: düğüm listeden çıktı */
+        } else {
+            pp = &(*pp)->next;        /* sonraki bağa geç */
+        }
+    }
+}
+```
+
+`pp` başta `&head`'i, sonra sırayla her düğümün `next` alanının adresini gösterir. `*pp = ...` ister `head`'i ister bir `next`'i değiştirsin, kod aynıdır.
+
+### <a name="c6-i̇şaretçi-dizisi-ve-iki-boyutlu-dizi"></a>İşaretçi dizisi ve iki boyutlu dizi
+
+İki tablo aynı işi görüyor ama bellekte çok farklı:
+
+```c
+const char *const names_ptr[] = { "green", "orange", "red", "blue" };   /* (1) */
+const char        names_2d[][7] = { "green", "orange", "red", "blue" };  /* (2) */
+```
+
+```text
+(1) İşaretçi dizisi: 4 × 4 = 16 byte işaretçi + metinler ayrı ayrı (6+7+4+5 = 22 byte)
+    names_ptr[0] ──> "green\0"
+    names_ptr[1] ──> "orange\0"
+    names_ptr[2] ──> "red\0"
+    names_ptr[3] ──> "blue\0"
+
+(2) İki boyutlu dizi: 4 satır × 7 byte = 28 byte, tek blok, kısa metinlerin sonu boş
+    | g r e e n \0 \0 | o r a n g e \0 | r e d \0 \0 \0 \0 | b l u e \0 \0 \0 |
+```
+
+Metinlerin uzunlukları çok farklıysa (1) daha az yer kaplar; hepsi aynı uzunluktaysa (2) işaretçilerin 16 byte'ından kurtulur. İkisi de `const` olduğu için Flash'tadır. Komut yorumlayıcının renk tablosu (1) biçimindedir ([6.12](#c6-612-mini-proje)).
+
+İki boyutlu dizi bellekte <b>satır satır</b> (row-major) saklanır: `m[i][j]`, `m`'nin başından `i * SÜTUN + j` eleman ötededir. Fonksiyona geçerken ilk boyut düşer, diğerleri tipin parçası olarak kalmak zorundadır:
+
+```c
+void print_matrix(const int m[][4], size_t rows);   /* m'nin tipi: const int (*)[4] */
+void print_matrix(const int (*m)[4], size_t rows);  /* aynısı */
+```
+
+`int **` bir iki boyutlu diziyi <b>gösteremez</b>: `int **` işaretçilere işaretçidir, `int m[3][4]` ise 12 tane `int`'ten oluşan tek bir bloktur. `print(int **m)`'ye `m`'yi vermek derleyici uyarısı verir ve çalışma anında yanlış adreslere erişir.
+
+---
+
+## <a name="c6-66-void--ve-genel-fonksiyonlar"></a>6.6 `void *` ve Genel Fonksiyonlar
+
+`void *` "tipi belirtilmemiş bir şeye işaretçi"dir. C standardı herhangi bir nesne işaretçisinin `void *`'a ve geri çevrilebileceğini garanti eder:
+
+![C11 6.3.2.3: void * dönüşümü, null işaretçi sabiti ve tamsayıdan işaretçiye dönüşüm](../images/pointers/c11_pointers.png)
+
+<sub>Kaynak: ISO/IEC 9899:201x (C11) taslağı N1570, §6.3.2.3 paragraf 1–5, s. 55</sub>
+
+① Her nesne işaretçisi `void *`'a çevrilip geri çevrilebilir; sonuç asıl işaretçiye eşittir. C'de bu dönüşüm <b>otomatiktir</b>: `uint8_t *d = dst;` cast gerektirmez (C++'ta gerektirir). ② ve ③'e [6.7](#c6-67-tamsayıdan-adrese-registera-doğrudan-erişim) ve [6.9](#c6-69-tehlikeli-adresler-null-sarkan-hizasız)'da döneceğiz.
+
+`void *` ile iki şey yapılamaz:
+
+- <b>`*` ile erişilemez</b>: derleyici kaç byte okuyacağını bilmez. Önce gerçek tipe çevrilir.
+- <b>Aritmetik yapılamaz</b>: `p + 1` standart C'de geçersizdir (GCC bir eklenti olarak 1 byte ilerletir, `-Wpointer-arith` uyarır). Byte byte ilerlemek için `uint8_t *` kullan.
+
+`void *`'ın asıl değeri, <b>her tiple çalışan</b> fonksiyonlar yazmaktır. `memcpy`, `memset` ve standart kütüphanenin sıralama fonksiyonu `qsort` böyledir. `qsort`, sıraladığı elemanların tipini bilmez; iki elemanı karşılaştırmayı senin vereceğin bir fonksiyona bırakır ([`fnptr.c`](../code/06_pointers/fnptr.c)):
+
+```c
+static int cmp_u16(const void *a, const void *b)
+{
+    uint16_t x = *(const uint16_t *)a;     /* void * önce gerçek tipe çevrilir */
+    uint16_t y = *(const uint16_t *)b;
+    return (x > y) - (x < y);              /* -1, 0, 1 */
+}
+
+qsort(adc, n, sizeof(adc[0]), cmp_u16);
+```
+
+Burada `cmp_u16` bir <b>fonksiyon işaretçisi</b> olarak geçiyor ([6.8](#c6-68-fonksiyon-adresleri-ve-callbackler)). `return x - y;` yazmak kısa görünür ama `int` için taşabilir (`INT_MIN - 1`); karşılaştırma ifadesi her tipte güvenlidir.
+
+Sürücülerde sık görülen bir desen de callback'e bir `void *ctx` (bağlam) eklemektir: callback'i kaydeden kod kendi verisinin adresini verir, olay olduğunda aynı adres callback'e geri gelir. Böylece aynı callback birden fazla nesne (iki UART, üç buton) için kullanılabilir:
+
+```c
+typedef void (*uart_rx_cb_t)(void *ctx, uint8_t byte);
+void uart_set_rx_callback(uart_rx_cb_t cb, void *ctx);
+```
+
+---
+
+## <a name="c6-67-tamsayıdan-adrese-registera-doğrudan-erişim"></a>6.7 Tamsayıdan Adrese: Register'a Doğrudan Erişim
+
+Gömülü C'nin masaüstü C'den en belirgin farkı burada: bir sayıyı adrese çevirip o adrese yazmak. Akış her zaman aynı: <b>belgeden oku → hesapla → kodla → doğrula</b>.
+
+### <a name="c6-belgeden-oku"></a>Belgeden oku
+
+Yeşil LED PD12'ye bağlı. GPIOD'nin çıkış register'ı `GPIOD_ODR`'nin adresi iki yerden gelir:
+
+![RM0090 Tablo 1'de GPIOD satırı (0x4002 0C00 - 0x4002 0FFF) ve 8.4.6'da GPIOx_ODR'nin adres ofseti 0x14](../images/pointers/rm_gpiod_odr.png)
+
+<sub>Kaynak: RM0090 Rev 22, Tablo 1 "STM32F4xx register boundary addresses", s. 65 ve Bölüm 8.4.6 "GPIO port output data register (GPIOx_ODR)", s. 285</sub>
+
+① GPIOD bloğunun taban adresi `0x4002 0C00`. ② `ODR`'nin bu bloğun içindeki ofseti `0x14`. Bitler `rw`; bit 12 = `ODR12` = PD12.
+
+### <a name="c6-hesapla"></a>Hesapla
+
+```text
+GPIOD_ODR = 0x4002 0C00 + 0x14 = 0x4002 0C14
+PD12 için maske = 1 << 12 = 0x0000 1000
+```
+
+### <a name="c6-kodla"></a>Kodla
+
+Adres bir tamsayıdır; önce "32 bitlik volatile bir nesneye işaretçi" tipine çevrilir, sonra `*` ile o nesneye erişilir ([5.3](#c5-53-volatile-ne-zaman-kullanılır-neyi-çözmez)):
+
+```c
+#define GPIOD_BASE      0x40020C00u
+#define GPIOD_ODR_OFS   0x14u
+#define GPIOD_ODR       (*(volatile uint32_t *)(GPIOD_BASE + GPIOD_ODR_OFS))
+
+GPIOD_ODR |= (1u << 12);                 /* PD12 = 1: yeşil LED yanar */
+```
+
+Aynı şey, adı olan sabit bir işaretçiyle de yazılabilir; hata ayıklayıcıda değişken olarak görünmesi gibi küçük bir avantajı vardır:
+
+```c
+static volatile uint32_t *const gpiod_odr = (volatile uint32_t *)(GPIOD_BASE + GPIOD_ODR_OFS);
+
+*gpiod_odr |= (1u << 12);
+```
+
+C standardı tamsayıdan işaretçiye dönüşümün sonucunu "gerçeklemeye bağlı" bırakır (yukarıdaki C11 alıntısında ③). GCC'nin ARM için davranışı belgelidir ve beklenendir: sayının bitleri olduğu gibi adres olur. Bu yüzden bu satırlar taşınabilir C değildir ama her ARM derleyicisinde çalışır; CMSIS ve bütün üretici başlıkları da böyle yazılır.
+
+### <a name="c6-doğrula"></a>Doğrula
+
+Derleyicinin ne ürettiğine bak ([`regaccess.c`](../code/06_pointers/regaccess.c)):
+
+![regaccess.lst: led_on_macro 0x40020000 tabanına 0xC14 ofsetiyle erişiyor, led_on_wrong 0xC50'ye erişiyor, write_aa55 STRH ile 16 bit yazıyor](../images/pointers/05_regaccess.png)
+
+```bash
+make regaccess.lst
+```
+
+`led_on_macro`: GCC adresi `0x40020000` tabanı ve `#3092` (`0xC14`) ofseti olarak ikiye bölmüş; toplamı `0x40020C14`, yani doğru register. Ardından oku (`ldr.w`), bit 12'yi kur (`orr.w #4096`), yaz (`str.w`). Bu, [Bölüm 4](#c4-bölüm-4--bit-düzeyinde-i̇şlemler)'te gördüğün oku-değiştir-yaz dizisidir.
+
+### <a name="c6-klasik-hata-ofseti-işaretçiye-eklemek"></a>Klasik hata: ofseti işaretçiye eklemek
+
+`led_on_wrong`'daki tek fark parantezin yeri:
+
+```c
+volatile uint32_t *odr = (volatile uint32_t *)GPIOD_BASE + GPIOD_ODR_OFS;   /* HATA */
+```
+
+Önce işaretçiye çevirip <b>sonra</b> `0x14` eklemek, [6.2](#c6-62-adres-aritmetiği-ve-diziler)'deki kural yüzünden 0x14 <b>eleman</b> ilerler: 0x14 × 4 = 0x50 byte. Listede ofset `0xc50`: kod `0x4002 0C50`'ye yazıyor. Orası GPIOD bloğunun içinde ayrılmış (reserved) bir alan; LED yanmaz ve derleyici hiçbir uyarı vermez. Doğru iki yol:
+
+```c
+(volatile uint32_t *)(GPIOD_BASE + GPIOD_ODR_OFS)   /* önce byte adresini topla, sonra çevir */
+((volatile uint32_t *)GPIOD_BASE)[GPIOD_ODR_OFS / 4u] /* uint32_t dizisi gibi: indeks = ofset / 4 */
+```
+
+[Bölüm 7](#c7-bölüm-7--struct-union-bit-field-ve-register-haritalama)'de bu hesapları tamamen ortadan kaldıran yöntemi, register'ları bir `struct` ile haritalamayı göreceksin.
+
+### <a name="c6-mülakat-klasiği-0x20000000-adresine-0xaa55-yaz"></a>Mülakat klasiği: "0x20000000 adresine 0xAA55 yaz"
+
+```c
+*(volatile uint16_t *)0x20000000u = 0xAA55u;
+```
+
+Listede (`write_aa55`) adres `mov.w`, değer `movw` ile yükleniyor ve `strh` (store halfword) ile 16 bit yazılıyor. Cevaptaki üç ayrıntı mülakatçının aradığı şeydir: (1) değer 16 bit olduğu için `uint16_t *`, (2) donanım adresine yazıldığı için `volatile`, (3) adres 2'ye bölünebildiği için hizalı erişim.
+
+---
+
+## <a name="c6-68-fonksiyon-adresleri-ve-callbackler"></a>6.8 Fonksiyon Adresleri ve Callback'ler
+
+Bir fonksiyon da bellekte (Flash'ta) bir adreste durur; fonksiyonun adı, tıpkı dizinin adı gibi, o adrese dönüşür. Bu adresi tutan değişkene <b>fonksiyon işaretçisi</b> denir.
+
+### <a name="c6-söz-dizimi"></a>Söz dizimi
+
+```c
+int add(int a, int b);
+
+int (*fp)(int, int) = add;    /* fp: iki int alıp int döndüren fonksiyona işaretçi */
+int r1 = fp(7, 2);            /* çağrı */
+int r2 = (*fp)(7, 2);         /* aynısı, eski yazım */
+```
+
+`(*fp)`'deki parantez şarttır: `int *fp(int, int);` "int işaretçisi döndüren fonksiyon" bildirimidir. Fonksiyon işaretçisi tiplerini her seferinde yazmak zor olduğu için `typedef` kullanılır:
+
+```c
+typedef int (*binop_t)(int, int);    /* tip adı: binop_t */
+binop_t op = sub;
+```
+
+Karmaşık bildirimleri okumak için <b>sağ-sol kuralı</b>: değişken adından başla, önce sağa (`[]` dizi, `()` fonksiyon), sonra sola (`*` işaretçi) bak, parantez bitince dışarı çık:
+
+| Bildirim | Okunuşu |
+|---|---|
+| `int *a[4]` | a, 4 elemanlı bir dizi; elemanları int işaretçisi |
+| `int (*b)[4]` | b, bir işaretçi; 4 elemanlı int dizisini gösterir |
+| `int (*c[4])(int)` | c, 4 elemanlı bir dizi; elemanları işaretçi; int alıp int döndüren fonksiyonları gösterir |
+| `int (*(*d)(int))(int)` | d, bir işaretçi; int alan bir fonksiyonu gösterir; o fonksiyon bir işaretçi döndürür; o da int alıp int döndüren bir fonksiyonu gösterir |
+| `void (*const vt[16])(void)` | vt, 16 elemanlı bir dizi; elemanları sabit işaretçi; parametresiz ve değer döndürmeyen fonksiyonları gösterir (vektör tablosu) |
+
+[Lab 6.2](#c6-614-uygulamalı-lab-ve-kodlama-soruları)'de bu bildirimleri kendin yazıp derleyiciye kontrol ettireceksin.
+
+### <a name="c6-dört-kullanım"></a>Dört kullanım
+
+[`fnptr.c`](../code/06_pointers/fnptr.c) dört tipik kullanımı gösteriyor:
+
+<b>1. Callback.</b> Alt katman (sürücü) olay olduğunda ne yapılacağını bilmez; üst katman bir fonksiyon kaydeder, sürücü olay anında onu çağırır. Buton sürücüsü uygulamayı tanımak zorunda kalmaz:
+
+```c
+typedef void (*button_cb_t)(uint32_t press_count);
+static button_cb_t s_on_press;               /* NULL: kayıtlı fonksiyon yok */
+
+void button_register(button_cb_t cb) { s_on_press = cb; }
+
+/* Kesme fonksiyonunun içinde (Bölüm 18): */
+if (s_on_press != NULL) {                    /* çağırmadan önce NULL kontrolü */
+    s_on_press(count);
+}
+```
+
+<b>2. `qsort` gibi genel algoritmalar</b>: değişen kısım (karşılaştırma) fonksiyon olarak verilir ([6.6](#c6-66-void--ve-genel-fonksiyonlar)).
+
+<b>3. Atlama tablosu (jump table).</b> Bir sayıya göre farklı fonksiyon çağırmak için uzun bir `switch` yerine fonksiyon işaretçisi dizisi. Komut kodu, mesaj tipi veya sistem çağrısı numarasıyla seçim yapan kodlarda yaygındır:
+
+```c
+enum op { OP_ADD, OP_SUB, OP_COUNT };
+static const binop_t op_table[OP_COUNT] = { [OP_ADD] = add, [OP_SUB] = sub };
+
+int run_op(unsigned op, int a, int b)
+{
+    if (op >= OP_COUNT) {                    /* sınır kontrolü: yoksa rastgele adrese atlar */
+        return 0;
+    }
+    return op_table[op](a, b);
+}
+```
+
+Tablo `static const`: Flash'ta durur, RAM harcamaz ve çalışma anında bozulamaz. Sınır kontrolü hayatidir: dışarıdan (UART'tan, CAN'den) gelen bir sayı tablonun dışına taşarsa işlemci, tablonun arkasında ne varsa onu adres sanıp oraya atlar.
+
+<b>4. Tablo tabanlı durum makinesi.</b> Her durumun özellikleri (süre, sonraki durum, girişte çalışacak fonksiyon) bir tabloda; döngü sadece tabloyu okur:
+
+```c
+struct state_desc {
+    const char *name;
+    uint32_t    duration_s;
+    enum state  next;
+    void      (*on_enter)(void);             /* NULL olabilir */
+};
+
+static const struct state_desc fsm[STATE_COUNT] = {
+    [RED]        = { "KIRMIZI",      5, RED_YELLOW, beep },
+    [RED_YELLOW] = { "KIRMIZI+SARI", 1, GREEN,      NULL },
+    [GREEN]      = { "YEŞİL",        4, YELLOW,     NULL },
+    [YELLOW]     = { "SARI",         1, RED,        NULL },
+};
+```
+
+Yeni bir durum eklemek tabloya bir satır eklemektir; mantık değişmez. `[RED] = ...` yazımı (C99 "designated initializer") tablonun sırasını `enum` ile bağlar: `enum`'a araya bir durum eklenirse tablo yanlış eşleşmez.
+
+![fnptr programının çıktısı: fonksiyon işaretçisiyle çağrı, callback, qsort ile sıralanmış ADC değerleri, atlama tablosu ve trafik lambası durum makinesi](../images/pointers/06_fnptr.png)
+
+```bash
+make fnptr
+./fnptr
+```
+
+### <a name="c6-vektör-tablosu-bir-fonksiyon-işaretçisi-dizisidir"></a>Vektör tablosu bir fonksiyon işaretçisi dizisidir
+
+[Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek)'teki açılış kodunda (`common/startup.c`) şu tanım vardı:
+
+```c
+typedef void (*vector_t)(void);
+
+__attribute__((section(".isr_vector"), used))
+const vector_t vector_table[16] = {
+    (vector_t)&_estack,     /*  0: başlangıç SP       */
+    Reset_Handler,          /*  1: Reset              */
+    NMI_Handler,            /*  2: NMI                */
+    ...
+};
+```
+
+Bu, `const` bir fonksiyon işaretçisi dizisidir ve linker onu Flash'ın en başına koyar. İşlemci reset'te bu tablonun ilk kelimesini SP'ye, ikincisini PC'ye yükler; bir kesme geldiğinde ilgili girişi okuyup oraya atlar. Yani her kesme, donanımın yaptığı bir "fonksiyon işaretçisi üzerinden çağrı"dır. PM0214 tabloyu şöyle tanımlıyor:
+
+![PM0214 2.3.4: her vektörün en düşük biti 1 olmalı (Thumb); tablonun ilk iki girişi başlangıç SP değeri ve Reset](../images/pointers/pm_vector_table.png)
+
+<sub>Kaynak: PM0214 Rev 10, Bölüm 2.3.4 "Vector table", Figure 11, s. 40</sub>
+
+① Her vektörün en düşük biti 1 olmalıdır: bu, işleyicinin Thumb kodu olduğunu gösterir. ② Ofset 0: başlangıç SP değeri, ofset 4: Reset işleyicisinin adresi.
+
+Bölüm 5'in programında tabloya bakalım:
+
+![make vectors: .isr_vector bölümünün hex dökümü ve nm çıktısı; Reset_Handler 0x080000d8 iken tabloda 0x080000d9, SysTick_Handler 0x08000054 iken tabloda 0x08000055](../images/pointers/07_vectors.png)
+
+```bash
+make vectors
+```
+
+Little-endian olduğu için kelimeler byte'ları ters sırada görünür ([Bölüm 3](#c3-bölüm-3--veri-tipleri-sayı-sistemleri-ve-bellekte-gösterim)): `00000220` = `0x2002 0000` (`_estack`), `d9000008` = `0x0800 00D9`. `nm`'e göre `Reset_Handler` `0x0800 00D8`'de; tablodaki değer bir fazlası. `SysTick_Handler` da `0x0800 0054`'te, tabloda `0x0800 0055`. Bu, ① numaralı kuralın uygulamasıdır ve derleyici/linker bunu senin yerine yapar: bir Thumb fonksiyonunun adresini aldığında en düşük biti 1 olan değer üretir.
+
+Bu ayrıntı neden önemli? Cortex-M sadece Thumb komut setini çalıştırır. Bir fonksiyon işaretçisine elle bir sayı atayıp (bir bootloader'dan uygulamaya atlarken olduğu gibi) en düşük biti 0 bırakırsan, işlemci "ARM durumuna" geçmeye çalışır ve UsageFault (INVSTATE) oluşur. Bootloader kodlarında `((void (*)(void))(*(uint32_t *)(APP_ADDR + 4)))()` gibi satırlar görürsün: adres elle yazılmaz, uygulamanın kendi vektör tablosundan (en düşük biti zaten 1 olan değer) okunur.
+
+> [!NOTE]
+> `(vector_t)&_estack` bir nesne adresini fonksiyon işaretçisine çeviriyor. Standart C bu dönüşümü tanımlamaz (`-Wpedantic` uyarır); GCC'de beklendiği gibi çalışır. Tablonun ilk girişi kod değil, bir veri adresi olduğu için bu cast'e ihtiyaç var. Bölüm 14'te tabloyu bir `union` ile yazmak gibi alternatifleri göreceksin.
+
+---
+
+## <a name="c6-69-tehlikeli-adresler-null-sarkan-hizasız"></a>6.9 Tehlikeli Adresler: NULL, Sarkan, Hizasız
+
+İşaretçi hataları gömülü sistemde iki sebepten daha tehlikelidir: çoğu zaman hata mesajı yoktur (MCU'da işletim sistemi "segmentation fault" demez) ve hata, bozulan bellekten çok uzakta bir yerde ortaya çıkar.
+
+### <a name="c6-null-işaretçi"></a>NULL işaretçi
+
+`0` değerli tamsayı sabiti (veya `(void *)0`) <b>null işaretçi sabitidir</b>; `NULL` makrosu bunu verir. Null işaretçi hiçbir nesneyi göstermediği garanti edilen değerdir ([6.6](#c6-66-void--ve-genel-fonksiyonlar)'daki C11 alıntısında ②). Bir fonksiyon "bulamadım" veya "kayıtlı değil" demek için NULL döndürür; çağıran kontrol etmelidir.
+
+Masaüstünde NULL'a erişmek programı anında öldürür, hatayı bulmak kolaydır. STM32F4'te durum farklıdır:
+
+![RM0090 2.4: BOOT0 = 0 iken ana Flash açılış alanı olarak seçilir ve 0x0000 0000'a eşlenir; işlemci 0x0000 0000'dan SP'yi, 0x0000 0004'ten Reset vektörünü alır](../images/pointers/rm_boot_alias.png)
+
+<sub>Kaynak: RM0090 Rev 22, Bölüm 2.4 "Boot configuration", Tablo 2, s. 69–70</sub>
+
+① Kart normal açıldığında (BOOT0 = 0) Flash, `0x0000 0000` adresinden de görünür (aliasing). ② İşlemci açılışta SP'yi `0x0000 0000`'dan alır. Yani `0` adresi geçerli, okunabilir bir adrestir ve orada vektör tablosunun ilk kelimesi durur. Sonuç:
+
+- `*(uint32_t *)NULL` okuması <b>hata vermez</b>; `0x2002 0000` (başlangıç SP değeri) döner.
+- NULL'a yazmak Flash'a yazmak demektir; Flash kilitli olduğu için yazma iptal edilir ve sadece `FLASH_SR`'de `PGSERR` bayrağı kurulur (RM0090 3.6.4). Program devam eder.
+- NULL bir fonksiyon işaretçisini çağırmak, en düşük biti 0 olan bir adrese dallanmaktır. Cortex-M Thumb dışında bir duruma geçemeyeceği için anında UsageFault (INVSTATE) oluşur; fault işleyicileri ayrı açılmadıysa bu HardFault olarak görünür ([6.8](#c6-68-fonksiyon-adresleri-ve-callbackler)).
+
+Bu yüzden NULL kontrolü MCU'da daha da önemlidir: hata seni durdurmaz, sessizce yanlış veriyle çalışmaya devam edersin. Profesyonel projelerde MPU ile `0x0000 0000` civarı erişime kapatılır ve NULL erişimi anında MemManage fault'a dönüşür (Bölüm 30).
+
+### <a name="c6-sarkan-dangling-işaretçi"></a>Sarkan (dangling) işaretçi
+
+Ömrü bitmiş bir nesneyi gösteren işaretçidir. En klasik hali, yerel bir dizinin adresini döndürmektir:
+
+```c
+static char *make_label(int n)
+{
+    char label[16];
+    snprintf(label, sizeof(label), "LED%d", n);
+    return label;                     /* HATA: label'ın ömrü burada biter */
+}
+```
+
+Fonksiyon dönünce `label`'ın stack'teki yeri bir sonraki fonksiyon çağrısında başka verilerle ezilir. İkinci tipik hali `free` sonrası kullanmaktır (use-after-free). Başıboş (wild) işaretçi ise hiç ilk değer verilmemiş işaretçidir: rastgele bir adresi gösterir.
+
+![dangers.c: GCC -Wall sarkan işaretçiyi ve free sonrası kullanımı yakalıyor, programda make_label NULL döndürüyor; -fanalyzer ilk değersiz işaretçiyi de buluyor](../images/pointers/08_dangers.png)
+
+```bash
+make dangers
+./dangers
+make analyze
+```
+
+İki ilginç gözlem:
+
+- GCC `-O2`'de, yerel bir değişkenin adresini döndüren fonksiyonun <b>NULL döndürmesini</b> sağlıyor: madem bu adres kullanılamaz, en azından hemen fark edilsin. `-O0`'da ise geçerli görünen bir stack adresi döner ve hata ancak metin bozulduğunda fark edilir. Davranışın optimizasyona göre değişmesi, tanımsız davranışın tipik belirtisidir.
+- `-Wall -Wextra`, `wild()` fonksiyonundaki ilk değersiz işaretçiyi <b>yakalayamadı</b>; GCC'nin statik analizörü (`-fanalyzer`) yakaladı. Statik analiz araçlarını Bölüm 36'da derleme sürecine ekleyeceğiz.
+
+Korunma kuralları: işaretçiyi tanımlarken ilk değer ver (bilmiyorsan `NULL`); `free`'den sonra işaretçiyi `NULL` yap; yerel değişkenin adresini ömründen uzun yaşayacak bir yere (global değişken, kuyruk, DMA tanımlayıcısı) koyma.
+
+### <a name="c6-hizasız-erişim"></a>Hizasız erişim
+
+Bir `uint32_t`'nin adresi 4'e, `uint16_t`'nin adresi 2'ye bölünebiliyorsa erişim <b>hizalıdır</b> (aligned). Bir byte tamponunun ortasındaki 4 byte'ı `uint32_t` olarak okumak (sensör paketlerinde sık yapılır) hizasız erişim olabilir:
+
+```c
+uint8_t  rx[8];                                  /* UART'tan gelen paket */
+uint32_t ts = *(uint32_t *)&rx[1];               /* adres 4'e bölünmüyor */
+```
+
+![PM0214 3.3.5: Cortex-M4 sadece LDR, LDRH, LDRSH, STR, STRH (ve T sürümleri) için hizasız erişimi destekler; diğerleri UsageFault üretir; UNALIGN_TRP ile hepsi yakalanabilir](../images/pointers/pm_unaligned.png)
+
+<sub>Kaynak: PM0214 Rev 10, Bölüm 3.3.5 "Address alignment", s. 65</sub>
+
+① Cortex-M4 tek kelimelik ve yarım kelimelik yükleme/saklama komutlarında hizasız erişimi destekler; donanım erişimi ikiye böler, daha yavaştır. ② Diğer komutlar (`LDRD`, `STRD`, `LDM`, `STM`) hizasız adreste <b>UsageFault</b> üretir. ③ `CCR` register'ındaki `UNALIGN_TRP` biti kurulursa bütün hizasız erişimler fault üretir.
+
+Tuzak şurada: Kodun `LDR` mi `LDRD` mi üreteceğine derleyici karar verir. `uint64_t` okuyan veya iki komşu `uint32_t`'yi birlikte okuyan bir kod, optimizasyonla tek bir `LDRD`'ye dönüşebilir ve hizasız adreste çöker ([Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek)'in 64 bitlik sayaç lab'ında GCC tam olarak bunu üretmişti). Cortex-M0 ise hiçbir hizasız erişimi desteklemez. Taşınabilir ve her zaman doğru yol `memcpy`'dir; GCC küçük sabit boyutlu `memcpy`'leri tek bir `LDR`'ye çevirir, yani bedeli yoktur:
+
+```c
+uint32_t ts;
+memcpy(&ts, &rx[1], sizeof(ts));                 /* hizadan bağımsız, doğru */
+```
+
+### <a name="c6-strict-aliasing-aynı-belleğe-farklı-tipte-bakmak"></a>Strict aliasing: Aynı belleğe farklı tipte bakmak
+
+[Lab 6.1](#c6-614-uygulamalı-lab-ve-kodlama-soruları)'deki program bir `uint32_t` dizisine `uint16_t *` ile bakıyor ve GCC şaşırtıcı bir uyarı veriyor: "'w' is used uninitialized". Dizi ilk değerli olduğu halde! Sebep C'nin <b>strict aliasing</b> kuralıdır:
+
+![C11 6.5 paragraf 7: bir nesneye sadece uyumlu tipte, işaretli/işaretsiz karşılığıyla, onu içeren bir yapı/birlikle veya karakter tipiyle erişilebilir; dipnot 88](../images/pointers/c11_aliasing.png)
+
+<sub>Kaynak: ISO/IEC 9899:201x (C11) taslağı N1570, §6.5 paragraf 7 ve dipnot 88, s. 77</sub>
+
+① Bir nesneye sadece listedeki tiplerden biriyle erişilebilir. `uint32_t` bir nesneye `uint16_t` ile erişmek listede yok: tanımsız davranış. Derleyici bu kurala güvenerek "`uint16_t *` ile yapılan okuma `uint32_t` dizisini okuyamaz" varsayar ve okumayı dizinin ilklendirilmesinden önceye alabilir veya tamamen silebilir. ② <b>Karakter tipleri</b> (`char`, `unsigned char`, dolayısıyla `uint8_t`) her nesneye erişebilir. Bu yüzden `memcpy` ve hex dump ([Bölüm 3](#c3-bölüm-3--veri-tipleri-sayı-sistemleri-ve-bellekte-gösterim)) güvenlidir.
+
+Bir byte tamponunu farklı tipte yorumlamanın güvenli yolları: `memcpy` (yukarıdaki gibi), `union` ([Bölüm 7](#c7-bölüm-7--struct-union-bit-field-ve-register-haritalama)'de), ya da bütün projeyi `-fno-strict-aliasing` ile derlemek (Linux çekirdeği böyle derlenir). Register erişimleri bu kuraldan etkilenmez: `volatile` erişimler zaten optimize edilmez ve o adreste "tanımlı" bir C nesnesi yoktur.
+
+---
+
+## <a name="c6-610-özet"></a>6.10 Özet
+
+- İşaretçi bir adres tutar; `&x` adres alır, `*p` gösterilen nesneye erişir. Cortex-M4'te her işaretçi 4 byte'tır; tamsayı olarak saklamak için `uintptr_t`.
+- `p + n`, `n * sizeof(*p)` byte ilerler. `a[i]` ≡ `*(a + i)`. Dizinin bir ötesi karşılaştırılabilir, okunamaz.
+- Dizinin adı ilk elemanının adresine dönüşür; fonksiyon parametresindeki dizi bir işaretçidir: `sizeof` işe yaramaz, uzunluğu ayrıca ver.
+- Metin sabiti `.rodata`'dadır, değiştirilemez; `char s[]` RAM'de bir kopyadır. `strcpy` sınır kontrolü yapmaz, `strncpy` sonlandırmayı garanti etmez.
+- Bölgeler çakışıyorsa `memmove`. Kendi `memset`/`memcpy`'ni `-fno-tree-loop-distribute-patterns` veya `-ffreestanding` ile derle.
+- `const` `*`'ın solundaysa veri, sağındaysa işaretçi sabittir. Bildirimleri sağdan sola oku.
+- Bir şeyi değiştirmek için adresini ver; o şey işaretçiyse işaretçinin adresini (`**`).
+- `void *` her nesne işaretçisini tutar; erişmeden ve aritmetikten önce gerçek tipe çevrilir.
+- Register erişimi: `(*(volatile uint32_t *)(TABAN + OFSET))`. Ofseti işaretçiye eklemek ofseti 4 ile çarpar.
+- Fonksiyon işaretçileri: callback, atlama tablosu, durum makinesi, vektör tablosu. Tablolar `static const`, dışarıdan gelen indeks sınır kontrollü, callback çağırmadan önce NULL kontrolü. Thumb fonksiyon adreslerinin en düşük biti 1'dir.
+- STM32F4'te NULL okuması hata vermez (0 adresi Flash'tır). Sarkan ve başıboş işaretçiler için `-Wall -Wextra` ve `-fanalyzer`. Hizasız erişim ve tip dönüşümüyle erişim için `memcpy`.
+
+| Akılda kalsın | |
+|---|---|
+| Register'a erişim | `(*(volatile uint32_t *)(BASE + OFS))` |
+| Eleman sayısı | `sizeof(a) / sizeof(a[0])` (sadece dizinin kendisinde) |
+| Salt okunan parametre | `const uint8_t *data, size_t len` |
+| Fonksiyon işaretçisi tipi | `typedef void (*cb_t)(void *ctx);` |
+| Flash'ta tablo | `static const handler_t table[] = {...};` |
+| Hizasız/tip değiştiren okuma | `memcpy(&v, buf + k, sizeof v);` |
+| Çakışan kopyalama | `memmove` |
+
+---
+
+## <a name="c6-611-karşılaşılabilecek-problemler"></a>6.11 Karşılaşılabilecek Problemler
+
+| Belirti | Sebep | Çözüm |
+|---|---|---|
+| Register'a yazılıyor ama hiçbir şey değişmiyor | Adres yanlış: ofset işaretçiye eklenmiş (×4), yanlış taban | Listede adresi kontrol et; `(tip *)(TABAN + OFSET)` |
+| Fonksiyon içinde dizinin sadece ilk 4 (veya 8) byte'ı işleniyor | Parametrede `sizeof(dizi)` | Uzunluğu parametre olarak ver |
+| Metin sonunda çöp karakterler | `'\0'` yok (`strncpy`, elle kopyalama) | `strlcpy` benzeri fonksiyon; tampon boyutunu `size - 1` sınırla |
+| Kopyalanan veri tekrar eden bir desene dönüşüyor | Çakışan bölgelerde `memcpy` | `memmove` |
+| Kendi `memset`'li proje açılışta HardFault | `memset` döngüsü kendini çağıran koda dönüştü (sonsuz özyineleme, stack taşması) | `-fno-tree-loop-distribute-patterns` veya `-ffreestanding` |
+| Fonksiyonun döndürdüğü metin bir süre sonra bozuluyor | Yerel dizinin adresi döndürülmüş (sarkan işaretçi) | Tamponu çağıran versin veya `static` kullan (reentrant değil) |
+| Callback çağrısında HardFault/UsageFault | Kayıtlı olmayan (NULL) callback çağrıldı veya en düşük biti 0 olan adres | Çağırmadan önce `!= NULL` kontrolü; adresleri elle yazma |
+| Dışarıdan gelen komut numarasıyla program çöküyor | Atlama tablosunda sınır kontrolü yok | `if (idx >= COUNT) return;` |
+| Paket ayrıştırmada `-O0`'da çalışan kod `-O2`'de UsageFault | Hizasız adreste `LDRD`/`LDM` | `memcpy` ile oku |
+| `-O2`'de tip dönüşümüyle okunan değer yanlış, "used uninitialized" uyarısı | Strict aliasing ihlali | `memcpy`, `union` veya `-fno-strict-aliasing` |
+| NULL'dan okunan değer hep `0x20020000` | STM32F4'te 0 adresi Flash'ın aynası; vektör tablosunun ilk kelimesi okunuyor | NULL kontrolü; MPU ile 0 bölgesini kapat (Bölüm 30) |
+
+---
+
+## <a name="c6-612-mini-proje"></a>6.12 Mini Proje
+
+### <a name="c6-gereksinim"></a>Gereksinim
+
+Metin olarak gelen komutları (`led green on`, `blink red 3`, `status`, `help`) çalıştıran bir komut yorumlayıcı yaz. Komutlar `switch`/`if` zinciriyle değil, <b>fonksiyon işaretçisi tablosuyla</b> seçilsin; yeni komut eklemek tabloya bir satır eklemek olsun. Yorumlayıcı donanımı bilmesin: aynı `cmd.c` hem bilgisayarda (girdi klavyeden/dosyadan, LED'ler ekrana yazılır) hem kartta (LED'ler PD12–PD15) derlensin. C kütüphanesine bağımlı olmasın (`strcmp`, `strtok`, `atoi` yok), çünkü kartta `-nostdlib` ile derlenecek.
+
+UART sürücüsü Bölüm 23'te yazılacak; o zamana kadar kart sürümü komutları Flash'taki bir listeden okur. Bölüm 23'te aynı yorumlayıcıyı seri port üzerinden kullanacağız.
+
+### <a name="c6-tasarım"></a>Tasarım
+
+```text
+           main_host.c (fgets)              main_stm32.c (Flash'taki betik)
+                     \                         /
+                      v                       v
+                  cmd_execute(char *line)            cmd.c
+                  split_args -> find_command -> handler(argc, argv)
+                                    |
+                                    v
+                port_led_set / port_led_get / port_delay_ms / port_puts    port.h
+                     /                                  \
+              port_host.c (printf)               port_stm32.c (GPIOD_BSRR, SysTick)
+```
+
+Dosyalar: [`code/06_pointers/cmd_shell/`](../code/06_pointers/cmd_shell/).
+
+### <a name="c6-komut-tablosu"></a>Komut tablosu
+
+Her komut adı, kullanım metni ve onu işleyen fonksiyonun adresinden oluşur. Bütün işleyiciler aynı imzaya sahiptir; tablo bu yüzden tek tip bir dizi olabilir:
+
+```c
+typedef int (*cmd_handler_t)(int argc, char *argv[]);
+
+struct command {
+    const char    *name;
+    const char    *usage;
+    cmd_handler_t  handler;
+};
+
+static const struct command commands[] = {
+    { "help",   "help",                      cmd_help   },
+    { "led",    "led <renk> on|off|toggle",  cmd_led    },
+    { "blink",  "blink <renk> <1..20>",      cmd_blink  },
+    { "status", "status",                    cmd_status },
+};
+```
+
+`cmd_execute` satırı kelimelere böler, adı tabloda arar ve bulduğu işleyiciyi işaretçi üzerinden çağırır:
+
+```c
+int cmd_execute(char *line)
+{
+    char *argv[CMD_MAX_ARGS];
+    int argc = split_args(line, argv, CMD_MAX_ARGS);
+
+    if (argc < 0) {
+        port_puts("hata: çok fazla argüman\n");
+        return CMD_TOO_MANY;
+    }
+    if (argc == 0) {
+        return CMD_EMPTY;
+    }
+
+    const struct command *cmd = find_command(argv[0]);
+    if (cmd == NULL) {
+        port_puts("hata: bilinmeyen komut '");
+        port_puts(argv[0]);
+        port_puts("' (help yaz)\n");
+        return CMD_UNKNOWN;
+    }
+
+    int rc = cmd->handler(argc, argv);         /* fonksiyon işaretçisi üzerinden çağrı */
+    if (rc == CMD_BAD_ARGS) {
+        port_puts("kullanım: ");
+        port_puts(cmd->usage);
+        port_puts("\n");
+    }
+    return rc;
+}
+```
+
+### <a name="c6-satırı-yerinde-bölmek"></a>Satırı yerinde bölmek
+
+`split_args`, yeni bellek ayırmadan satırın kendisini böler: ayırıcıların (boşluk, sekme, satır sonu) yerine `'\0'` yazar ve her kelimenin başının adresini `argv`'ye koyar. `"led green on\n"` satırı bölündükten sonra:
+
+```text
+line:  l e d \0 g r e e n \0 o n \0
+       ^        ^            ^
+    argv[0]  argv[1]      argv[2]          argc = 3
+```
+
+```c
+static int split_args(char *line, char *argv[], int max)
+{
+    int argc = 0;
+    char *p = line;
+    for (;;) {
+        while (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n') {
+            *p++ = '\0';               /* ayırıcıları sonlandırıcıya çevir */
+        }
+        if (*p == '\0') {
+            return argc;
+        }
+        if (argc == max) {
+            return -1;
+        }
+        argv[argc++] = p;              /* kelimenin başı */
+        while (*p != '\0' && *p != ' ' && *p != '\t' && *p != '\r' && *p != '\n') {
+            p++;
+        }
+    }
+}
+```
+
+Standart `strtok` aynı işi yapar ama kaldığı yeri gizli bir `static` değişkende tutar; iki görev veya bir kesme aynı anda kullanırsa birbirinin durumunu bozar (reentrant değildir). Kendi fonksiyonumuzun bütün durumu parametrelerde ve yerel değişkenlerdedir.
+
+Bu tasarımın bir sonucu: `cmd_execute`'a verilen satır <b>değiştirilir</b>, bu yüzden parametre `const char *` değil `char *`'dır. Kart sürümünde komutlar Flash'taki `const` metinlerdir; değiştirilemedikleri için `main_stm32.c` her komutu önce RAM'deki bir tampona kopyalıyor. Bu, [6.3](#c6-63-dizgiler-ve-kendi-string-fonksiyonlarımız)'teki "metin sabiti değiştirilemez" kuralının pratikteki karşılığıdır.
+
+Sayı okuyan `parse_u32` de `atoi`'den farklı olarak hatayı bildirir: boş metin, rakam olmayan karakter ve 32 biti aşan sayı reddedilir. `atoi("abc")` 0 döndürür ve "0" ile "hatalı girdi"yi ayırt etmenin yolu yoktur.
+
+### <a name="c6-bilgisayarda-çalıştırma"></a>Bilgisayarda çalıştırma
+
+![cmd_shell: make ile bilgisayar ve kart sürümünün derlenmesi, ./shell < demo.txt ile komutların çalışması; led, blink, status çıktıları ve hatalı komutlara verilen kullanım mesajları](../images/pointers/09_shell.png)
+
+```bash
+cd ~/Embedded_System/code/06_pointers/cmd_shell
+make
+./shell < demo.txt
+./shell                 # elle komut yaz; çıkmak için Ctrl+D
+```
+
+Kart sürümü (`shell.elf`) 1720 byte. Bilgisayar sürümünde `blink` zamanı sadece sayıyor (`t=250 ms`), gerçekten beklemiyor. Bilinmeyen komut, hatalı renk ve sınır dışı sayı için yorumlayıcı doğru mesajı veriyor.
+
+### <a name="c6-tablo-flashta-mı"></a>Tablo Flash'ta mı?
+
+Tablo `static const` olduğu için `.rodata`'ya, yani Flash'a yerleşmeli. Kart sürümünde bakalım:
+
+![shell.elf: nm ile cmd_ fonksiyonlarının ve commands tablosunun adresleri; objdump ile tablonun ilk 48 byte'ı](../images/pointers/10_shell_table.png)
+
+`commands` `0x0800 0678`'de, küçük `r` harfi: `.rodata`, dosyaya özel. Her satırı 12 byte (üç işaretçi). İlk satırı little-endian olarak oku: `f4050008 f4050008 91000008` → `name = 0x0800 05F4`, `usage = 0x0800 05F4`, `handler = 0x0800 0091`. İki ilginç gözlem:
+
+- `handler` = `cmd_help`'in adresi (`0x0800 0090`) + 1: Thumb biti ([6.8](#c6-68-fonksiyon-adresleri-ve-callbackler)).
+- `name` ve `usage` aynı adres: ikisi de `"help"` metni ve derleyici aynı metni bir kez sakladı.
+
+Tablo RAM'de olsaydı, bir tampon taşması `handler` alanını ezebilir ve bir sonraki komutta işlemciyi rastgele bir adrese gönderebilirdi. Flash'taki tablo çalışma anında bozulamaz.
+
+### <a name="c6-kartta-test"></a>Kartta test
+
+```bash
+make flash
+```
+
+Kartta betik sırayla çalışır: yeşil LED yanar, kırmızı LED 3 kez yanıp söner, turuncu yanar, mavi 2 kez yanıp söner, turuncu ve yeşil söner; yarım saniye sonra betik baştan başlar.
+
+<b>Genişletme:</b>
+
+1. `led all on|off` komutunu ekle. Kaç dosyayı değiştirmen gerekti?
+2. Tabloyu `name` alanına göre alfabetik sırala ve `find_command`'ı ikili aramaya (binary search) çevir. Bu, kaç komuttan sonra fark eder?
+3. Her komuta bir `uint8_t min_args, max_args` alanı ekle ve argüman sayısı kontrolünü işleyicilerden alıp `cmd_execute`'a taşı.
+
+---
+
+## <a name="c6-613-teorik-değerlendirme-soruları"></a>6.13 Teorik Değerlendirme Soruları
+
+1. `int x = 5; int *p = &x;` sonrası `p`, `*p`, `&p` ve `&x` ifadelerinin her biri neyi verir?
+2. `uint32_t *p` `0x2000 0000`'ı gösteriyorsa `p + 3` hangi adrestir? `(uint8_t *)p + 3` ve `(uint32_t)p + 3` ne olur?
+3. `a[i]` ifadesi standarda göre neye eşittir? `i[a]` neden derlenir?
+4. Bir dizi ile bir işaretçi arasında üç fark say.
+5. `void f(char s[100])` fonksiyonunun içinde `sizeof(s)` kaçtır (Cortex-M4)? Neden?
+6. `*p++`, `(*p)++` ve `++*p` ifadelerini açıkla.
+7. `char a[] = "STM32";` ve `const char *b = "STM32";` için `sizeof(a)`, `sizeof(b)`, `strlen(a)` ve `strlen(b)` kaçtır (Cortex-M4)? Hangisi Flash'ta?
+8. `memcpy` ile `memmove` arasındaki fark nedir? `memmove` çakışmayı nasıl çözer?
+9. `const int *p`, `int *const p` ve `const int *const p` için hangi atamalar yasaktır?
+10. Bir fonksiyonun çağıranın işaretçisini değiştirebilmesi için parametre tipi ne olmalıdır? Bir örnek ver.
+11. `void *` ile neden doğrudan `*p` veya `p + 1` yapılamaz?
+12. `(volatile uint32_t *)0x40020C00 + 0x14` hangi adresi gösterir? Doğrusu nedir?
+13. Vektör tablosundaki adresler neden tek sayıdır?
+14. STM32F4'te `*(uint32_t *)0` okuması ne döndürür? Neden hata oluşmaz?
+15. Cortex-M4'te hizasız bir adresten `LDR` ve `LDRD` ile okumanın sonucu nedir?
+
+### <a name="c6-cevap-anahtarı"></a>Cevap Anahtarı
+
+1. `p`: x'in adresi; `*p`: 5 (x'in değeri); `&p`: p'nin kendi adresi; `&x`: x'in adresi (`p` ile aynı).
+2. `p + 3` = `0x2000 000C` (3 × 4 byte). `(uint8_t *)p + 3` = `0x2000 0003` (byte işaretçisi). `(uint32_t)p + 3` = `0x2000 0003` ama bir işaretçi değil, tamsayıdır.
+3. `*((a) + (i))`. Toplama değişmeli olduğu için `*((i) + (a))` de aynıdır; `i[a]` bunun yazımıdır.
+4. (1) `sizeof`: dizi bütün elemanların boyutu, işaretçi adres boyutu (4). (2) Dizinin adı atanamaz, işaretçi atanabilir. (3) Dizi elemanları kendisinde saklar, işaretçi başka yerdeki veriyi gösterir. (Ayrıca `&a`'nın tipi diziye işaretçidir.)
+5. `sizeof(s)` = 4. Parametrede dizi bildirimi işaretçiye dönüşür (`char *s`); `100` yok sayılır.
+6. `*p++`: `*p`'yi verir, sonra `p`'yi ilerletir. `(*p)++`: gösterilen değeri artırır (eski değeri verir), `p` değişmez. `++*p`: gösterilen değeri artırır ve yeni değeri verir.
+7. `sizeof(a)` = 6 (5 karakter + `'\0'`), `sizeof(b)` = 4 (işaretçi), `strlen` ikisinde de 5. `a` (global ise) RAM'dedir, ilk değeri Flash'tan kopyalanır; `b`'nin gösterdiği metin Flash'tadır (`.rodata`).
+8. `memcpy`'de bölgeler çakışırsa davranış tanımsızdır; `memmove` çakışmada da doğrudur. Hedef kaynaktan önceyse baştan sona, sonraysa sondan başa kopyalar; böylece henüz okunmamış byte'lar ezilmez.
+9. `const int *p`: `*p = ...` yasak. `int *const p`: `p = ...` yasak. `const int *const p`: ikisi de yasak.
+10. İşaretçinin işaretçisi: `T **`. Örnek: `parse_number(const char **pp)` okuduğu kadar `*pp`'yi ilerletir; bağlı listede başı değiştirebilen `remove_all(struct node **pp, ...)`.
+11. `void`'in boyutu yoktur; derleyici kaç byte okuyacağını ve `+ 1`'in kaç byte ilerleteceğini bilemez. (GCC aritmetiğe eklenti olarak 1 byte ile izin verir.)
+12. `0x4002 0C00 + 0x14 × 4 = 0x4002 0C50`. Doğrusu `(volatile uint32_t *)(0x40020C00u + 0x14u)` = `0x4002 0C14`.
+13. Cortex-M Thumb kodu çalıştırır; bir dallanma adresinin en düşük biti 1 olmalıdır (Thumb durumu). Derleyici ve linker fonksiyon adreslerini bu şekilde üretir. Bit 0 olursa UsageFault (INVSTATE) oluşur.
+14. Vektör tablosunun ilk kelimesini (başlangıç SP değeri, kartımızda `0x2002 0000`). Açılışta Flash `0x0000 0000` adresine de eşlenir; bu adres geçerli ve okunabilirdir.
+15. `LDR` çalışır (donanım erişimi böler, daha yavaştır; `UNALIGN_TRP = 1` ise fault). `LDRD` her durumda UsageFault üretir.
+
+---
+
+## <a name="c6-614-uygulamalı-lab-ve-kodlama-soruları"></a>6.14 Uygulamalı Lab ve Kodlama Soruları
+
+Dosyalar: [`code/06_pointers/lab/`](../code/06_pointers/lab/). Hepsi bilgisayarda derlenip çalışır.
+
+<b>Lab 6.1 — Çıktıyı tahmin et.</b> [`predict.c`](../code/06_pointers/lab/predict.c)'deki 12 satırın çıktısını önce kâğıda yaz, sonra çalıştır. Derlerken çıkan uyarıyı da açıkla.
+
+```c
+uint32_t w[4] = { 0x11223344u, 0x55667788u, 0x99AABBCCu, 0xDDEEFF00u };
+uint32_t *pw = w;
+uint8_t  *pb = (uint8_t *)w;
+uint16_t *ph = (uint16_t *)&w[1];
+
+(a) *(pw + 2)    (b) *(pb + 2)    (c) pb[4]    (d) *ph    (e) ph[1]
+(f) &w[3] - pw   (g) (uint8_t *)&w[3] - pb
+
+char s[] = "GPIO";
+char *p = s;
+(h) *p++    (i) *++p    (j) ++*p    (k) s    (l) sizeof(s)
+```
+
+![predict programı: GCC strict aliasing yüzünden w is used uninitialized uyarısı veriyor; on iki satırın çıktısı](../images/pointers/11_lab_predict.png)
+
+```bash
+cd ~/Embedded_System/code/06_pointers/lab
+make predict
+./predict
+```
+
+<b>Çözüm:</b> (a) `0x99AABBCC`: 2 eleman ileri. (b) `0x22`: little-endian; `w[0]`'ın byte'ları bellekte `44 33 22 11`. (c) `0x88`: 4. byte, `w[1]`'in en düşük byte'ı. (d) `0x7788`, (e) `0x5566`: `w[1]`'in alt ve üst yarısı. (f) 3 (eleman), (g) 12 (byte). (h) `G`, sonra `p` → `P`. (i) `p` önce `I`'ya ilerler: `I`. (j) `I` bir artar: `J`. (k) `GPJO`. (l) 5. Uyarı, (d) ve (e) satırlarındaki strict aliasing ihlalinden geliyor ([6.9](#c6-69-tehlikeli-adresler-null-sarkan-hizasız)): `uint32_t` dizisine `uint16_t *` ile erişmek tanımsız davranıştır; bu derlemede sonuç doğru çıktı ama derleyici okumayı ilklendirmeden önceye taşımakta serbesttir. `uint8_t *` ile yapılan (b) ve (c) ise güvenlidir. Düzeltme: `uint16_t h; memcpy(&h, (uint8_t *)&w[1], 2);`.
+
+<b>Lab 6.2 — Bildirim yaz.</b> [`decl.c`](../code/06_pointers/lab/decl.c)'de her satırın üstünde Türkçe bir tarif var. Satırı sil, tarife göre bildirimi kendin yaz ve `make decl` ile derle. Dosya, her bildirimi `typedef`'lerle adım adım kurulmuş doğru tiple karşılaştırır (`__builtin_types_compatible_p`); yanlış yazarsan `_Static_assert` derlemeyi durdurur.
+
+| | Tarif |
+|---|---|
+| (a) | int'e işaretçi dizisi, 4 eleman |
+| (b) | 4 elemanlı int dizisine işaretçi |
+| (c) | 4 elemanlı, her biri int alıp int döndüren fonksiyon işaretçisi dizisi |
+| (d) | int alıp, "int alıp int döndüren fonksiyon işaretçisi" döndüren fonksiyona işaretçi |
+| (e) | Sabit adresli, salt okunur 32 bitlik register'a sabit işaretçi |
+| (f) | 16 elemanlı, Flash'ta duran sabit vektör tablosu |
+| (g) | char işaretçisine işaretçi |
+
+<b>Çözüm:</b> (a) `int *a[4];` (b) `int (*b)[4];` (c) `int (*c[4])(int);` (d) `int (*(*d)(int))(int);` (e) `volatile const unsigned *const e = ...;` (f) `void (*const f[16])(void);` (`typedef` ile: `handler_t const f[16];`) (g) `char **g;`. (d) gibi bildirimler gerçek kodda `typedef`'siz yazılmamalıdır: `typedef int (*int_fn_int)(int); int_fn_int (*d)(int);` çok daha okunur.
+
+<b>Lab 6.3 — `memmove` yaz.</b> `memcpy`'yi kullanmadan, geçici dizi ayırmadan `my_memmove(void *dst, const void *src, size_t n)` yaz. Hem sağa hem sola kaydırmayı ve `dst == src` durumunu test et.
+
+<b>Çözüm:</b> [6.3](#c6-63-dizgiler-ve-kendi-string-fonksiyonlarımız)'te ve [`mystring.c`](../code/06_pointers/mystring.c)'de. Test: `my_memmove(a + 2, a, 7)` → `"121234567"`, `my_memmove(a, a + 2, 7)` → `"345678989"`. Not: İlgisiz iki nesnenin adreslerini `<` ile karşılaştırmak standarda göre tanımsızdır; pratikte bütün düz adres uzaylı sistemlerde (Cortex-M dahil) çalışır ve kütüphane gerçeklemeleri de böyle yazılır. Tam taşınabilir sürüm `uintptr_t`'ye çevirip karşılaştırır.
+
+<b>Lab 6.4 — Bağlı listeyi ters çevir.</b> Tek yönlü bir bağlı listeyi, yeni düğüm ayırmadan, yerinde ters çeviren `struct node *reverse(struct node *head)` fonksiyonunu yaz. Ardından değeri `v` olan bütün düğümleri silen `remove_all`'u baş düğüm için özel durum yazmadan gerçekle.
+
+![list programı: liste 3 1 4 1 5 3, ters çevrilmiş hali 3 5 1 4 1 3, 3'ler ve 1'ler silinmiş halleri ve OK](../images/pointers/12_lab_list.png)
+
+<b>Çözüm</b> ([`list.c`](../code/06_pointers/lab/list.c)): Üç işaretçi yeter: `prev` (ters çevrilmiş kısmın başı), `head` (şu anki düğüm), `next` (kaybetmemek için sonraki düğüm).
+
+```c
+static struct node *reverse(struct node *head)
+{
+    struct node *prev = NULL;
+    while (head != NULL) {
+        struct node *next = head->next;   /* 1) sonrakini kaybetme */
+        head->next = prev;                /* 2) bağı ters çevir */
+        prev = head;                      /* 3) ikisini de bir adım ilerlet */
+        head = next;
+    }
+    return prev;                          /* yeni baş: eski son */
+}
+```
+
+O(n) zaman, O(1) ek bellek. Kenar durumlar: boş liste (`NULL` döner), tek düğüm (kendisi döner). Özyinelemeli çözüm daha kısadır ama her düğüm için bir stack çerçevesi harcar; 1000 düğümlük bir liste küçük bir MCU stack'ini taşırabilir ([Bölüm 8](#c8-bölüm-8--bellek-yönetimi-stack-heap-ve-statik-bellek)). `remove_all` için [6.5](#c6-65-adresin-adresi-adres-dizileri-ve-çok-boyutlu-diziler)'e bak.
+
+<b>Lab 6.5 — Hata avı.</b> [`ptr_bugs.c`](../code/06_pointers/lab/ptr_bugs.c)'deki beş fonksiyonun her birinde bir işaretçi hatası var. Hataları bul; GCC'nin hangilerini yakaladığına bak ve düzelt.
+
+```c
+char *to_upper_copy(const char *s)        /* (1) yerel char out[32] döndürüyor */
+void swap(int a, int b)                   /* (2) */
+uint32_t checksum(const uint8_t buf[64])  /* (3) sizeof(buf) kullanıyor */
+void make_msg(char *dst)                  /* (4) char *msg = "LED ON"; msg[0] = 'l'; */
+int average(const int *p, int n)          /* (5) for (i = 0; i <= n; i++) */
+```
+
+![make ptr_bugs: GCC yerel değişken adresini döndürmeyi, parametrede sizeof'u ve -Wwrite-strings ile metin sabitine const'suz işaretçiyi yakalıyor](../images/pointers/13_lab_bugs.png)
+
+```bash
+make ptr_bugs
+```
+
+<b>Çözüm</b> ([`ptr_fixed.c`](../code/06_pointers/lab/ptr_fixed.c)):
+
+1. Sarkan işaretçi: tamponu çağıran versin: `char *to_upper_copy(char *out, size_t size, const char *s)`. GCC yakaladı.
+2. `swap` kopyaları takas ediyor, çağıranın değişkenleri değişmiyor. `void swap(int *a, int *b)`. GCC yakalayamaz: kod geçerli C, sadece yanlış.
+3. `sizeof(buf)` işaretçinin boyutu: uzunluğu parametre olarak al. GCC yakaladı.
+4. Metin sabitine yazma: `char msg[] = "LED ON";`. GCC ancak `-Wwrite-strings` ile uyardı (görüntüde); `-fanalyzer` da "write to string literal" der.
+5. `i <= n` bir eleman fazla okuyor (off-by-one): `i < n`. GCC yakalayamaz; bu tür hatalar için birim testi ve sınır denetleyicileri (bilgisayarda `-fsanitize=address`) gerekir.
+
+Ders: Derleyici uyarıları hataların bir kısmını bulur. Hepsini bulmaz; bu yüzden uyarıları açık tut, statik analiz kullan ve test yaz.
+
+<b>Lab 6.6 — Register adresi.</b> RM0090'den `GPIOA_IDR` ve `RCC_AHB1ENR`'nin adreslerini bul. Mavi butonun (PA0) durumunu okuyan bir makro ve fonksiyon yaz. Sonra şu satırdaki hatayı bul:
+
+```c
+#define GPIOA_IDR   (*(volatile uint32_t *)0x40020000u + 0x10u)
+```
+
+<b>Çözüm:</b> GPIOA tabanı `0x4002 0000` (Tablo 1), `IDR` ofseti `0x10` (RM0090 8.4.5) → `0x4002 0010`. `RCC` tabanı `0x4002 3800`, `AHB1ENR` ofseti `0x30` → `0x4002 3830`.
+
+```c
+#define GPIOA_IDR   (*(volatile uint32_t *)(0x40020000u + 0x10u))
+
+static inline bool button_pressed(void)
+{
+    return (GPIOA_IDR & (1u << 0)) != 0u;       /* IDR0: PA0 */
+}
+```
+
+Hatalı makroda parantez yanlış yerde: `*` önce `0x40020000`'daki register'ı (`GPIOA_MODER`) okuyor, sonra okunan <b>değere</b> 0x10 ekliyor. Makro artık bir nesne değil bir değer; `GPIOA_IDR = 5;` derlenmez, okuma ise yanlış register'dan ve 16 fazlasıyla döner. Bu, makroların bütün gövdesini paranteze almanın sebebidir ([Bölüm 9](#c9-bölüm-9--önişlemci-makrolar-ve-inline-fonksiyonlar)).
+
+---
+
+## <a name="c6-615-mülakat-soruları-ve-cevapları"></a>6.15 Mülakat Soruları ve Cevapları
+
+<b>S1. İşaretçi nedir? `sizeof(int *)` ve `sizeof(char *)` kaçtır?</b>
+
+<b>İdeal cevap:</b> Değeri bir bellek adresi olan değişkendir; tipi, o adreste ne tür bir nesne olduğunu ve işaretçi aritmetiğinin kaç byte ilerleyeceğini belirler. Boyutu gösterilen tipten bağımsızdır, adres genişliğine bağlıdır: Cortex-M gibi 32 bitlik bir sistemde 4, 64 bitlik bir bilgisayarda 8 byte. Tamsayı olarak saklanacaksa `uintptr_t` kullanılır.
+
+<b>Sık yapılan hata:</b> `sizeof(char *)`'ın 1 olduğunu söylemek; ya da `int *`'ın boyutunu `int`'in boyutuyla karıştırmak.
+
+---
+
+<b>S2. Dizi ile işaretçi aynı şey midir?</b>
+
+<b>İdeal cevap:</b> Hayır. Dizi elemanları kendisinde tutan bir bellek bloğudur; işaretçi başka yerdeki veriyi gösteren bir adrestir. Karışmalarının sebebi, dizinin adının çoğu ifadede ilk elemanın adresine dönüşmesi ve `a[i]`'nin `*(a + i)` ile tanımlanmasıdır. Farklar: `sizeof` (dizi bütün blok, işaretçi 4 byte), dizi adı atanamaz, `&a`'nın tipi `int (*)[N]`'dir. Fonksiyon parametresinde dizi gerçekten işaretçiye dönüşür; bu yüzden `sizeof` orada işe yaramaz ve uzunluk ayrıca verilir. Klasik bir link tuzağı da bir dosyada `char buf[16];` tanımlayıp diğerinde `extern char *buf;` bildirmektir: ikinci dosya dizinin ilk 4 byte'ını adres sanar.
+
+<b>Mülakatçı neyi ölçüyor?</b> Dönüşüm kuralını (decay) ve bunun `sizeof` ile parametrelerdeki sonuçlarını bilip bilmediğini.
+
+---
+
+<b>S3. (Canlı kodlama) `memcpy` yaz. Sonra çakışan bölgelerde de çalışacak şekilde değiştir.</b>
+
+<b>İdeal cevap:</b>
+
+```c
+void *my_memcpy(void *dst, const void *src, size_t n)
+{
+    uint8_t *d = dst;
+    const uint8_t *s = src;
+    while (n--) {
+        *d++ = *s++;
+    }
+    return dst;
+}
+```
+
+Çakışma için `memmove`: hedef kaynaktan sonraysa sondan başa kopyala ([6.3](#c6-63-dizgiler-ve-kendi-string-fonksiyonlarımız)). Konuşulması gerekenler: `const` kaynak, `void *` parametreler ve içeride `uint8_t *`, `n == 0` kenar durumu, dönüş değeri, `memcpy`'de çakışmanın tanımsız olduğu. İyileştirme: adresler hizalıysa 4'er byte kopyalamak (hizalama kontrolü `((uintptr_t)d | (uintptr_t)s) & 3u`), kalanları byte byte bitirmek. Gömülü bir ayrıntı: bu fonksiyon `-O2`'de kendini çağıran koda dönüşebilir; `-fno-tree-loop-distribute-patterns` ile derlenmelidir.
+
+<b>Sık yapılan hata:</b> `void *` üzerinde doğrudan `*d++ = *s++` yazmak (derlenmez); `memmove`'da yönü ters seçmek.
+
+---
+
+<b>S4. (Canlı kodlama) Tek yönlü bağlı listeyi ters çevir.</b>
+
+<b>İdeal cevap:</b> Üç işaretçiyle yerinde, O(n) zaman ve O(1) bellek ([Lab 6.4](#c6-614-uygulamalı-lab-ve-kodlama-soruları)). Önce `next`'i sakla, sonra bağı `prev`'e çevir, sonra ikisini ilerlet; döngü bitince yeni baş `prev`'dir. Boş ve tek elemanlı listeyi test et. Özyinelemeli çözümü de bildiğini ama gömülü sistemde stack derinliği yüzünden tercih etmediğini söyle.
+
+<b>Mülakatçı neyi ölçüyor?</b> İşaretçileri kaybetmeden sırayla güncelleyebilmeni, kenar durumları kendiliğinden düşünmeni ve kodu örnek bir listeyle elde "çalıştırmanı".
+
+---
+
+<b>S5. Şu bildirimleri oku: `int (*fp[4])(int);`, `int *(*fp2)(char *);`, `void (*signal(int sig, void (*handler)(int)))(int);`</b>
+
+<b>İdeal cevap:</b> Sağ-sol kuralıyla: (1) `fp`, 4 elemanlı bir dizi; elemanları int alıp int döndüren fonksiyonlara işaretçi (atlama tablosu). (2) `fp2`, char işaretçisi alıp int işaretçisi döndüren bir fonksiyona işaretçi. (3) `signal`, bir int ve bir "int alıp void döndüren fonksiyon işaretçisi" alan, aynı türden bir fonksiyon işaretçisi döndüren bir fonksiyondur. Gerçek kodda bunları `typedef void (*sighandler_t)(int); sighandler_t signal(int, sighandler_t);` diye yazardım.
+
+<b>Sık yapılan hata:</b> `int *fp[4](int)` gibi parantezsiz yazmak: "fonksiyon dizisi" C'de geçersizdir.
+
+---
+
+<b>S6. Mutlak adres 0x20000000'a 16 bitlik 0xAA55 değerini yaz. (Nigel Jones'un "0x67a9 adresine 0xaa55 yaz" sorusunun Cortex-M sürümü.)</b>
+
+<b>İdeal cevap:</b>
+
+```c
+*(volatile uint16_t *)0x20000000u = 0xAA55u;
+```
+
+Açıklama: tamsayı önce `volatile uint16_t *`'a çevrilir, sonra `*` ile yazılır. `uint16_t` çünkü değer 16 bit; `volatile` çünkü adresler genellikle donanımdır ve derleyici "kimse okumuyor" diye yazmayı silmemelidir; adres 2'ye bölündüğü için erişim hizalıdır. Derleyici bunu tek bir `STRH` komutuna çevirir. Okunurluk için: `#define SRAM_FLAG (*(volatile uint16_t *)0x20000000u)` ve `SRAM_FLAG = 0xAA55u;`. Orijinal sorudaki `0x67a9` tek bir adrestir: orada `uint16_t` yazmak hizasız erişimdir; Cortex-M4'te `STRH` ile çalışır ama yavaştır, Cortex-M0'da HardFault verir. Bunu söylemek artı puandır.
+
+---
+
+<b>S7. `const char *p`, `char const *p`, `char *const p` ve `const char *const p` arasındaki fark nedir?</b>
+
+<b>İdeal cevap:</b> İlk ikisi aynıdır: gösterilen karakterler `const`, işaretçi değiştirilebilir (salt okunur metin parametresi). Üçüncüsü: işaretçi `const`, karakterler değiştirilebilir (sabit bir tampon). Dördüncüsü: ikisi de `const` (Flash'taki sabit metin tablosu). Kural: `const` `*`'ın solundaysa veriye, sağındaysa işaretçiye aittir; bildirimi sağdan sola oku.
+
+---
+
+<b>S8. `void *` nedir, nerede kullanırsın? `void *` üzerinde aritmetik yapılabilir mi?</b>
+
+<b>İdeal cevap:</b> Tipi belirtilmemiş bir nesneye işaretçidir; her nesne işaretçisi ona ve geri dönüştürülebilir (C'de cast gerekmeden). Her tiple çalışan fonksiyonlarda kullanılır: `memcpy`, `memset`, `qsort`, `malloc`'un dönüşü, callback'lere verilen kullanıcı bağlamı (`void *ctx`), RTOS kuyruk API'leri. Erişmeden önce gerçek tipe çevrilir. Aritmetik standart C'de yoktur (boyutu bilinmez); GCC eklenti olarak byte aritmetiği yapar. Taşınabilir kodda `uint8_t *` kullanılır. Ayrıca fonksiyon işaretçileri `void *`'a standart olarak dönüştürülemez.
+
+---
+
+<b>S9. NULL işaretçiye erişirsen ne olur? Bir MCU'da durum farklı mıdır?</b>
+
+<b>İdeal cevap:</b> C standardına göre tanımsız davranıştır. Masaüstünde işletim sistemi 0 sayfasını eşlemediği için program "segmentation fault" ile durur. STM32F4'te 0 adresi açılış belleğinin (normalde Flash'ın) aynasıdır; okuma hata vermez ve vektör tablosunun ilk kelimesini (başlangıç SP) döndürür, yazma Flash denetleyicisinde iptal edilir. Yani hata sessizdir. Korunma: NULL döndürebilen her fonksiyonun sonucunu kontrol etmek, işaretçileri NULL ile başlatmak ve `free` sonrası NULL yapmak; daha güçlüsü MPU ile 0 bölgesine erişimi kapatıp NULL erişimini MemManage fault'a çevirmek. NULL fonksiyon işaretçisini çağırmak Cortex-M'de UsageFault/HardFault ile sonuçlanır.
+
+<b>Mülakatçı neyi ölçüyor?</b> Bellek haritasını ve masaüstü varsayımlarının MCU'da geçerli olmadığını bilmeni.
+
+---
+
+<b>S10. Fonksiyon işaretçilerini gömülü sistemde nerede kullanırsın?</b>
+
+<b>İdeal cevap:</b> (1) Vektör tablosu: kesme işleyicilerinin adresleri, `const` bir fonksiyon işaretçisi dizisi. (2) Callback'ler: sürücü olay olunca (veri geldi, DMA bitti, buton basıldı) uygulamanın kaydettiği fonksiyonu çağırır; katmanlar birbirinden ayrılır. (3) Atlama tabloları: komut/mesaj koduna göre işleyici seçmek. (4) Durum makineleri: her durumun giriş/işleme fonksiyonu tabloda. (5) Sürücü arayüzleri: `struct uart_ops { int (*write)(...); int (*read)(...); }` ile aynı API'nin farklı donanımlar için gerçeklenmesi (Linux çekirdeğinin `file_operations`'ı gibi). Dikkat edilecekler: çağırmadan önce NULL kontrolü, tablo indeksinin sınır kontrolü, tabloların `const` (Flash'ta) olması ve Thumb biti.
+
+---
+
+<b>S11. `char s[] = "hello";` ve `char *p = "hello";` için `sizeof` ve `strlen` kaçtır? Hangisinde `s[0] = 'H'` yapılabilir?</b>
+
+<b>İdeal cevap:</b> `sizeof(s)` = 6 (sonlandırıcı dahil), `strlen(s)` = 5. `sizeof(p)` = işaretçi boyutu (Cortex-M'de 4), `strlen(p)` = 5. `s` değiştirilebilir bir dizidir; `p` ise bir metin sabitini gösterir ve ona yazmak tanımsız davranıştır (kartta Flash'tadır). Doğru bildirim `const char *p = "hello";`; `-Wwrite-strings` bu hatayı yakalar.
+
+---
+
+<b>S12. Cortex-M4'te hizasız erişim ne olur? Bir sensör paketinin 1. byte'ından başlayan `uint32_t`'yi nasıl okursun?</b>
+
+<b>İdeal cevap:</b> Cortex-M4 `LDR`/`STR`/`LDRH`/`STRH` için hizasız erişimi donanımda destekler (daha yavaş, ve `CCR.UNALIGN_TRP` ile kapatılabilir); `LDRD`, `STRD`, `LDM`, `STM` ise hizasız adreste UsageFault verir. Hangi komutun üretileceğine derleyici karar verdiği için `*(uint32_t *)&buf[1]` hem hizalama hem strict aliasing açısından güvensizdir. Doğrusu `memcpy(&v, &buf[1], 4);` (GCC bunu tek komuta çevirir) veya byte'ları kaydırarak birleştirmek: `v = buf[1] | (buf[2] << 8) | ((uint32_t)buf[3] << 16) | ((uint32_t)buf[4] << 24);`. İkinci yol paketin byte sırasını da açıkça belirler ([Bölüm 3](#c3-bölüm-3--veri-tipleri-sayı-sistemleri-ve-bellekte-gösterim), endianness).
+
+<b>Mülakatçı neyi ölçüyor?</b> Mimari bilgiyi (hangi komut fault verir) C kuralıyla (aliasing) birleştirip taşınabilir bir çözüm üretebilmeni.
+
+---
+
+## <a name="c6-616-kaynakça"></a>6.16 Kaynakça
+
+<b>Standartlar ve belgeler</b>
+
+- ISO/IEC 9899:2011 (C11), taslak N1570. §6.3.2.1 (dizi → işaretçi dönüşümü), §6.3.2.3 (işaretçi dönüşümleri, null işaretçi), §6.5 paragraf 7 (strict aliasing), §6.5.2.1 (dizi indeksleme), §6.5.6 (işaretçi aritmetiği), §6.7.6 (bildiriciler), §7.24.2 (`memcpy`, `memmove`, `strcpy`).
+- STMicroelectronics, <i>RM0090</i>, Rev 22. Bölüm 2.3 Tablo 1 (register sınır adresleri), 2.4 (açılış yapılandırması ve 0 adresinin eşlenmesi), 3.6.4 (Flash programlama hataları, `PGSERR`), 8.4.5–8.4.6 (`GPIOx_IDR`, `GPIOx_ODR`).
+- STMicroelectronics, <i>PM0214</i>, Rev 10. Bölüm 2.3.4 (vektör tablosu), 3.3.5 (adres hizalama), 4.4.7 (`CCR`, `UNALIGN_TRP`).
+- GCC belgeleri: [`-ffreestanding`, `-fno-tree-loop-distribute-patterns`](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html), [`-fanalyzer`](https://gcc.gnu.org/onlinedocs/gcc/Static-Analyzer-Options.html), `-Wwrite-strings`, `-Wpointer-arith`.
+- MISRA C:2023, Rule 11.x (işaretçi dönüşümleri), Rule 18.1–18.6 (işaretçi aritmetiği ve ömrü), Rule 21.x (kütüphane fonksiyonları).
+
+<b>Kitaplar ve makaleler</b>
+
+- Brian W. Kernighan, Dennis M. Ritchie, <i>The C Programming Language</i>, 2. baskı, Bölüm 5 ("Pointers and Arrays"): `strcpy`'nin `while ((*s++ = *t++))` sürümü buradan gelir.
+- Peter van der Linden, <i>Expert C Programming: Deep C Secrets</i>, Bölüm 3 (bildirimleri okumak), Bölüm 4 ve 9 ("arrays and pointers are not the same").
+- Kenneth Reek, <i>Pointers on C</i>, Bölüm 6 ve 13.
+- Nigel Jones, ["A 'C' Test: The 0x10 Best Questions for Would-be Embedded Programmers"](https://rmbconsulting.us/publications/a-c-test-the-0x10-best-questions-for-would-be-embedded-programmers/) (soru 7: bildirimler, soru 12: mutlak adrese yazmak).
+- Nigel Jones, ["Efficient C Tip: Use lookup tables of function pointers"](https://embeddedgurus.com/stack-overflow/) ve "Jump tables via function pointer arrays in C/C++", Embedded Systems Programming, 1999.
+- Linus Torvalds, TED 2016 röportajı: işaretçinin işaretçisiyle bağlı listeden özel durumsuz silme ("good taste" örneği).
+- John Regehr, ["The Strict Aliasing Situation is Pretty Bad"](https://blog.regehr.org/archives/1307).
+- Joseph Yiu, <i>The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors</i>, 3. baskı. Bölüm 6.6 (hizasız erişim), Bölüm 7.5 (vektör tablosu).
+- Interrupt (Memfault), ["How to write a bootloader from scratch"](https://interrupt.memfault.com/blog/how-to-write-a-bootloader-from-scratch) (vektör tablosundan uygulamaya atlamak).
+
+
+<div class="page-break"></div>
+
+# <a name="c7-bölüm-7--struct-union-bit-field-ve-register-haritalama"></a>Bölüm 7 — Struct, Union, Bit-field ve Register Haritalama
+
+> <b>Bu bölümde:</b>
+> - Yapıları (struct) tanımlamayı, ilk değer vermeyi, kopyalamayı ve fonksiyonlara geçirmeyi öğreneceksin.
+> - `sizeof`'un neden alanların toplamından büyük çıktığını C standardı ve Arm'ın çağrı standardı (AAPCS) üzerinden okuyacak, yerleşimi GDB'ye alan alan sorduracaksın.
+> - `packed` yapıların bedelini Cortex-M4 ve Cortex-M0 kodunu karşılaştırarak göreceksin.
+> - Birliklerle (union) aynı belleğe farklı tiplerle bakmayı ve etiketli birlikleri öğreneceksin.
+> - Bit-field'ların register haritalamada neden tehlikeli olduğunu assembly'de göreceksin.
+> - RM0090'deki register haritalarından kendi `stm32f407xx.h` başlığını yazacak, ofsetleri `_Static_assert` ile derleme anında doğrulayacaksın.
+> - Bir sensör paketini union ve struct ile ayrıştıracak, LED'leri kendi başlığınla süreceksin.
+>
+> <b>Ön koşul:</b> [Bölüm 3](#c3-bölüm-3--veri-tipleri-sayı-sistemleri-ve-bellekte-gösterim) — endianness, [Bölüm 4](#c4-bölüm-4--bit-düzeyinde-i̇şlemler) — maskeler, [Bölüm 6](#c6-bölüm-6--i̇şaretçiler-ve-fonksiyon-i̇şaretçileri) — işaretçiler ve register erişimi.
+
+---
+
+## <a name="c7-71-yapılar-ve-typedef"></a>7.1 Yapılar ve `typedef`
+
+Yapı (struct), farklı tiplerdeki değişkenleri tek bir isim altında toplar. Bir sensör ölçümünü düşün: kanal, zaman damgası ve değer. Üç ayrı değişken yerine:
+
+```c
+typedef struct {
+    uint8_t  channel;
+    uint32_t timestamp;
+    int16_t  value;
+} sample_t;
+```
+
+`typedef` yapıya kısa bir ad verir; böylece her yerde `struct sample` yerine `sample_t` yazılır. İki yazım tarzı da yaygındır; Linux çekirdeği `struct` anahtar kelimesini görünür tutmayı tercih eder, CMSIS ve ST kütüphaneleri `typedef` kullanır. Bu kitapta register yapıları için CMSIS'e benzer şekilde `typedef` kullanacağız.
+
+[`structs.c`](../code/07_structs/structs.c) temel işlemleri gösteriyor:
+
+```c
+sample_t a = { .channel = 2, .timestamp = 1000, .value = -5 };   /* adlı ilk değer (C99) */
+sample_t b = a;                                                  /* bütün yapı kopyalanır */
+b.value = 7;
+sample_t *p = &b;
+p->channel = 3;                                                  /* (*p).channel ile aynı */
+```
+
+- <b>Adlı ilk değer</b> (designated initializer) alanları sırasından bağımsız ve okunur kılar; belirtilmeyen alanlar 0 olur.
+- Yapılar `=` ile kopyalanabilir, fonksiyondan değer olarak döndürülebilir. Kopyalama bütün byte'ları taşır; büyük yapılarda bu pahalıdır.
+- `p->alan`, `(*p).alan`'ın kısaltmasıdır.
+
+Bir yapıyı fonksiyona <b>değerle</b> vermek bütün yapıyı stack'e kopyalar. Gömülü kodda yapılar neredeyse her zaman `const` işaretçiyle geçirilir: sadece 4 byte'lık adres taşınır ve fonksiyonun yapıyı değiştirmeyeceği söz verilir.
+
+```c
+static void print_sample(const sample_t *s);
+```
+
+---
+
+## <a name="c7-72-hizalama-ve-dolgu-sizeof-neden-büyük-çıkar"></a>7.2 Hizalama ve Dolgu: `sizeof` Neden Büyük Çıkar?
+
+`sample_t`'nin alanları 1 + 4 + 2 = 7 byte. `sizeof` ise 12 diyor:
+
+![structs programının çıktısı: sizeof(sample_t) 12, alanların ofsetleri 0, 4 ve 8; memset ile farklı doldurulmuş iki yapının memcmp ile farklı, alan alan karşılaştırmayla eşit çıkması](../images/structs/01_structs.png)
+
+```bash
+cd ~/Embedded_System/code/07_structs
+make structs
+./structs
+```
+
+Sebep <b>hizalama</b>dır (alignment). İşlemci 4 byte'lık bir değeri 4'ün katı olan bir adreste en hızlı okur ([6.9](#c6-69-tehlikeli-adresler-null-sarkan-hizasız)). Derleyici bu yüzden her alanı kendi hizasına oturtur ve arada boşluk kalırsa <b>dolgu</b> (padding) byte'ları ekler. C standardı bunun kurallarını genel olarak koyar:
+
+![C11 6.7.2.1 paragraf 14-17: üyeler bildirim sırasıyla artan adreslerde, yapının içinde dolgu olabilir ama başında olamaz, sonunda da dolgu olabilir](../images/structs/c11_struct_layout.png)
+
+<sub>Kaynak: ISO/IEC 9899:201x (C11) taslağı N1570, §6.7.2.1 paragraf 14–17, s. 115</sub>
+
+① Üyeler bildirildikleri sırayla, artan adreslere yerleşir; derleyici sırayı değiştiremez. ② Yapının içinde adsız dolgu olabilir, ama <b>başında</b> olamaz: yapının adresi ilk üyesinin adresidir. ③ Yapının <b>sonunda</b> da dolgu olabilir.
+
+Her tipin hizasının ne olduğunu ve yapının hizasının nasıl hesaplanacağını ise platformun çağrı standardı söyler. Cortex-M için bu Arm'ın AAPCS32 belgesidir; temel tiplerin hizaları [3.5](#c3-35-cnin-tamsayı-tipleri-ve-boyutları)'teki tablodaydı (`uint16_t` 2, `uint32_t` 4, `double` ve `uint64_t` 8). Bileşik tipler için:
+
+![AAPCS32 5.3.1-5.3.2: bir yapının hizası en çok hizalanan üyesinin hizasıdır; boyutu bu hizanın üyeleri tutmaya yeten en küçük katıdır; birliğin boyutu da en büyük üyeyi tutan en küçük kattır](../images/structs/aapcs_aggregates.png)
+
+<sub>Kaynak: Arm IHI 0042 AAPCS32, 2024Q3, Bölüm 5.3.1 "Aggregates" ve 5.3.2 "Unions", s. 15</sub>
+
+① Yapının hizası, en çok hizalanan üyesinin hizasıdır. ② Yapının boyutu, bu hizanın üyeleri tutmaya yeten <b>en küçük katıdır</b>; sondaki dolgu buradan gelir. ③ Birliğin boyutu da en büyük üyeyi tutan en küçük kattır.
+
+`sample_t` için hesap:
+
+```text
+ofset 0      channel     (uint8_t, hiza 1)
+ofset 1..3   dolgu       timestamp 4'ün katında başlamalı
+ofset 4..7   timestamp   (uint32_t, hiza 4)
+ofset 8..9   value       (int16_t, hiza 2)
+ofset 10..11 dolgu       yapının hizası 4 -> boyut 4'ün katı olmalı: 12
+```
+
+Neden sonda da dolgu var? Bir `sample_t` dizisi düşün: ikinci eleman 12. byte'ta başlar. Boyut 10 olsaydı ikinci elemanın `timestamp`'i 14. byte'a, yani hizasız bir adrese düşerdi.
+
+### <a name="c7-yerleşimi-derleyiciye-sormak"></a>Yerleşimi derleyiciye sormak
+
+Hesabı elle yapmak yerine derleyicinin gerçekte ne yaptığına bakabilirsin. [`layout.c`](../code/07_structs/layout.c) birkaç yapıyı Cortex-M4 için `-g` (hata ayıklama bilgisi) ile derliyor; GDB'nin `ptype /o` komutu her alanın ofsetini, boyutunu ve aradaki boşlukları gösteriyor. Kart gerekmez, GDB sadece nesne dosyasındaki bilgiyi okur:
+
+![make layout: GDB ptype /o ile sample_bad (3 byte boşluk, 3 byte sondaki dolgu, 12 byte), sample_good (8 byte), with_double (7 byte boşluk, 16 byte) ve sample_packed (6 byte) yapılarının yerleşimi](../images/structs/02_layout.png)
+
+```bash
+make layout
+```
+
+- `sample_bad` (1 + 4 + 1 byte): 3 byte boşluk + 3 byte sondaki dolgu = 12 byte. Alanların yarısı boşa.
+- `sample_good`: <b>aynı alanlar, büyükten küçüğe sıralı</b>: 8 byte. Sadece sırayı değiştirmek 4 byte kazandırdı. 1000 elemanlık bir tampon için 4 KB, STM32F407'nin RAM'inin %2'si.
+- `with_double`: `double`'ın hizası 8 olduğu için `id`'den sonra 7 byte boşluk, toplam 16.
+- `sample_packed`: dolgu yok, 6 byte ([7.3](#c7-73-paketleme-ve-hizasız-erişimin-bedeli)).
+
+Kural: <b>alanları hizası büyükten küçüğe sırala</b> (8, 4, 2, 1). GCC'ye dolgu eklediği her yeri sordurmak için `-Wpadded` vardır:
+
+![make padded: GCC -Wpadded her dolgu için uyarı veriyor: padding struct to align timestamp, padding struct size to alignment boundary](../images/structs/03_padded.png)
+
+```bash
+make padded
+```
+
+`-Wpadded`'ı her zaman açık tutmak gürültülüdür (her dolgu bir hata değildir); yeni bir yapı tasarlarken veya bellek dar olduğunda kullan.
+
+### <a name="c7-offsetof"></a>`offsetof`
+
+Bir alanın yapının başından kaç byte uzakta olduğunu `<stddef.h>`'deki `offsetof(tip, alan)` makrosu verir. `structs` çıktısındaki `offsetof: channel=0 timestamp=4 value=8` satırı onunla üretildi. Register haritalamada ofsetleri doğrulamak için vazgeçilmezdir ([7.7](#c7-77-kendi-stm32f407xxh-başlığımız)).
+
+### <a name="c7-dolgu-bytelarının-değeri-belirsizdir"></a>Dolgu byte'larının değeri belirsizdir
+
+`structs` çıktısının üçüncü kısmı mülakatlarda sık sorulan bir tuzağı gösteriyor. `x` ve `y`'nin bütün alanları aynı; ama biri önce `0x00`, diğeri `0xEE` ile doldurulmuş. `memcmp` "FARKLI" diyor, çünkü dolgu byte'ları farklı. Yerel bir yapıda dolgu byte'larının değeri belirsizdir (stack'te önceden ne varsa). Bu üç sonuç doğurur:
+
+- Yapıları `memcmp` ile karşılaştırma; alan alan karşılaştıran bir fonksiyon yaz.
+- Bir yapıyı byte byte CRC'ye, şifrelemeye veya Flash'a yazıyorsan önce `memset(&s, 0, sizeof s)` ile sıfırla.
+- Bir yapıyı olduğu gibi UART'tan veya ağdan gönderirsen dolgu byte'ları da (belki önceki bir verinin parçaları) gider ([7.11](#c7-711-mini-proje)).
+
+---
+
+## <a name="c7-73-paketleme-ve-hizasız-erişimin-bedeli"></a>7.3 Paketleme ve Hizasız Erişimin Bedeli
+
+GCC'nin `__attribute__((packed))` özniteliği dolguyu tamamen kaldırır: alanlar art arda dizilir, yapının hizası 1 olur. Bir haberleşme protokolünün baytlarını birebir tarif etmek için caziptir. Bedeli ise derleyicinin alanlara hizasız erişmek zorunda kalmasıdır. [`packed.c`](../code/07_structs/packed.c) aynı fonksiyonu Cortex-M4 ve Cortex-M0 için derliyor:
+
+![packed.lst ve packed_m0.lst: Cortex-M4 paketli yapıdaki ofset 1'deki alanı tek bir hizasız ldr.w ile okuyor, Cortex-M0 dört ldrb ve kaydırmalarla birleştiriyor; paketli alanın adresini almak Waddress-of-packed-member uyarısı veriyor](../images/structs/04_packed.png)
+
+```bash
+make packed.lst packed_m0.lst packed_warn
+```
+
+- Cortex-M4'te fark küçük: ofset 1'deki `timestamp` tek bir hizasız `ldr.w` ile okunuyor. Donanım bu erişimi ikiye böler; birkaç çevrim daha yavaştır ([6.9](#c6-69-tehlikeli-adresler-null-sarkan-hizasız)).
+- Cortex-M0 hizasız erişimi hiç desteklemez: derleyici 4 ayrı byte okuyup kaydırarak birleştiriyor, 11 komut.
+- Asıl tehlike işaretçide: paketli bir alanın adresini alırsan elinde `uint32_t *` tipinde ama hizasız bir işaretçi olur. Bu işaretçiyi alan kod (`memcpy`'ye değil de bir fonksiyona verilmiş olsun) alanın hizalı olduğunu varsayar; derleyici `LDRD`/`LDM` üretirse veya kod Cortex-M0'a taşınırsa HardFault. GCC bunu `-Waddress-of-packed-member` ile uyarıyor.
+
+Paketli yapıları sadece <b>sınırda</b> kullan: dışarıdan gelen byte'ları tarif ederken. Programın içinde veriyi normal (hizalı) yapılarda tut. Mini projedeki ayrıştırıcı tam olarak böyle çalışıyor.
+
+> [!WARNING]
+> `packed` dolguyu kaldırır, <b>byte sırasını</b> değiştirmez. Paketli bir yapıyı big-endian bir protokolün (CAN'deki birçok sinyal, ağ başlıkları, birçok sensör) üzerine oturtursan çok byte'lı alanlar yanlış okunur. Endianness'ı her zaman ayrıca çöz ([Bölüm 3](#c3-bölüm-3--veri-tipleri-sayı-sistemleri-ve-bellekte-gösterim)).
+
+---
+
+## <a name="c7-74-birlikler-aynı-belleğe-farklı-bakış"></a>7.4 Birlikler: Aynı Belleğe Farklı Bakış
+
+Birlik (union), yapıya benzer ama bütün üyeleri <b>aynı adreste</b> başlar; boyutu en büyük üyesinin boyutudur (AAPCS'teki ③). Aynı anda sadece bir üyenin değeri anlamlıdır. [`unions.c`](../code/07_structs/unions.c) üç kullanımı gösteriyor:
+
+![unions programı: 1.0f'nin bitleri 0x3F800000, -2.5f'nin işaret, üs ve kesir alanları; 0x11223344'ün byte'ları 44 33 22 11; etiketli birlikle sıcaklık, ivme ve metin mesajları](../images/structs/05_unions.png)
+
+```bash
+make unions
+./unions
+```
+
+<b>1. Tip dönüştürme (type punning).</b> Bir `float`'ın bit desenini görmek veya bir byte dizisini sayı olarak okumak:
+
+```c
+typedef union {
+    float    f;
+    uint32_t u;
+} float_bits_t;
+
+float_bits_t fb = { .f = 1.0f };     /* fb.u = 0x3F800000 */
+```
+
+Bir üyeye yazıp başka bir üyeden okumak C'de tanımlı bir işlemdir:
+
+![C11 6.5.2.3 dipnot 95: birliğin son yazılan üyesinden farklı bir üyesi okunursa, değerin ilgili kısmı yeni tipin nesne gösterimi olarak yeniden yorumlanır (type punning)](../images/structs/c11_union_punning.png)
+
+<sub>Kaynak: ISO/IEC 9899:201x (C11) taslağı N1570, §6.5.2.3 dipnot 95, s. 83</sub>
+
+Yani [6.9](#c6-69-tehlikeli-adresler-null-sarkan-hizasız)'daki strict aliasing kuralının aksine, union ile tip dönüştürme C'de geçerlidir. (C++'ta tanımsızdır; C++ kodunda `memcpy` veya C++20 `std::bit_cast` kullanılır.) `memcpy` ile aynı iş her iki dilde de doğrudur ve derleyici onu da tek bir komuta çevirir; çıktıda iki yöntem aynı sonucu veriyor.
+
+<b>2. Kelime ve byte'ları.</b> `union { uint32_t word; uint8_t bytes[4]; }` 32 bitlik bir değerin byte'larını gösterir: `0x11223344` için `44 33 22 11`. Bu, endianness'ı tespit etmenin klasik yoludur ([Bölüm 3](#c3-bölüm-3--veri-tipleri-sayı-sistemleri-ve-bellekte-gösterim)). Sonuç işlemcinin byte sırasına bağlı olduğundan, bu yöntemle bir protokol paketi kurmak taşınabilir değildir.
+
+<b>3. Etiketli birlik (tagged union).</b> Birlik, hangi üyenin geçerli olduğunu kendisi bilmez. Bu bilgiyi yanında bir `enum` taşır:
+
+```c
+typedef enum { MSG_TEMP, MSG_ACCEL, MSG_TEXT } msg_kind_t;
+
+typedef struct {
+    msg_kind_t kind;                           /* hangi üye geçerli? */
+    union {                                    /* anonim birlik (C11) */
+        int16_t temp_centi;
+        struct { int16_t x, y, z; } accel;
+        char    text[12];
+    };
+} msg_t;
+```
+
+Bir RTOS kuyruğunda farklı türde mesajları tek bir tiple taşımak veya bir komut yorumlayıcısında farklı argüman tiplerini saklamak için kullanılır. Boyut, en büyük üyeye göre belirlenir: `kind` 4 + birlik 12 = 16 byte. Çok farklı boyutlarda üyeler varsa en küçük mesaj bile en büyüğü kadar yer kaplar.
+
+---
+
+## <a name="c7-75-bit-fieldlar-ve-registerlar"></a>7.5 Bit-field'lar ve Register'lar
+
+Bit-field, bir yapı alanının kaç bit kaplayacağını belirtir:
+
+```c
+typedef struct {
+    uint32_t MODER0 : 2;     /* bit 1:0 ? */
+    uint32_t MODER1 : 2;     /* bit 3:2 ? */
+    uint32_t MODER2 : 2;
+    uint32_t MODER3 : 2;
+    uint32_t        : 24;    /* adsız alan: kalan bitler */
+} moder_bits_t;
+```
+
+`GPIOA_MODER_BITS.MODER1 = 1;` yazmak maskelerden ve kaydırmalardan çok daha okunur görünür. Peki register haritalamada neden neredeyse hiç kullanılmaz? Çünkü bit-field'ların yerleşimini C standardı belirlemez:
+
+![C11 6.7.2.1 paragraf 11: sığmayan bit-field'ın sonraki birime mi geçeceği, birim içindeki sıranın yüksekten düşüğe mi düşükten yükseğe mi olduğu gerçeklemeye bağlıdır; dipnot 125: int bit-field'ın işaretli olup olmadığı da gerçeklemeye bağlıdır](../images/structs/c11_bitfields.png)
+
+<sub>Kaynak: ISO/IEC 9899:201x (C11) taslağı N1570, §6.7.2.1 paragraf 11 ve dipnot 125, s. 114</sub>
+
+① Bitlerin birim içinde <b>hangi uçtan</b> başlayarak yerleşeceği (bit 0'dan mı, bit 31'den mi), sığmayan bir alanın sonraki birime geçip geçmeyeceği ve birimin hizası gerçeklemeye bağlıdır. ② Tipi düz `int` olan bir bit-field'ın işaretli mi işaretsiz mi olduğu bile derleyiciye bağlıdır.
+
+ARM'da GCC, AAPCS'in kurallarını izler: little-endian'da ilk alan en düşük bitlerden başlar, yani yukarıdaki yapı beklendiği gibi çalışır. Ama aynı başlık big-endian bir çekirdekte, başka bir derleyicide veya farklı bir ABI'de farklı bitlere yazar. Bu taşınabilirlik sorunu tek başına bir sebeptir; ikincisi daha sinsidir. Aynı işi bit-field ile ve maskeyle yapan iki fonksiyonun koduna bak ([`bitfield.c`](../code/07_structs/bitfield.c)):
+
+![bitfield.lst: bit-field ile iki alan yazmak iki ayrı oku-BFI-yaz dizisine derleniyor; maskeyle aynı iş tek okuma, BIC, ORR ve tek yazma](../images/structs/06_bitfield.png)
+
+```bash
+make bitfield.lst
+```
+
+- `set_outputs_bitfield`: her alan ayrı bir <b>oku-değiştir-yaz</b>: iki okuma, iki yazma. Register'a ara bir değer yazılıyor (MODER0 değişmiş, MODER1 henüz eski). Bir GPIO için zararsız görünebilir; ama bir saat bölücüsünü, bir UART'ın bit uzunluğunu veya bir zamanlayıcının modunu iki adımda değiştirmek, donanımın bir an için geçersiz bir yapılandırma görmesi demektir.
+- Yazmayla temizlenen (`rc_w1`) bitleri olan bir durum register'ında bit-field'a yazmak felakettir: oku-değiştir-yaz, okunan 1 bitlerini geri yazarak <b>başka</b> bayrakları da temizler ([2.5](#c2-25-register-açıklamasını-okumak)).
+- `set_outputs_mask`: tek okuma, iki alanı birden temizle (`bic`), yeni değeri koy (`orr`), tek yazma.
+- Erişim genişliği: bit-field'ın birim tipi `uint8_t` olsaydı derleyici register'a byte erişimi yapabilirdi. Bazı çevre birimleri sadece 32 bitlik erişimi kabul eder (STM32F4'te DCMI ve bazı çekirdek register'ları gibi). GCC'nin `-fstrict-volatile-bitfields` seçeneği (ARM'da varsayılan) `volatile` bit-field'lara bildirilen tipin genişliğinde erişmeyi garanti eder; ama bu bir derleyici davranışıdır, standart değil.
+
+Sonuç: register'lar için <b>struct (32 bitlik alanlar) + maske makroları</b>; bit-field'ları ise sadece programın içindeki, donanıma ve kabloya dokunmayan veriler (bayrak kümeleri, sıkıştırılmış durum bilgisi) için kullan. CMSIS ve ST başlıkları da bu yüzden bit-field kullanmaz.
+
+---
+
+## <a name="c7-76-struct-overlay-ile-register-haritalama"></a>7.6 Struct Overlay ile Register Haritalama
+
+Bir çevre biriminin register'ları bellekte art arda dizilir. GPIO register haritası:
+
+![RM0090 Tablo 40 (devamı): GPIO register haritası; ofset sütunu 0x0C'den 0x24'e ve 0x14'teki GPIOx_ODR satırı işaretli](../images/structs/rm_gpio_map.png)
+
+<sub>Kaynak: RM0090 Rev 22, Bölüm 8.4.11, Tablo 40 "GPIO register map and reset values", s. 290</sub>
+
+① Ofsetler 4'er artıyor: `0x00 MODER`, `0x04 OTYPER`, `0x08 OSPEEDR`, `0x0C PUPDR`, `0x10 IDR`, `0x14 ODR`, `0x18 BSRR`, `0x1C LCKR`, `0x20 AFRL`, `0x24 AFRH`. ② `ODR` ofset `0x14`'te ([6.7](#c6-67-tamsayıdan-adrese-registera-doğrudan-erişim)'de elle hesapladığımız değer).
+
+Bu düzen, alanları 32 bitlik ve aralarında boşluk olmayan bir C yapısının düzeniyle birebir aynıdır. O halde bir yapı tanımlayıp onu çevre biriminin taban adresine "oturtabiliriz" (struct overlay):
+
+```c
+typedef struct {
+    __IO uint32_t MODER;      /* 0x00 */
+    __IO uint32_t OTYPER;     /* 0x04 */
+    __IO uint32_t OSPEEDR;    /* 0x08 */
+    __IO uint32_t PUPDR;      /* 0x0C */
+    __I  uint32_t IDR;        /* 0x10 salt okunur */
+    __IO uint32_t ODR;        /* 0x14 */
+    __O  uint32_t BSRR;       /* 0x18 salt yazılır */
+    __IO uint32_t LCKR;       /* 0x1C */
+    __IO uint32_t AFR[2];     /* 0x20 AFRL, 0x24 AFRH */
+} GPIO_TypeDef;
+
+#define GPIOD   ((GPIO_TypeDef *)0x40020C00u)
+
+GPIOD->ODR |= (1u << 12);     /* derleyici: 0x40020C00 + offsetof(ODR) = 0x40020C14 */
+```
+
+`__IO`, `__I` ve `__O` CMSIS'ten gelen adlardır: `__IO` = `volatile`, `__I` = `volatile const` (salt okunur), `__O` = `volatile` (salt yazılır; C'de "sadece yazılabilir" niteleyicisi olmadığı için bir belgeleme işaretidir). Her alanın `volatile` olması, [Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek)'teki bütün kuralların her register için otomatik geçerli olması demektir.
+
+Ofsetlerin hiçbir yerde açıkça yazılmadığına dikkat et: `ODR`'nin 0x14'te olduğunu derleyici, öncesindeki beş alanın boyutundan çıkarıyor. Bu yüzden struct'ın alanlarının sırası ve boyutu <b>tam olarak</b> belgeyle aynı olmalı; aradaki boşluklar ayrılmış (reserved) alanlarla doldurulmalı ([7.7](#c7-77-kendi-stm32f407xxh-başlığımız)).
+
+### <a name="c7-kod-aynı-kazanç-başka-yerde"></a>Kod aynı, kazanç başka yerde
+
+[`overlay.c`](../code/07_structs/overlay.c) Bölüm 6'nın makrolu erişimini struct'lı erişimle karşılaştırıyor:
+
+![overlay.lst: led_on_macro 0x40020000 + 0xC14 ile 32 bitlik ldr.w/str.w kullanıyor, led_on_struct GPIOD tabanı + 20 ile 16 bitlik ldr/str kullanıyor; pin_set port + 0x18'e yazıyor; overlay_errors: salt okunur IDR'ye yazma ve olmayan ODRR alanı derleme hatası veriyor](../images/structs/07_overlay.png)
+
+```bash
+make overlay.lst overlay_errors
+```
+
+- `led_on_struct` aynı oku-değiştir-yaz dizisini üretiyor; hatta GCC tabanı `0x40020C00` olarak alıp küçük ofsetle (20) eriştiği için 16 bitlik komutlar kullanabildi. Struct'ın çalışma anında hiçbir bedeli yok.
+- `pin_set(GPIO_TypeDef *port, uint32_t pin)`: aynı fonksiyon her port için çalışıyor. Bir port bir <b>işaretçi parametresi</b>; makrolarla bunu yapmak için her port için ayrı makro gerekirdi. Sürücü fonksiyonları (Bölüm 16) bu sayede tek bir yerde yazılır.
+- Tip denetimi: salt okunur `IDR`'ye yazmak derleme hatası (`__I` = `const`), yanlış yazılmış bir register adı (`ODRR`) derleme hatası ve GCC doğrusunu öneriyor. Makrolarla yanlış adres sessizce derlenirdi.
+
+---
+
+## <a name="c7-77-kendi-stm32f407xxh-başlığımız"></a>7.7 Kendi `stm32f407xx.h` Başlığımız
+
+Bu bölümden itibaren register'lara kendi aygıt başlığımızla erişeceğiz: [`code/drivers/stm32f407xx.h`](../code/drivers/stm32f407xx.h). Başlık şimdilik GPIO ve RCC'yi içeriyor; her çevre birimi bölümü kendi yapısını ekleyecek.
+
+### <a name="c7-boşluklu-bir-harita-rcc"></a>Boşluklu bir harita: RCC
+
+GPIO'nun register'ları arasında boşluk yoktu. RCC'ninkinde var:
+
+![RM0090 Tablo 35: RCC register haritası; 0x1C ayrılmış satırı, 0x28-0x2C ayrılmış satırları ve 0x30 RCC_AHB1ENR satırı ile GPIODEN biti işaretli](../images/structs/rm_rcc_map_full.png)
+
+<sub>Kaynak: RM0090 Rev 22, Bölüm 7.3.24, Tablo 35 "RCC register map and reset values", s. 266</sub>
+
+① `0x1C` ayrılmış: `AHB3RSTR` (0x18) ile `APB1RSTR` (0x20) arasında 4 byte boşluk. ② `0x28` ve `0x2C` ayrılmış: 8 byte boşluk. ③ `0x30` `RCC_AHB1ENR`; bit 3 `GPIODEN`, Bölüm 1'den beri kullandığımız bit.
+
+Boşluklar yapıda adsız değil, <b>adı olan</b> doldurma alanlarıyla temsil edilir:
+
+```c
+typedef struct {
+    __IO uint32_t CR;          /* 0x00 */
+    __IO uint32_t PLLCFGR;     /* 0x04 */
+    __IO uint32_t CFGR;        /* 0x08 */
+    __IO uint32_t CIR;         /* 0x0C */
+    __IO uint32_t AHB1RSTR;    /* 0x10 */
+    __IO uint32_t AHB2RSTR;    /* 0x14 */
+    __IO uint32_t AHB3RSTR;    /* 0x18 */
+         uint32_t RESERVED0;   /* 0x1C ayrılmış */
+    __IO uint32_t APB1RSTR;    /* 0x20 */
+    __IO uint32_t APB2RSTR;    /* 0x24 */
+         uint32_t RESERVED1[2];/* 0x28-0x2C ayrılmış */
+    __IO uint32_t AHB1ENR;     /* 0x30 */
+    ...
+    __IO uint32_t PLLI2SCFGR;  /* 0x84 */
+} RCC_TypeDef;
+```
+
+Bir `RESERVED` alanını unutmak, ondan sonraki <b>bütün</b> register'ların 4 byte kaymasına yol açar: `RCC->AHB1ENR`'ye yazdığını sanırken `0x2C`'ye (ayrılmış alan) yazarsın, GPIO saati hiç açılmaz ve hata hiçbir uyarı vermez.
+
+### <a name="c7-ofsetleri-derleme-anında-doğrulamak"></a>Ofsetleri derleme anında doğrulamak
+
+Bu hatayı yakalamanın yolu, her register'ın ofsetini belgeyle karşılaştıran bir derleme anı kontrolüdür. C11'in `_Static_assert` bildirimi koşul yanlışsa derlemeyi durdurur:
+
+```c
+_Static_assert(offsetof(RCC_TypeDef, AHB1ENR)    == 0x30u, "RCC AHB1ENR");
+_Static_assert(offsetof(RCC_TypeDef, APB1ENR)    == 0x40u, "RCC APB1ENR");
+_Static_assert(offsetof(RCC_TypeDef, PLLI2SCFGR) == 0x84u, "RCC PLLI2SCFGR");
+_Static_assert(sizeof(GPIO_TypeDef)              == 0x28u, "GPIO boyut");
+```
+
+Çalışma anında hiçbir maliyeti yoktur: kontrol derleyicinin içinde yapılır, koda hiçbir şey eklenmez. Başlıktaki her register için böyle bir satır var; bir `RESERVED` alanı silinirse veya bir register yanlış sıraya konursa başlık derlenmez. Ofsetleri RM0090'deki tablodan kopyaladığın için kontrol, "kodum belgeyle aynı mı?" sorusunun cevabıdır. (C23'te adı `static_assert`.)
+
+### <a name="c7-başlığın-düzeni"></a>Başlığın düzeni
+
+```c
+/* 1) Taban adresleri (RM0090 Tablo 1) */
+#define PERIPH_BASE       0x40000000u
+#define AHB1PERIPH_BASE   (PERIPH_BASE + 0x00020000u)
+#define GPIOD_BASE        (AHB1PERIPH_BASE + 0x0C00u)
+#define RCC_BASE          (AHB1PERIPH_BASE + 0x3800u)
+
+/* 2) Register yapıları + _Static_assert'ler (yukarıda) */
+
+/* 3) Çevre birimi işaretçileri */
+#define GPIOD   ((GPIO_TypeDef *)GPIOD_BASE)
+#define RCC     ((RCC_TypeDef *)RCC_BASE)
+
+/* 4) Bit alanları: <ÇEVRE>_<REGISTER>_<ALAN>_Pos / _Msk */
+#define RCC_AHB1ENR_GPIODEN_Pos   3u
+#define RCC_AHB1ENR_GPIODEN_Msk   (1u << RCC_AHB1ENR_GPIODEN_Pos)
+#define GPIO_MODER_Msk(pin)       (3u << (2u * (pin)))
+```
+
+`_Pos`/`_Msk` adlandırması [4.4](#c4-44-yardımcı-makrolar-ve-adlandırma)'teki düzenin ve CMSIS'in aynısıdır. Artık GPIOD'nin saatini açmak:
+
+```c
+RCC->AHB1ENR |= RCC_AHB1ENR_GPIODEN_Msk;
+```
+
+Bölüm 1'deki `*(volatile uint32_t *)0x40023830 |= (1u << 3);` satırıyla aynı makine kodudur; ama ne yaptığını kendisi söyler.
+
+---
+
+## <a name="c7-78-cmsis-aygıt-başlığıyla-karşılaştırma"></a>7.8 CMSIS Aygıt Başlığıyla Karşılaştırma
+
+ST, her mikrodenetleyici için bir CMSIS aygıt başlığı yayımlar (`stm32f407xx.h`, STM32CubeF4 paketinin ve `cmsis_device_f4` deposunun parçası, Apache-2.0 lisanslı). Oradaki GPIO tanımı:
+
+```c
+typedef struct
+{
+  __IO uint32_t MODER;    /*!< GPIO port mode register, Address offset: 0x00 */
+  __IO uint32_t OTYPER;   /*!< GPIO port output type register, Address offset: 0x04 */
+  __IO uint32_t OSPEEDR;  /*!< GPIO port output speed register, Address offset: 0x08 */
+  __IO uint32_t PUPDR;    /*!< GPIO port pull-up/pull-down register, Address offset: 0x0C */
+  __IO uint32_t IDR;      /*!< GPIO port input data register, Address offset: 0x10 */
+  __IO uint32_t ODR;      /*!< GPIO port output data register, Address offset: 0x14 */
+  __IO uint32_t BSRR;     /*!< GPIO port bit set/reset register, Address offset: 0x18 */
+  __IO uint32_t LCKR;     /*!< GPIO port configuration lock register, Address offset: 0x1C */
+  __IO uint32_t AFR[2];   /*!< GPIO alternate function registers, Address offset: 0x20-0x24 */
+} GPIO_TypeDef;
+
+#define GPIOD               ((GPIO_TypeDef *) GPIOD_BASE)
+#define RCC_AHB1ENR_GPIODEN_Pos            (3U)
+#define RCC_AHB1ENR_GPIODEN_Msk            (0x1UL << RCC_AHB1ENR_GPIODEN_Pos)
+#define RCC_AHB1ENR_GPIODEN                RCC_AHB1ENR_GPIODEN_Msk
+```
+
+<sub>Kaynak: STMicroelectronics, STM32CubeF4 / cmsis_device_f4, <code>Include/stm32f407xx.h</code> (Apache License 2.0); kısaltılmış alıntı</sub>
+
+Kendi başlığımız bilerek aynı adları ve düzeni kullanıyor; Bölüm 16'dan sonra yazdığın sürücüler küçük değişikliklerle CMSIS başlığıyla da derlenir. Farklar:
+
+| | Kendi başlığımız | CMSIS aygıt başlığı |
+|---|---|---|
+| Kapsam | Kitapta kullanılan çevre birimleri, büyüyerek | Bütün çevre birimleri ve bütün bitler (~10 000 satır) |
+| Salt okunur register (`IDR`) | `__I`: yazmak derleme hatası | `__IO` |
+| Ofset doğrulama | Her register için `_Static_assert` | Yorumda yazılı, derleyici kontrol etmez |
+| Kesme numaraları (`IRQn_Type`), çekirdek çevre birimleri (NVIC, SysTick, SCB) | Sonraki bölümlerde | `core_cm4.h` ile birlikte hazır |
+
+Gerçek projelerde CMSIS başlığını kullanmak doğru tercihtir: hatası ayıklanmış, bütün bitleri içeren, herkesin tanıdığı bir dosyadır. Bu kitapta kendi başlığımızı yazmamızın sebebi, o dosyanın her satırının nereden geldiğini (hangi tablodan, hangi ofsetten) bilmendir. Mülakatlarda "HAL olmadan bir GPIO sürücüsü yaz" denildiğinde ihtiyacın olan şey tam olarak budur.
+
+---
+
+## <a name="c7-79-özet"></a>7.9 Özet
+
+- Yapı alanları bildirim sırasıyla yerleşir; derleyici her alanı hizasına oturtur ve araya, sona dolgu ekler. Yapının hizası en büyük üye hizası, boyutu bu hizanın katıdır (AAPCS32).
+- Alanları hizası büyükten küçüğe sırala. Yerleşimi `ptype /o` (GDB), `-Wpadded` ve `offsetof` ile doğrula.
+- Dolgu byte'larının değeri belirsizdir: yapıları `memcmp` ile karşılaştırma, kabloya veya CRC'ye vermeden önce sıfırla.
+- `packed` dolguyu kaldırır ama hizasız erişim getirir (M4'te yavaş, M0'da çok yavaş, işaretçiyle tehlikeli) ve byte sırasını çözmez. Sadece sınırda kullan.
+- Union'da üyeler aynı adreste; C'de union ile tip dönüştürme tanımlıdır. Etiketli birlik, hangi üyenin geçerli olduğunu bir `enum` ile taşır.
+- Bit-field'ların yerleşimi gerçeklemeye bağlıdır ve her alan ayrı bir oku-değiştir-yaz üretir: register'lar için kullanma.
+- Register haritalama: 32 bitlik `volatile` alanlardan oluşan struct, ayrılmış alanlar `RESERVEDn`, taban adresine çevrilmiş işaretçi, her ofset için `_Static_assert`.
+
+| Akılda kalsın | |
+|---|---|
+| Sıralama | Büyükten küçüğe: 8, 4, 2, 1 |
+| Yerleşimi gör | `arm-none-eabi-gdb -batch -ex "ptype /o struct x" dosya.o` |
+| Register yapısı | `typedef struct { __IO uint32_t A; uint32_t RESERVED0; ... } X_TypeDef;` |
+| Çevre birimi işaretçisi | `#define GPIOD ((GPIO_TypeDef *)GPIOD_BASE)` |
+| Ofset kontrolü | `_Static_assert(offsetof(T, REG) == 0x30u, "...");` |
+| Yapı karşılaştırma | Alan alan; `memcmp` değil |
+| Kablodaki veri | Byte byte veya `memcpy` + endianness çevirme |
+
+---
+
+## <a name="c7-710-karşılaşılabilecek-problemler"></a>7.10 Karşılaşılabilecek Problemler
+
+| Belirti | Sebep | Çözüm |
+|---|---|---|
+| `sizeof` beklenenden büyük, RAM yetmiyor | Dolgu | Alanları büyükten küçüğe sırala; `-Wpadded`, `ptype /o` |
+| İçeriği aynı iki yapı `memcmp`'de farklı | Dolgu byte'ları farklı | Alan alan karşılaştır |
+| Aynı yapının CRC'si her seferinde farklı | Dolgu byte'larında stack'ten kalan çöp | Önce `memset(&s, 0, sizeof s)` |
+| Karşı tarafa gönderilen yapı yanlış okunuyor | Dolgu, farklı hizalama veya byte sırası | Paketi byte byte kur; çok byte'lı alanları açıkça sırala |
+| Paketli yapı alanına işaretçiyle erişimde HardFault | Hizasız işaretçi (`LDRD`/`LDM` veya Cortex-M0) | Alanı `memcpy` ile kopyala; `-Waddress-of-packed-member` uyarılarını dinle |
+| Register yapısında bir alandan sonraki her şey yanlış adreste | `RESERVED` alanı eksik veya fazla | Her register için `_Static_assert(offsetof(...))` |
+| Bit-field ile register'a yazınca başka bir ayar da değişiyor | Her bit-field ayrı oku-değiştir-yaz; `rc_w1` bayrakları temizleniyor | Maske ile tek yazma |
+| Başka derleyicide/ABI'de bit-field'lar ters bitlerde | Bit-field yerleşimi gerçeklemeye bağlı | Kabloya ve donanıma dokunan veride bit-field kullanma |
+| Union'dan okunan değer platforma göre farklı | Byte sırası (endianness) farkı | Byte'lardan kaydırarak birleştir |
+
+---
+
+## <a name="c7-711-mini-proje"></a>7.11 Mini Proje
+
+İki parçalı: (1) UART'tan gelen ikili bir sensör paketini ayrıştıran, bilgisayarda test edilen bir kütüphane; (2) kendi `stm32f407xx.h` başlığımızla yazılmış, struct overlay kullanan bir LED sürücüsü.
+
+### <a name="c7-bölüm-1--sensör-paketi-ayrıştırıcı"></a>Bölüm 1 — Sensör paketi ayrıştırıcı
+
+Bir sensör modülü (veya başka bir MCU) UART üzerinden şu biçimde paketler gönderiyor ([`packet.h`](../code/07_structs/packet/packet.h)):
+
+```text
+  0      1      2      3 ... 3+len-1     3+len
+  +------+------+------+---------------+----------+
+  | 0xA5 | type | len  |   payload     | checksum |
+  +------+------+------+---------------+----------+
+
+  checksum = type, len ve payload byte'larının XOR'u
+  type 0x01 sıcaklık : int16 temp_centi (0.01 °C), uint32 time_ms          (len = 6)
+  type 0x02 ivme     : int16 x, y, z (mg), uint32 time_ms                   (len = 10)
+  Çok byte'lı alanlar little-endian.
+```
+
+<b>Gereksinimler:</b> Paketi doğrula (sync, uzunluk, tip, checksum); bozuk paketi hatayla reddet; sonucu program içinde rahat kullanılacak, hizalı bir yapıya (`sensor_event_t`) koy. Ayrıştırmayı iki yöntemle yaz ve karşılaştır.
+
+<b>Kablodaki düzen: paketli yapılar.</b> Payload'ların byte düzeni dolgusuz yapılarla tarif ediliyor ve boyutları derleme anında kontrol ediliyor:
+
+```c
+struct __attribute__((packed)) payload_accel {
+    int16_t  x, y, z;
+    uint32_t time_ms;          /* ofset 6: hizasız */
+};
+_Static_assert(sizeof(struct payload_accel) == 10, "ivme yükü 10 byte olmalı");
+```
+
+<b>Yöntem 1: union + struct.</b> Ham byte'lar ve yapılandırılmış görünüm aynı bellekte:
+
+```c
+typedef union {
+    uint8_t raw[sizeof(struct pkt_header) + PKT_MAX_PAYLOAD + 1];
+    struct __attribute__((packed)) {
+        struct pkt_header hdr;
+        union {
+            struct payload_temp  temp;
+            struct payload_accel accel;
+            uint8_t              bytes[PKT_MAX_PAYLOAD + 1];
+        } payload;
+    } f;
+} packet_t;
+
+/* packet_parse_union(): */
+memcpy(pkt.raw, buf, n);                        /* byte'ları union'a kopyala */
+out->accel.x = pkt.f.payload.accel.x;           /* aynı byte'lara yapı gözüyle bak */
+```
+
+Kısa ve okunur. Ama çok byte'lı alanları işlemcinin byte sırasıyla okur: little-endian bir işlemcide little-endian protokol için doğru, big-endian bir protokolde veya işlemcide yanlış.
+
+<b>Yöntem 2: byte byte, taşınabilir.</b> Her çok byte'lı alan, byte'larından açıkça kurulur:
+
+```c
+static uint16_t get_le16(const uint8_t *p)
+{
+    return (uint16_t)(p[0] | (p[1] << 8));
+}
+
+static uint32_t get_le32(const uint8_t *p)
+{
+    return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+}
+
+/* packet_parse_portable(): */
+const uint8_t *p = &buf[3];                     /* payload'ın başı */
+out->accel.x = (int16_t)get_le16(&p[0]);
+out->accel.y = (int16_t)get_le16(&p[2]);
+out->accel.z = (int16_t)get_le16(&p[4]);
+out->time_ms = get_le32(&p[6]);
+```
+
+Bu kod her işlemcide, her derleyicide ve hizadan bağımsız olarak doğrudur. Protokol big-endian olsaydı sadece `get_be16`/`get_be32` yazmak yeterdi. (`(int16_t)` dönüşümü 32767'den büyük değerler için gerçeklemeye bağlıdır; GCC ve bütün yaygın derleyiciler ikiye tümleyen olarak çevirir, C23 bunu standart yaptı.)
+
+<b>Test.</b> [`test_packet.c`](../code/07_structs/packet/test_packet.c) iki geçerli paketi iki yöntemle ayrıştırıp karşılaştırıyor ve üç bozuk paketi deniyor:
+
+![test_packet: sıcaklık ve ivme paketlerinin hex dökümü, iki yöntemin aynı sonucu vermesi, bozuk bit, kısa paket ve sync hatalarının yakalanması ve OK](../images/structs/08_packet.png)
+
+```bash
+cd ~/Embedded_System/code/07_structs/packet
+make && ./test_packet
+```
+
+<b>Taşınabilir yöntem yavaş mı?</b> Byte byte okuyup kaydırmak çok komut gibi görünür. Cortex-M4 için derlenmiş koda bakalım:
+
+![packet_arm.lst: packet_parse_portable'da get_le16 tek bir ldrsh.w, get_le32 tek bir ldr.w komutuna dönüşmüş](../images/structs/09_packet_arm.png)
+
+```bash
+make packet_arm.lst
+```
+
+GCC, `p[0] | (p[1] << 8)` desenini tanıyor ve Cortex-M4'ün hizasız erişim desteğini kullanarak <b>tek bir</b> `ldrsh.w` (işaretli 16 bit yükle) ve `ldr.w` komutuna çeviriyor. Taşınabilir kod, bu işlemcide paketli yapı kadar hızlı. Cortex-M0'da derleyici byte okumalarını korur ama kod yine doğrudur. Bu yüzden profesyonel protokol kodunda tercih byte byte (veya `memcpy` + açık byte sırası çevirme) yöntemidir; struct overlay sadece doğrulanmış, aynı mimarili iki uç arasında kullanılır.
+
+<b>Genişletme:</b> Paketleri UART'tan byte byte gelecek şekilde, bir durum makinesiyle (`WAIT_SYNC → TYPE → LEN → PAYLOAD → CHECKSUM`) ayrıştır. Bölüm 24'te bu ayrıştırıcıyı UART kesmesi ve ring buffer ile birleştireceğiz.
+
+### <a name="c7-bölüm-2--struct-overlayli-led-sürücüsü"></a>Bölüm 2 — Struct overlay'li LED sürücüsü
+
+[`led_overlay/main.c`](../code/07_structs/led_overlay/main.c) dört LED'i sırayla yakıyor. Her LED bir port ve pin çifti; tablo Flash'ta:
+
+```c
+typedef struct {
+    GPIO_TypeDef *port;
+    uint8_t       pin;
+} led_t;
+
+static const led_t leds[] = {
+    { GPIOD, 12 }, { GPIOD, 13 }, { GPIOD, 14 }, { GPIOD, 15 },
+};
+
+static void led_init(const led_t *led)
+{
+    led->port->MODER = (led->port->MODER & ~GPIO_MODER_Msk(led->pin))
+                     | (GPIO_MODER_OUTPUT << GPIO_MODER_Pos(led->pin));
+}
+
+static void led_write(const led_t *led, int on)
+{
+    led->port->BSRR = on ? GPIO_BSRR_BS(led->pin) : GPIO_BSRR_BR(led->pin);
+}
+
+int main(void)
+{
+    RCC->AHB1ENR |= RCC_AHB1ENR_GPIODEN_Msk;      /* GPIOD saati */
+    (void)RCC->AHB1ENR;                           /* ES0182 2.2.13: bir okuma bekle */
+    ...
+}
+```
+
+![make: led_overlay.elf 304 byte](../images/structs/10_led_overlay.png)
+
+```bash
+cd ~/Embedded_System/code/07_structs/led_overlay
+make
+make flash
+```
+
+Kodda tek bir sayısal adres yok; her şey başlıktan geliyor. Kartta yeşil, turuncu, kırmızı ve mavi LED yaklaşık 0,15 saniye arayla sırayla yanar. Bir LED'i başka bir porta taşımak (ör. harici bir LED'i PA5'e bağlamak) tablodaki tek bir satırı değiştirmek demektir; tek ek iş o portun saatini açmaktır.
+
+---
+
+## <a name="c7-712-teorik-değerlendirme-soruları"></a>7.12 Teorik Değerlendirme Soruları
+
+1. C standardı yapı üyelerinin sırası ve dolgu hakkında neyi garanti eder, neyi gerçeklemeye bırakır?
+2. `struct { uint8_t a; uint32_t b; uint16_t c; }` Cortex-M4'te kaç byte'tır? Her alanın ofsetini ve dolguları yaz. En küçük sıralama hangisidir?
+3. Bir yapının sonunda neden dolgu olur? Dizi örneğiyle açıkla.
+4. `offsetof` ne döndürür? Hangi başlıktadır?
+5. İki yapıyı `memcmp` ile karşılaştırmak neden hatalı olabilir?
+6. `__attribute__((packed))`'in iki yararı ve iki zararı nedir?
+7. Paketli bir yapının `uint32_t` alanını okumak Cortex-M4 ve Cortex-M0'da nasıl derlenir?
+8. Union ile struct arasındaki fark nedir? Bir union'ın boyutu nasıl belirlenir?
+9. C'de union ile tip dönüştürme (type punning) tanımlı mıdır? C++'ta?
+10. Bit-field'ların register haritalamada kullanılmamasının üç sebebini yaz.
+11. Struct overlay ile register erişiminde yapının alanları neden `volatile` olmalıdır?
+12. RCC yapısında `RESERVED0` alanı unutulursa ne olur? Bu hatayı derleme anında nasıl yakalarsın?
+13. `__I`, `__O` ve `__IO` neyi ifade eder?
+14. Kablodan (UART/CAN/ağ) gelen bir paketi ayrıştırırken struct overlay yerine byte byte okumanın avantajları nelerdir?
+
+### <a name="c7-cevap-anahtarı"></a>Cevap Anahtarı
+
+1. Garanti: üyeler bildirim sırasıyla artan adreslerde; ilk üyenin önünde dolgu yok (yapının adresi = ilk üyenin adresi); boyut her üyeyi tutar. Gerçeklemeye bağlı: her tipin hizası, dolgu miktarı, bit-field yerleşimi.
+2. `a` 0, dolgu 1–3, `b` 4–7, `c` 8–9, sondaki dolgu 10–11: 12 byte. En küçüğü `b, c, a`: 4 + 2 + 1 = 7, sondaki dolguyla 8 byte.
+3. Yapı dizisinde her elemanın alanları da hizalı olmalıdır. Boyut, yapının hizasının katı olmazsa ikinci elemanın alanları hizasız adreslere düşer.
+4. Bir alanın yapının başından byte cinsinden uzaklığını (`size_t`). `<stddef.h>`.
+5. Dolgu byte'larının değeri belirsizdir; alanlar aynı olsa da dolgular farklı olabilir. (Ayrıca `float` alanlarda +0/−0 ve NaN karşılaştırması `memcmp` ile yanlış olur.)
+6. Yararları: kablodaki/dosyadaki byte düzenini birebir tarif eder; bellekten kazandırır. Zararları: hizasız erişim (yavaş; M0'da çok yavaş), hizasız işaretçiler (HardFault riski); taşınabilir değildir ve endianness'ı çözmez.
+7. M4: tek bir hizasız `LDR` (donanım böler). M0: dört `LDRB` ve kaydırma/birleştirme komutları.
+8. Struct'ta her üyenin kendi yeri var, union'da hepsi aynı adreste başlar; aynı anda bir üye anlamlıdır. Boyut: en büyük üyeyi tutan, birliğin hizasının en küçük katı.
+9. C'de tanımlıdır (C11 dipnot 95: byte'lar yeni tip olarak yorumlanır). C++'ta tanımsızdır; `memcpy` veya `std::bit_cast` kullanılır.
+10. (1) Bit sırası ve yerleşimi gerçeklemeye bağlı (taşınabilir değil). (2) Her alan yazımı ayrı oku-değiştir-yaz; ara değerler donanıma görünür, `rc_w1` bayrakları istemeden temizlenir. (3) Erişim genişliği derleyiciye bağlı (byte erişimi kabul etmeyen register'lar).
+11. Register değerleri donanım tarafından değişir ve her okuma/yazmanın bir yan etkisi olabilir; derleyici erişimleri birleştirmemeli, silmemeli ([Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek)).
+12. `APB1RSTR` ve sonraki bütün alanlar 4 byte kayar; `RCC->AHB1ENR` aslında `0x2C`'ye yazar. Her register için `_Static_assert(offsetof(RCC_TypeDef, AHB1ENR) == 0x30u, ...)`.
+13. CMSIS erişim niteleyicileri: `__I` = `volatile const` (salt okunur), `__O` = `volatile` (salt yazılır, belgeleme amaçlı), `__IO` = `volatile` (okunur/yazılır).
+14. Hizadan, dolgudan, işlemcinin byte sırasından ve derleyiciden bağımsızdır; çok byte'lı alanların byte sırası kodda açıkça görünür; Cortex-M4'te derleyici çoğu zaman aynı hızda kod üretir.
+
+---
+
+## <a name="c7-713-uygulamalı-lab-ve-kodlama-soruları"></a>7.13 Uygulamalı Lab ve Kodlama Soruları
+
+Dosyalar: [`code/07_structs/lab/`](../code/07_structs/lab/).
+
+<b>Lab 7.1 — sizeof bilmecesi.</b> Cortex-M4 için her yapının boyutunu tahmin et. [`sizes.c`](../code/07_structs/lab/sizes.c)'deki `ANSWER_x` değerlerini kendi cevaplarınla değiştir ve `make sizes` ile derleyiciye kontrol ettir.
+
+```c
+struct a { char a; int b; char c; };
+struct b { char a; char c; int b; };
+struct c { char a; double d; };
+struct d { short s; char c; };
+struct e { int i; char c[5]; };
+struct f { char c; struct { char x; int y; } in; };
+union  g { char c[5]; int i; };
+struct __attribute__((packed)) h { char a; int b; };
+struct i { uint8_t a : 3; uint8_t b : 6; };
+struct j { uint32_t a : 3; uint32_t b : 6; };
+struct k { char c; uint64_t x; };
+```
+
+![make sizes doğru cevaplarla sessizce geçiyor; make sizes_wrong (a) için 6 cevabıyla static assertion failed hatası veriyor](../images/structs/11_lab_sizes.png)
+
+```bash
+cd ~/Embedded_System/code/07_structs/lab
+make sizes
+make sizes_wrong
+```
+
+<b>Çözüm:</b> (a) 12: 1 + 3 dolgu + 4 + 1 + 3 dolgu. (b) 8: iki `char` yan yana, 2 dolgu, `int`. (c) 16: `double` hizası 8. (d) 4: 2 + 1 + 1 dolgu (hiza 2). (e) 12: 4 + 5 = 9, 4'ün katına 12. (f) 12: iç yapı 8 byte ve hizası 4; dış: 1 + 3 + 8. (g) 8: en büyük üye 5 byte, hiza 4 → 8. (h) 5: dolgu yok. (i) 2: `a` 3 bit; `b` 6 bit kalan 5 bite sığmaz, bir sonraki `uint8_t` birimine geçer. (j) 4: iki alan aynı 32 bitlik birime sığar (9 bit). (k) 16: AAPCS'te `uint64_t`'nin hizası 8; 32 bitlik x86 Linux'ta (i386 System V ABI) aynı yapı 12 byte'tır: hizalama bir ABI kararıdır.
+
+<b>Lab 7.2 — Yeniden sırala.</b> [`reorder.c`](../code/07_structs/lab/reorder.c)'deki 9 alanlı `config_bad` 28 byte. Alan eklemeden, silmeden ve `packed` kullanmadan en küçük hale getir.
+
+<b>Çözüm:</b> Büyükten küçüğe sırala: iki `uint32_t`, iki `uint16_t`, beş 1 byte'lık alan: 4 + 4 + 2 + 2 + 5 = 17, 4'ün katına 20 byte. Dosyadaki `_Static_assert`'ler iki boyutu da doğruluyor; `make reorder` ile `-Wpadded` uyarılarını karşılaştır.
+
+<b>Lab 7.3 — USART register yapısı.</b> RM0090 Bölüm 30.6'daki USART register'larından (`SR`, `DR`, `BRR`, `CR1`, `CR2`, `CR3`, `GTPR`) bir `USART_TypeDef` yaz, her ofseti `_Static_assert` ile doğrula ve USART2'nin taban adresini Tablo 1'den bularak `USART2` işaretçisini tanımla.
+
+<b>Çözüm</b> ([`usart_regs.c`](../code/07_structs/lab/usart_regs.c)): Ofsetler 0x00'dan 0x18'e 4'er artar, arada boşluk yok. USART2 APB1'de, `0x4000 4400`'de:
+
+```c
+typedef struct {
+    __IO uint32_t SR;      /* 0x00 */
+    __IO uint32_t DR;      /* 0x04 */
+    __IO uint32_t BRR;     /* 0x08 */
+    __IO uint32_t CR1;     /* 0x0C */
+    __IO uint32_t CR2;     /* 0x10 */
+    __IO uint32_t CR3;     /* 0x14 */
+    __IO uint32_t GTPR;    /* 0x18 */
+} USART_TypeDef;
+
+#define USART2_BASE   (APB1PERIPH_BASE + 0x4400u)
+#define USART2        ((USART_TypeDef *)USART2_BASE)
+```
+
+Bölüm 23'te bu yapı `stm32f407xx.h`'ye taşınacak.
+
+<b>Lab 7.4 — `container_of`.</b> Bir yapının içindeki bir üyenin adresinden, o üyeyi içeren yapının adresini bulan `container_of(ptr, type, member)` makrosunu yaz. Bir zamanlayıcı listesinde test et: liste kodu sadece `struct list_node`'u bilsin.
+
+<b>Çözüm</b> ([`container_of.c`](../code/07_structs/lab/container_of.c)): Üyenin adresinden üyenin ofsetini çıkar. Byte aritmetiği için önce `char *`'a çevir ([6.2](#c6-62-adres-aritmetiği-ve-diziler)):
+
+```c
+#define container_of(ptr, type, member) \
+    ((type *)((char *)(ptr) - offsetof(type, member)))
+
+struct timer {
+    uint32_t         period_ms;
+    const char      *name;
+    struct list_node node;           /* listeye bu alanla bağlanır */
+};
+
+struct timer *t = container_of(n, struct timer, node);
+```
+
+![container_of programı: offsetof(struct timer, node) 16 (64 bit bilgisayar, Cortex-M4'te 8); led, adc ve log zamanlayıcıları listeden geri bulunuyor; OK](../images/structs/12_lab_container_of.png)
+
+Linux çekirdeğinin listeleri, FreeRTOS'un `ListItem_t`'si ve Zephyr'in `sys_slist`'i bu tekniği kullanır: bir nesne birden fazla listeye, ayrı bellek ayırmadan bağlanabilir.
+
+<b>Lab 7.5 — Bit-field'dan maskeye.</b> Bir sensörün yapılandırma register'ı bir kütüphanede şöyle tanımlanmış (little-endian GCC, ilk alan bit 0):
+
+```c
+typedef struct {
+    uint8_t odr      : 4;    /* çıkış veri hızı */
+    uint8_t bdu      : 1;    /* blok güncelleme */
+    uint8_t zen      : 1;
+    uint8_t yen      : 1;
+    uint8_t xen      : 1;
+} ctrl_reg4_t;
+```
+
+Bunu `_Pos`/`_Msk` makrolarına çevir ve `odr = 6`, üç eksen açık, `bdu = 1` değerini tek bir byte olarak hesapla.
+
+<b>Çözüm:</b>
+
+```c
+#define CTRL4_ODR_Pos  0u
+#define CTRL4_ODR_Msk  (0xFu << CTRL4_ODR_Pos)
+#define CTRL4_BDU_Pos  4u
+#define CTRL4_BDU_Msk  (1u << CTRL4_BDU_Pos)
+#define CTRL4_ZEN_Msk  (1u << 5)
+#define CTRL4_YEN_Msk  (1u << 6)
+#define CTRL4_XEN_Msk  (1u << 7)
+
+uint8_t v = (uint8_t)((6u << CTRL4_ODR_Pos) | CTRL4_BDU_Msk
+                      | CTRL4_ZEN_Msk | CTRL4_YEN_Msk | CTRL4_XEN_Msk);   /* 0xF6 */
+```
+
+Dikkat: Gerçek sensör datasheet'leri (LIS3DSH `CTRL_REG4` gibi) alanları genellikle <b>bit 7'den</b> başlayarak yazar; bit-field tanımı ile datasheet tablosunun sırası ters görünür. Maske makroları bu karışıklığı ortadan kaldırır: her alanın biti açıkça yazılıdır.
+
+---
+
+## <a name="c7-714-mülakat-soruları-ve-cevapları"></a>7.14 Mülakat Soruları ve Cevapları
+
+<b>S1. Şu yapının `sizeof`'u kaçtır? Nasıl küçültürsün? `struct { char c; int i; short s; };`</b>
+
+<b>İdeal cevap:</b> 32 bitlik bir ARM'da (ve çoğu platformda) 12: `c` 0'da, 3 byte dolgu, `i` 4–7, `s` 8–9, yapının hizası 4 olduğu için 2 byte sondaki dolgu. Alanları büyükten küçüğe sıralarsam (`i`, `s`, `c`) 4 + 2 + 1 = 7, sondaki dolguyla 8 byte. `packed` ile 7 olur ama hizasız erişim getirir; sadece kablodaki düzen için kullanırım. Doğrulamak için `sizeof`, `offsetof`, `-Wpadded` veya GDB'de `ptype /o`.
+
+<b>Mülakatçı neyi ölçüyor?</b> Kuralı ezbere değil, sebebiyle (hizalı erişim, dizi elemanları) bilmeni. Cevabın sonunda "hangi ABI?" sorusunu sorman (32 bit ARM, x86-64...) artı puandır.
+
+---
+
+<b>S2. Dolgu (padding) neden var? Derleyici neden alanları kendisi yeniden sıralamıyor?</b>
+
+<b>İdeal cevap:</b> İşlemciler hizalı adreslere tek erişimle ulaşır; hizasız erişim ya daha yavaştır ya da (Cortex-M0, birçok RISC işlemci) hiç desteklenmez. Derleyici her alanı tipinin hizasına oturtmak için boşluk bırakır; sondaki dolgu, yapı dizisinde her elemanın hizalı kalması içindir. C standardı üyelerin bildirim sırasıyla yerleşmesini zorunlu kılar; böylece aynı yapı farklı derleme birimlerinde ve farklı derleyicilerde aynı düzende olur, ilk üyenin adresi yapının adresidir ve "ortak başlangıç dizisi" kuralı çalışır. Sıralamayı programcı yapar.
+
+---
+
+<b>S3. Register haritalamada bit-field kullanır mısın?</b>
+
+<b>İdeal cevap:</b> Hayır. (1) Bitlerin yerleşim sırası, birim genişliği ve taşma davranışı C standardında gerçeklemeye bağlıdır; başlık derleyiciye ve byte sırasına bağımlı olur. (2) Her alan ataması ayrı bir oku-değiştir-yaz üretir: iki alanı değiştirmek iki yazma demektir, donanım ara değeri görür; yazınca temizlenen (`rc_w1`) bayraklı register'larda okunan 1'ler geri yazılıp başka bayraklar temizlenir. (3) Erişim genişliği garanti değildir. Bunun yerine 32 bitlik `volatile` alanlı struct ve `_Pos`/`_Msk` makroları kullanırım; CMSIS de böyle yapar. Bit-field'ları sadece donanıma ve kabloya dokunmayan iç veri için (bayrak kümeleri) kullanırım.
+
+<b>Sık yapılan hata:</b> "Bit-field daha okunur, kullanırım" deyip yerleşim ve erişim sorunlarından habersiz olmak.
+
+---
+
+<b>S4. Bir struct'ı olduğu gibi UART'tan veya ağdan göndermenin sakıncaları nelerdir?</b>
+
+<b>İdeal cevap:</b> (1) Dolgu: karşı taraf farklı derleyici/ABI ile farklı düzen bekleyebilir; dolgu byte'ları da belirsiz veri taşır (bilgi sızıntısı). (2) Byte sırası: little-endian bir MCU ile big-endian bir protokol veya cihaz arasında çok byte'lı alanlar ters okunur. (3) Hizalama: alıcı tarafta tampona struct işaretçisi oturtmak hizasız erişim ve strict aliasing sorunları doğurur. (4) Tip boyutları (`int`, `long`, `bool`, `enum`) platforma göre değişir. (5) Sürümleme: yapı değişince eski cihazlarla uyum bozulur. Çözüm: açıkça tanımlanmış bir kablo formatı (alan sırası, boyut, byte sırası), byte byte serileştirme/ayrıştırma (`put_le32`/`get_le32`), sabit genişlikli tipler, bir sürüm alanı ve CRC. Ya da Protocol Buffers/nanopb, CBOR gibi bir serileştirme formatı.
+
+<b>Mülakatçı neyi ölçüyor?</b> Bellek düzeninin sadece bir derleyici ve bir mimari için geçerli olduğunu, iki sistem arasındaki sözleşmenin ayrıca tanımlanması gerektiğini bilmeni.
+
+---
+
+<b>S5. Union nedir? Gömülü sistemde nerede kullanırsın?</b>
+
+<b>İdeal cevap:</b> Bütün üyeleri aynı adreste başlayan, boyutu en büyük üyesi kadar olan bir tiptir; aynı anda bir üye anlamlıdır. Kullanımlar: (1) Etiketli birlik: bir `enum` ile birlikte farklı tipte mesajları tek bir tiple taşımak (RTOS kuyrukları, komut/olay yapıları). (2) Tip dönüştürme: `float`'ın bitlerine bakmak, 32 bitlik bir değerin byte'larına erişmek; C'de tanımlıdır, C++'ta değil. (3) Bellek tasarrufu: aynı anda kullanılmayan büyük tamponları paylaşmak. Dikkat: union'dan çok byte'lı değer okumak işlemcinin byte sırasına bağlıdır.
+
+---
+
+<b>S6. `__attribute__((packed))` ne yapar? Ne zaman kullanırsın?</b>
+
+<b>İdeal cevap:</b> Dolguyu kaldırır, yapının hizasını 1 yapar. Bir protokol veya dosya formatının byte düzenini birebir tarif etmek için kullanılır. Bedeli: alanlara erişim hizasız olur; Cortex-M4'te `LDR`/`STR` donanımda bölünür (yavaş), Cortex-M0'da derleyici byte byte erişir; paketli bir alanın adresini almak hizasız bir işaretçi üretir ve bu işaretçi `LDRD`/`LDM` ile kullanılırsa HardFault olur (GCC `-Waddress-of-packed-member` ile uyarır). Byte sırası sorununu çözmez. Paketli yapıları sadece sınırda (alma/gönderme) kullanır, veriyi hemen normal hizalı yapılara aktarırım.
+
+---
+
+<b>S7. `offsetof` makrosunu sen yazsaydın nasıl yazardın? `container_of` nedir?</b>
+
+<b>İdeal cevap:</b> Klasik gerçekleme: `#define offsetof(T, m) ((size_t)&(((T *)0)->m))`: 0 adresinde bir `T` varmış gibi yapıp üyenin adresini almak. Bu, standarda göre tanımsız davranışa yakındır (null işaretçi üzerinden üye erişimi), bu yüzden gerçek derleyiciler `__builtin_offsetof` kullanır; standart `<stddef.h>`'deki makroyu kullanmak gerekir. `container_of(ptr, type, member)`, bir üyenin adresinden onu içeren yapının adresini bulur: `(type *)((char *)ptr - offsetof(type, member))`. Linux çekirdeğindeki "intrusive" listelerin temelidir: liste düğümü nesnenin içine gömülür, ayrı bellek ayırmak gerekmez.
+
+---
+
+<b>S8. İki yapıyı `memcmp` ile karşılaştırmak doğru mudur?</b>
+
+<b>İdeal cevap:</b> Genellikle hayır. Dolgu byte'larının değeri belirsizdir: alanları aynı iki yapı, dolgularındaki çöp yüzünden farklı çıkabilir. Ayrıca `float` alanlarda +0.0 ile −0.0 eşit sayılır ama byte'ları farklıdır, NaN kendine eşit değildir ama byte'ları aynı olabilir; işaretçi alanlarında gösterilen içerik karşılaştırılmaz. Doğrusu alan alan karşılaştıran bir fonksiyon yazmaktır. Yapıların hep `memset` ile sıfırlanarak oluşturulduğu ve dolgusuz olduğu garanti ediliyorsa `memcmp` çalışır, ama kırılgandır.
+
+---
+
+<b>S9. HAL kullanmadan bir çevre biriminin register'larına C'de nasıl erişirsin?</b>
+
+<b>İdeal cevap:</b> Reference manual'daki register haritasından bir struct tanımlarım: her register `volatile uint32_t` bir alan, belgedeki sırayla; ayrılmış adres aralıkları `RESERVEDn` alanlarıyla doldurulur. Taban adresi bir işaretçiye çevrilir: `#define GPIOD ((GPIO_TypeDef *)0x40020C00u)`, erişim `GPIOD->ODR`. Her ofseti `_Static_assert(offsetof(GPIO_TypeDef, ODR) == 0x14, ...)` ile doğrularım. Bitler için `_Pos`/`_Msk` makroları. Salt okunur register'lar `volatile const`. Avantajları: tip denetimi, aynı sürücü fonksiyonunun bir port işaretçisi parametresiyle bütün portlarda çalışması, makrolu adreslerle aynı makine kodu. Gerçek projede ST'nin CMSIS aygıt başlığını kullanırım; içinde de tam olarak bu vardır.
+
+---
+
+<b>S10. Esnek dizi üyesi (flexible array member) nedir? Değişken uzunluklu bir paket için nasıl kullanırsın?</b>
+
+<b>İdeal cevap:</b> Yapının son üyesi olarak boyutsuz bir dizi: `struct msg { uint8_t type; uint8_t len; uint8_t data[]; };`. `sizeof(struct msg)` dizi olmadan hesaplanır; yapı, arkasına `len` byte yer ayrılmış bir tamponun üzerine kurulur: `struct msg *m = (struct msg *)buf; m->data[i]`. Değişken uzunluklu protokol mesajlarında başlık ve veriyi tek blokta tutar. Dikkat: tampon yeterince büyük ve hizalı olmalı; yapı `=` ile kopyalanırsa dizi kopyalanmaz. C99'dan önceki `data[1]` hilesi tanımsız davranıştır.
+
+---
+
+<b>S11. Bir yapıyı fonksiyona değerle mi, işaretçiyle mi verirsin? Fonksiyondan yapı döndürmek doğru mudur?</b>
+
+<b>İdeal cevap:</b> Küçük olmayan her yapıyı `const T *` ile veririm: sadece adres (4 byte) taşınır, kopyalama ve stack kullanımı olmaz, `const` de değiştirilmeyeceğini belgeler. Değerle vermek bütün yapıyı stack'e kopyalar; AAPCS'te 4 kelimeye (16 byte) kadar olan kısmı register'larda, fazlası stack'te geçer. Yapı döndürmek geçerlidir; derleyici çağıranın ayırdığı bir alana yazar (gizli bir işaretçi parametresiyle). Küçük yapılar (ör. `{ int16_t x, y; }`) için değerle döndürmek temiz ve verimlidir; büyükler için çağıranın verdiği bir işaretçiye doldurmayı tercih ederim.
+
+---
+
+<b>S12. (Canlı kodlama) Union kullanarak sistemin endianness'ını bulan bir fonksiyon yaz.</b>
+
+<b>İdeal cevap:</b>
+
+```c
+bool is_little_endian(void)
+{
+    union { uint32_t word; uint8_t bytes[4]; } u = { .word = 1u };
+    return u.bytes[0] == 1u;          /* en düşük byte ilk adreste mi? */
+}
+```
+
+C'de union ile tip dönüştürme tanımlıdır. Alternatif: `uint32_t x = 1; return *(uint8_t *)&x == 1;` (karakter tipiyle erişim her zaman geçerlidir). Derleme anında bilmek için GCC'nin `__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__` makrosu daha iyidir: hiç kod üretmez. Cortex-M çekirdekleri neredeyse her zaman little-endian'dır (STM32'lerin hepsi); mimari big-endian'ı isteğe bağlı olarak destekler.
+
+---
+
+## <a name="c7-715-kaynakça"></a>7.15 Kaynakça
+
+<b>Standartlar ve belgeler</b>
+
+- ISO/IEC 9899:2011 (C11), taslak N1570. §6.5.2.3 (üye erişimi, dipnot 95: union ile tip dönüştürme), §6.7.2.1 (yapı ve birlik belirteçleri, bit-field'lar, esnek dizi üyesi), §6.7.10 (`_Static_assert`), §7.19 (`offsetof`).
+- Arm, <i>Procedure Call Standard for the Arm Architecture (AAPCS32)</i>, IHI 0042, 2024Q3. Bölüm 5.3 (bileşik tipler), 8.1.7 (bit-field'ların C eşlemesi), 8.1.7.4 (volatile bit-field'lar).
+- STMicroelectronics, <i>RM0090</i>, Rev 22. Tablo 1 (taban adresleri), 7.3.24 Tablo 35 (RCC register haritası), 8.4.11 Tablo 40 (GPIO register haritası), 30.6 (USART register'ları).
+- STMicroelectronics, [cmsis_device_f4](https://github.com/STMicroelectronics/cmsis_device_f4), `Include/stm32f407xx.h` (Apache-2.0).
+- Arm, CMSIS-Core: `__I`, `__O`, `__IO`, `__IM`, `__OM`, `__IOM` niteleyicileri ve aygıt başlığı kuralları.
+- GCC belgeleri: `packed` ve `aligned` öznitelikleri, [`-Wpadded`, `-Waddress-of-packed-member`](https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html), [`-fstrict-volatile-bitfields`](https://gcc.gnu.org/onlinedocs/gcc/Code-Gen-Options.html).
+- GDB belgeleri: [`ptype /o`](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Symbols.html) (yapı yerleşimi ve boşluklar).
+- MISRA C:2023, Rule 6.1 (bit-field tipleri), Rule 19.2 (`union` kullanımı), Dir 4.6 (boyutu belli tipler).
+
+<b>Kitaplar ve makaleler</b>
+
+- Eric S. Raymond, ["The Lost Art of Structure Packing"](http://www.catb.org/esr/structure-packing/).
+- Peter van der Linden, <i>Expert C Programming</i>, Bölüm 5 ("Thinking of Linking") ve yapı düzeni notları.
+- Michael Barr, <i>Embedded C Coding Standard (BARR-C:2018)</i>, Kural 5.2 (sabit genişlikli tipler), 6.x (bit-field ve union kullanımı).
+- Jacob Beningo, <i>Reusable Firmware Development</i>, Apress, 2017. Bölüm 4–5 (register haritalama, struct overlay, HAL tasarımı).
+- Interrupt (Memfault), ["Embedded C/C++ Unit Testing Basics"](https://interrupt.memfault.com/blog/unit-testing-basics) ve ["Unaligned accesses on Cortex-M"](https://interrupt.memfault.com/blog/) yazıları.
+- Linux çekirdeği, `include/linux/container_of.h` ve `include/linux/list.h`.
+
+
+<div class="page-break"></div>
+
+# <a name="c8-bölüm-8--bellek-yönetimi-stack-heap-ve-statik-bellek"></a>Bölüm 8 — Bellek Yönetimi: Stack, Heap ve Statik Bellek
+
+> <b>Bu bölümde:</b>
+> - STM32F407'nin bellek haritasını datasheet'ten okuyacak; Flash, SRAM1/SRAM2 ve CCM RAM'in ne işe yaradığını, linker script'in RAM'i `.data`, `.bss`, heap ve stack arasında nasıl paylaştırdığını göreceksin.
+> - Bir fonksiyon çağrısının stack'te ne bıraktığını Cortex-M4 assembly'sinde okuyacak, her fonksiyonun stack kullanımını GCC'ye (`-fstack-usage`) hesaplatacaksın.
+> - Özyinelemenin ve kesmelerin stack maliyetini, stack taşmasının belirtilerini ve stack'i "boyayarak" en yüksek kullanımı ölçmeyi öğreneceksin.
+> - `malloc`/`free`'nin bare-metal'de nasıl çalıştığını (`_sbrk`), kod boyutuna maliyetini ve parçalanmayı (fragmentation) bir simülasyonda göreceksin.
+> - Gömülü sistemlerde dinamik bellekten neden kaçınıldığını ve alternatiflerini (statik ayırma, blok havuzu, arena) öğreneceksin.
+> - O(1) çalışan, birim testli bir sabit boyutlu blok havuzu (memory pool) yazacaksın.
+>
+> <b>Ön koşul:</b> [Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek) — bellek bölümleri, [Bölüm 6](#c6-bölüm-6--i̇şaretçiler-ve-fonksiyon-i̇şaretçileri) — işaretçiler, [Bölüm 7](#c7-bölüm-7--struct-union-bit-field-ve-register-haritalama) — hizalama.
+
+---
+
+## <a name="c8-81-bir-programın-bellek-düzeni"></a>8.1 Bir Programın Bellek Düzeni
+
+Masaüstünde her program kendi sanal adres uzayında çalışır; işletim sistemi stack'i büyütür, heap'e sayfa ekler, geçersiz bir erişimde programı durdurur. Bir mikrodenetleyicide bunların hiçbiri yoktur: fiziksel bellek, sabit adreslerde, olduğu gibi programındır. Nereye ne konacağına <b>sen</b> (linker script ile) karar verirsin.
+
+### <a name="c8-belgeden-stm32f407nin-belleği"></a>Belgeden: STM32F407'nin belleği
+
+![DS8626 Figure 18: STM32F40xxx bellek haritası; 0x2000 0000'daki 112 KB ve 16 KB SRAM, 0x1000 0000'daki 64 KB CCM data RAM ve 0x0800 0000'daki Flash işaretli](../images/memory/ds_memory_map_full.png)
+
+<sub>Kaynak: DS8626 Rev 12, Bölüm 5, Figure 18 "STM32F40xxx memory map", s. 73</sub>
+
+① SRAM `0x2000 0000`'dan başlar: önce 112 KB (SRAM1), hemen arkasından 16 KB (SRAM2): toplam 128 KB'lık kesintisiz bir blok. `0x2002 0000`'dan sonrası ayrılmış. ② CCM (core coupled memory) data RAM, 64 KB, `0x1000 0000`'da, ayrı bir yerde. ③ Flash `0x0800 0000`'dan başlar (1 MB).
+
+RM0090 bu blokların farkını anlatıyor:
+
+![RM0090 2.3.1: 192 KB sistem SRAM'i; SRAM1 ve SRAM2 0x2000 0000'da ve bütün AHB master'larınca erişilebilir; CCM 0x1000 0000'da ve sadece CPU tarafından D-bus üzerinden erişilebilir](../images/memory/rm_sram.png)
+
+<sub>Kaynak: RM0090 Rev 22, Bölüm 2.3.1 "Embedded SRAM", s. 68</sub>
+
+① Kartın "192 KB RAM"i tek bir blok değil: 128 KB + 64 KB. ② SRAM1/SRAM2'ye bütün bus master'lar (CPU, DMA, USB, Ethernet) erişebilir. ③ CCM'ye <b>sadece CPU</b> erişebilir: DMA oradaki bir tampona yazamaz.
+
+Bu son ayrıntının pratik bir sonucu var. CCM sıfır bekleme durumlu ve bus matrisinden bağımsız olduğu için stack'i, sık kullanılan değişkenleri veya bir RTOS'un görev stack'lerini koymak için iyi bir yerdir. Ama stack CCM'deyse, stack'teki yerel bir diziyi DMA'ya vermek sessizce çalışmaz (Bölüm 29). Kitaptaki linker script'ler şimdilik sadece 128 KB'lık SRAM'i kullanıyor.
+
+### <a name="c8-linker-script-rami-nasıl-paylaştırır"></a>Linker script RAM'i nasıl paylaştırır?
+
+[Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek)'teki linker script RAM'e sadece `.data` ve `.bss` koyuyordu; stack, RAM'in sonundan (`_estack`) aşağı büyüyordu ve ne kadar yer kaldığını kimse kontrol etmiyordu. Bu bölümün linker script'i ([`code/08_memory/common/linker.ld`](../code/08_memory/common/linker.ld)) heap ve stack için açıkça yer ayırıyor:
+
+```ld
+HEAP_SIZE  = DEFINED(HEAP_SIZE)  ? HEAP_SIZE  : 4K;
+STACK_SIZE = DEFINED(STACK_SIZE) ? STACK_SIZE : 4K;
+
+_estack = ORIGIN(SRAM) + LENGTH(SRAM);      /* stack'in tepesi: RAM'in sonu */
+_sstack = _estack - STACK_SIZE;             /* stack için ayrılan alanın en alt adresi */
+...
+    ._heap (NOLOAD) :
+    {
+        . = ALIGN(8);
+        _sheap = .;
+        end = .;                            /* newlib'in beklediği ad */
+        . = . + HEAP_SIZE;
+        _eheap = .;
+    } > SRAM
+
+    ASSERT(_eheap <= _sstack, "RAM yetmiyor: .data + .bss + heap + stack > 128 KB")
+```
+
+Sonuçta RAM şöyle bölünür:
+
+```text
+0x2000 0000  +------------------+
+             | .data            |  ilk değerli global/static (Flash'tan kopyalanır)
+             | .bss             |  ilk değersiz global/static (sıfırlanır)
+  _sheap ->  +------------------+
+             | heap      (4 KB) |  malloc buradan verir, YUKARI büyür
+  _eheap ->  +------------------+
+             |                  |
+             |  kullanılmayan   |  (ASSERT: heap ile stack çakışamaz)
+             |                  |
+ _sstack ->  +------------------+
+             | stack     (4 KB) |  AŞAĞI büyür
+ _estack ->  +------------------+  0x2002 0000 = başlangıç SP (vektör tablosunun ilk kelimesi)
+```
+
+`ASSERT` sayesinde `.data + .bss + heap + stack` 128 KB'ı aşarsa program <b>link aşamasında</b> hata verir. Ama dikkat: bu, ayrılan alanların sığdığını garanti eder, stack'in 4 KB'ı aşmayacağını değil. Stack'in gerçekte ne kadar büyüdüğünü kimse kontrol etmez; [8.3](#c8-83-stack-taşması)'te onu ölçeceğiz.
+
+---
+
+## <a name="c8-82-stack-fonksiyon-çağrısı-ve-stack-çerçevesi"></a>8.2 Stack: Fonksiyon Çağrısı ve Stack Çerçevesi
+
+Stack, fonksiyonların yerel değişkenlerini, kaydedilmesi gereken register'larını ve dönüş adreslerini tutan bellek bölgesidir. Cortex-M4'ün stack'i <b>tam azalan</b> (full descending) bir stack'tir:
+
+![PM0214 2.1.2: işlemci tam azalan stack kullanır; SP son yazılan elemanı gösterir, push önce SP'yi azaltır sonra yazar](../images/memory/pm_stack.png)
+
+<sub>Kaynak: PM0214 Rev 10, Bölüm 2.1.2 "Stacks", s. 17</sub>
+
+① "Azalan": stack düşük adreslere doğru büyür. "Tam": SP, en son yazılan elemanı gösterir; `push` önce SP'yi 4 azaltır, sonra yazar. Bu yüzden başlangıç SP'si RAM'in sonunun <b>bir ötesi</b> olabilir (`0x2002 0000`): ilk `push` `0x2001 FFFC`'ye yazar.
+
+### <a name="c8-bir-çağrının-stackte-bıraktığı-iz"></a>Bir çağrının stack'te bıraktığı iz
+
+[`stack_usage.c`](../code/08_memory/stack_usage.c)'deki iki fonksiyonun Cortex-M4 koduna bakalım:
+
+![stack_usage.lst: with_buffer LR'yi push ediyor ve SP'den 68 çıkarıyor, buf SP'nin gösterdiği yer; sum_rec r4 ve LR'yi push ediyor, SP'den 8 çıkarıyor ve kendini çağırıyor](../images/memory/02_stack_frame.png)
+
+```bash
+cd ~/Embedded_System/code/08_memory
+make stack_usage.lst
+```
+
+`with_buffer` 64 byte'lık yerel bir dizi kullanıyor ve başka bir fonksiyonu (`consume`) çağırıyor:
+
+```text
+push {lr}          LR'yi (dönüş adresini) sakla: bl consume LR'yi ezecek
+sub  sp, #68       64 byte dizi + 4 byte: SP 8'in katı kalsın
+...                buf = SP; dizi stack'te
+add  sp, #68       çerçeveyi kaldır
+ldr.w pc, [sp], #4 kaydedilen LR'yi PC'ye yükle: geri dön
+```
+
+Bir fonksiyonun stack çerçevesinde (stack frame) şunlar olabilir: kaydedilmesi gereken register'lar (AAPCS'e göre `r4`–`r11` çağrılan fonksiyonun sorumluluğundadır), dönüş adresi (LR, fonksiyon başka bir fonksiyon çağırıyorsa), register'lara sığmayan yerel değişkenler, adresi alınan yereller ve dördüncüden sonraki argümanlar. Yaprak fonksiyonlar (başka fonksiyon çağırmayanlar) çoğu zaman hiç stack kullanmaz: her şey register'larda biter.
+
+Neden 64 değil 68? AAPCS, bir fonksiyon çağrılırken SP'nin 8'in katı olmasını şart koşar:
+
+![AAPCS32 6.2.1.2: genel bir arayüzde SP mod 8 = 0; stack çift kelime hizalı olmalı](../images/memory/aapcs_stack_align.png)
+
+<sub>Kaynak: Arm IHI 0042 AAPCS32, 2024Q3, Bölüm 6.2.1.2 "Stack constraints at a public interface", s. 21</sub>
+
+`push {lr}` 4 byte, dizi 64 byte: toplam 68 de 8'in katı değil; 4 byte daha eklenince 72 olur. (`double` ve `uint64_t`'nin hizası 8 olduğu için, stack'te onlara hizalı yer açılabilmesi gerekir.)
+
+### <a name="c8-gccye-stack-kullanımını-sormak"></a>GCC'ye stack kullanımını sormak
+
+Her fonksiyonun çerçeve boyutunu listeden hesaplamak zahmetlidir. GCC'nin `-fstack-usage` seçeneği bunu her fonksiyon için bir `.su` dosyasına yazar:
+
+![make stack_usage.su: leaf 0, with_buffer 72, big_local 1032, sum_rec 16, sum_iter 0 static; vla 8 dynamic](../images/memory/01_stack_usage.png)
+
+```bash
+make stack_usage.su
+cat stack_usage.su
+```
+
+| Fonksiyon | Byte | Yorum |
+|---|---|---|
+| `leaf` | 0 | Yaprak fonksiyon, her şey register'larda |
+| `with_buffer` | 72 | 64 byte dizi + LR + hiza |
+| `big_local` | 1032 | 1 KB'lık yerel dizi: 4 KB'lık stack'in dörtte biri tek bir fonksiyonda |
+| `sum_rec` | 16 | <b>Çağrı başına</b>; listenin uzunluğuyla çarpılır |
+| `sum_iter` | 0 | Aynı iş döngüyle |
+| `vla` | 8, <b>dynamic</b> | Değişken uzunluklu dizi (`uint8_t tmp[n]`): boyut çalışma anında belli olur, üst sınır yok |
+
+`.su` dosyası her fonksiyonun <b>kendi</b> çerçevesini verir. Programın toplam stack ihtiyacı, çağrı grafiğindeki en derin yolun üzerindeki çerçevelerin toplamıdır: `main` → `a` → `b` → `c` zincirinde `su(main) + su(a) + su(b) + su(c)`. Bunu elle veya araçlarla (GCC `-fcallgraph-info`, puncover, ticari statik analizörler) hesaplarsın ([Lab 8.4](#c8-812-uygulamalı-lab-ve-kodlama-soruları)).
+
+### <a name="c8-özyinelemenin-bedeli"></a>Özyinelemenin bedeli
+
+`sum_rec` her düğüm için kendini çağırır ve her çağrı 16 byte'lık yeni bir çerçeve açar. 100 düğümlük bir liste 1,6 KB; 1000 düğümlük bir liste 16 KB stack ister: 4 KB'lık stack'i dört kez taşırır. Aynı işi yapan `sum_iter`'in stack kullanımı sıfırdır ve liste uzunluğundan bağımsızdır.
+
+> [!NOTE]
+> GCC bazen özyinelemeyi kendisi döngüye çevirir. Bu bölümün kart programında (`watermark.elf`) `return n->value + sum_rec(n->next);` satırı `-O2`'de tam olarak böyle bir döngüye dönüştü; bu yüzden orada `-fno-optimize-sibling-calls` ile derleniyor. `stack_usage.c`'de ise GCC özyinelemeyi kendi içine 7 kat açıp 48 byte'lık bir çerçeve üretmişti (`noinline` bunu engelliyor). Derleyicinin seni kurtarmasına güvenme: stack ihtiyacı belirsiz olan özyinelemeyi gömülü kodda kullanma ya da derinliğini sınırla. MISRA C Rule 17.2 özyinelemeyi tamamen yasaklar.
+
+### <a name="c8-kesmeler-de-stack-kullanır"></a>Kesmeler de stack kullanır
+
+Bir kesme geldiğinde işlemci, o an çalışan kodun register'larını otomatik olarak stack'e yazar:
+
+![PM0214 Figure 12: Cortex-M4 istisna stack çerçevesi; FPU kullanılmıyorsa 8 kelime (R0-R3, R12, LR, PC, xPSR), kullanılıyorsa S0-S15 ve FPSCR ile 26 kelime](../images/memory/pm_stack_frame.png)
+
+<sub>Kaynak: PM0214 Rev 10, Bölüm 2.3.7 "Exception entry and return", Figure 12, s. 43</sub>
+
+① FPU kullanılmıyorsa 8 kelime (32 byte): `R0`–`R3`, `R12`, `LR`, `PC`, `xPSR`. ② Kesilen kod FPU kullanıyorsa kayan nokta register'ları da eklenir: 26 kelime (104 byte), hizalama ile 108 byte'a kadar. Bunun üzerine kesme fonksiyonunun kendi çerçevesi gelir.
+
+Bare-metal bir programda (RTOS'suz) hem ana kod hem kesmeler aynı stack'i (MSP) kullanır. İç içe kesmeler (yüksek öncelikli bir kesme düşük öncelikliyi keserse) bu maliyetleri üst üste koyar. Bu yüzden en kötü durum stack ihtiyacı:
+
+```text
+en derin ana kod yolu  +  her öncelik seviyesi için (istisna çerçevesi + en derin ISR yolu)
+```
+
+Bölüm 17'de kesme öncelikleri, Bölüm 32'de RTOS'ta her görevin ayrı stack'i bu hesabın parçası olacak.
+
+---
+
+## <a name="c8-83-stack-taşması"></a>8.3 Stack Taşması
+
+Stack ayrılan alanı aşarsa altındaki belleğe yazar. Masaüstünde bu "segmentation fault" demektir; MCU'da genellikle <b>hiçbir şey olmaz</b>, en azından hemen. Bizim yerleşimimizde stack'in altında boş alan, onun altında heap, onun altında `.bss` ve `.data` var. Taşan stack önce heap'teki verileri, sonra global değişkenleri sessizce ezer. Belirtiler:
+
+- Global bir değişken veya bir durum bayrağı, kimse yazmadığı halde değişiyor.
+- Program bazı girdilerde (uzun bir komut, derin bir menü, çok sayıda iç içe kesme) rastgele çöküyor; hata ayıklayıcıda bakınca çöküş yeri her seferinde farklı.
+- HardFault: ezilen bir dönüş adresi (LR) veya fonksiyon işaretçisi geçersiz bir yere atlatıyor.
+- Hata `-O0`'da çıkmıyor, `-O2`'de çıkıyor (veya tersi): optimizasyon çerçeve boyutlarını değiştirdi.
+
+### <a name="c8-statik-analiz-derleme-anında"></a>Statik analiz: derleme anında
+
+GCC'ye bir sınır verip onu aşan fonksiyonlar için uyarı istemek en ucuz önlemdir:
+
+![make stack_warn: big_local için stack usage is 1032 bytes, vla için stack usage might be unbounded uyarısı](../images/memory/03_stack_warn.png)
+
+```bash
+make stack_warn
+```
+
+`-Wstack-usage=256` her fonksiyonu tek tek kontrol eder; toplam derinliği bilmez. Büyük yerel dizileri ve VLA'ları yakalamak için yeterlidir. Büyük bir tampon gerçekten gerekiyorsa onu `static` yap (`.bss`'e taşınır, boyutu `size` çıktısında görünür) veya bir havuzdan al.
+
+### <a name="c8-dinamik-ölçüm-stacki-boyamak"></a>Dinamik ölçüm: stack'i boyamak
+
+Statik analiz fonksiyon işaretçilerini, özyinelemeyi ve kesmeleri tam göremez. Pratikte en güvenilir yöntem, programı gerçekçi bir yük altında çalıştırıp stack'in <b>en çok</b> nereye kadar indiğini ölçmektir. Fikir basit:
+
+1. Açılışta stack bölgesinin kullanılmayan kısmını bilinen bir desenle (`0xC5C5C5C5`) doldur.
+2. Programı çalıştır.
+3. Bölgenin en altından yukarı doğru tara: desenin bozulmadığı ilk kelimenin üstü bir şekilde kullanılmıştır. Bu, şimdiye kadarki <b>en yüksek su seviyesidir</b> (high-water mark).
+
+```c
+void stack_paint(uint32_t *bottom, uint32_t *top)
+{
+    for (volatile uint32_t *p = bottom; p < top; p++) {
+        *p = STACK_PAINT_PATTERN;
+    }
+}
+
+size_t stack_high_water(const uint32_t *bottom, const uint32_t *top)
+{
+    const volatile uint32_t *p = bottom;
+    while (p < top && *p == STACK_PAINT_PATTERN) {   /* alttan yukarı: bozulmamış kelimeler */
+        p++;
+    }
+    return (size_t)(top - (const uint32_t *)p) * sizeof(uint32_t);
+}
+```
+
+Fonksiyonlar donanımdan bağımsız olduğu için önce bilgisayarda, sahte bir stack (dizi) üzerinde test ediliyor ([`watermark_test.c`](../code/08_memory/watermark_test.c)):
+
+![watermark_test: boyandıktan sonra 0, 200 byte kullanınca 200, sonra 64 byte kullanınca yine 200 (en yüksek seviye kalır), bütün bölge kullanılınca 1024 byte; OK](../images/memory/04_watermark_test.png)
+
+```bash
+make watermark_test && ./watermark_test
+```
+
+Kartta aynı fonksiyonlar linker script'in verdiği sınırlarla kullanılıyor ([`watermark_main.c`](../code/08_memory/watermark_main.c)): `main` başında `_sstack`'ten o anki SP'nin biraz altına kadar boya, 200 düğümlük bir listeyi özyinelemeyle topla, en yüksek kullanımı `g_stack_used`'a yaz; kullanım ayrılan alanın %75'inin altındaysa yeşil, üstündeyse kırmızı LED'i yak.
+
+![make watermark.elf: program boyutu ve nm ile _ebss, _sheap, _eheap, _sstack ve _estack adresleri; g_stack_used değişkeninin adresi](../images/memory/05_watermark_elf.png)
+
+```bash
+make watermark.elf
+```
+
+Sembollerden yerleşimi okuyabiliyorsun: `.bss` `0x2000 0648`'de bitiyor, heap `0x2000 0648`–`0x2000 1648` (4 KB), stack için ayrılan alan `0x2001 F000`–`0x2002 0000` (4 KB). Bu derlemede `sum_rec` çağrı başına 8 byte (`push {r4, lr}`) kullanıyor: 200 düğüm × 8 = 1600 byte, artı `main`'in ve açılış kodunun çerçeveleri. Kartta `g_stack_used`'ı GDB ile okuyabilirsin (Bölüm 37):
+
+```text
+(gdb) print g_stack_used
+```
+
+Beklenen değer 1,6–1,7 KB civarıdır; yeşil LED yanmalı. `NODES`'u 500'e çıkarırsan kullanım 4 KB'ı geçer ve stack taşar: büyük ihtimalle `.bss`'teki `s_pool` listesinin son düğümleri ezilir ve program ya yanlış toplam hesaplar ya da HardFault'a düşer. Bu deneyi yapıp sonucu gözlemle.
+
+> [!TIP]
+> Profesyonel projelerde aynı ölçüm sürekli yapılır: bir görev periyodik olarak su seviyesini kontrol eder ve bir eşiği aşarsa uyarı kaydeder. FreeRTOS'un `uxTaskGetStackHighWaterMark()` fonksiyonu tam olarak bu tekniği kullanır (Bölüm 33).
+
+### <a name="c8-taşmayı-yakalamak"></a>Taşmayı yakalamak
+
+Ölçmek, taşmayı <b>önlemez</b>. Taşma anında hemen bir fault almak için üç yöntem var:
+
+- <b>Stack'i RAM'in en altına koymak.</b> Stack `0x2000 0000`'dan yukarıda başlar ve `.data`/`.bss` onun üstüne konursa, taşan stack `0x2000 0000`'ın altına iner. Bellek haritasına göre ([8.1](#c8-81-bir-programın-bellek-düzeni)) orası ayrılmış (reserved) bir bölgedir: ilk yazma bir BusFault üretir. Maliyetsiz ve etkili bir yöntemdir; linker script'te sadece bölümlerin sırası değişir (Bölüm 13).
+- <b>MPU koruma bölgesi.</b> Stack'in altına 32 byte'lık erişimsiz bir MPU bölgesi koymak; taşma MemManage fault'a dönüşür (Bölüm 30).
+- <b>Kanarya.</b> Stack'in en altına bilinen bir değer yazıp periyodik olarak kontrol etmek. Taşmayı sonradan fark eder, ama hiçbir donanım gerektirmez. (`-fstack-protector` ise fonksiyon içindeki tampon taşmalarını yakalamak için her çerçeveye kanarya koyar; ayrı bir konudur.)
+
+Cortex-M33 gibi Armv8-M çekirdeklerinde `MSPLIM`/`PSPLIM` register'ları stack sınırını donanımla denetler; Cortex-M4'te bu yoktur.
+
+---
+
+## <a name="c8-84-heap-malloc-ve-free-nasıl-çalışır"></a>8.4 Heap: `malloc` ve `free` Nasıl Çalışır?
+
+Heap, program çalışırken istendiği kadar ayrılan, istendiğinde geri verilen bellektir. Masaüstünde `malloc` işletim sisteminden bellek ister. Bare-metal'de işletim sistemi yoktur; C kütüphanesi (Arm GCC ile gelen newlib/newlib-nano) bellek ihtiyacını tek bir fonksiyona bırakır: `_sbrk`. Onu sen yazarsın ([`heap_cost/sbrk.c`](../code/08_memory/heap_cost/sbrk.c)):
+
+```c
+extern uint8_t _sheap[], _eheap[];          /* linker.ld */
+
+void *_sbrk(ptrdiff_t incr)
+{
+    static uint8_t *brk = _sheap;           /* heap'in şu anki sonu */
+    uint8_t *prev = brk;
+
+    if (incr > _eheap - brk) {              /* heap bitti */
+        errno = ENOMEM;
+        return (void *)-1;
+    }
+    brk += incr;
+    return prev;
+}
+```
+
+`malloc` boş bir blok bulamazsa `_sbrk` ile heap'in sonunu ileri iter; `_sbrk` linker script'in ayırdığı `_sheap`–`_eheap` aralığını aşmaz. Birçok hazır `_sbrk` gerçeklemesi (eski CubeIDE şablonları gibi) sınır olarak heap'in sonu yerine <b>o anki SP</b>'yi kullanır: heap stack'e kadar büyüyebilir ve ikisi sessizce çarpışır.
+
+### <a name="c8-kod-boyutuna-maliyeti"></a>Kod boyutuna maliyeti
+
+Aynı işi statik bir diziyle ve `malloc`/`free` ile yapan iki program ([`heap_cost/main.c`](../code/08_memory/heap_cost/main.c)):
+
+![heap_cost: static.elf 212 byte text ve 72 byte bss; heap.elf 880 byte text, 84 byte data ve 4116 byte bss; nm ile _malloc_r, _free_r, sbrk_aligned ve _impure_data'nın newlib-nano'dan geldiği görülüyor](../images/memory/07_heap_cost.png)
+
+```bash
+cd ~/Embedded_System/code/08_memory/heap_cost
+make
+make syms
+```
+
+`malloc` kullanmak (newlib-nano, en küçük C kütüphanesiyle) Flash'a yaklaşık 670 byte ve RAM'e 84 byte (`_impure_data`: kütüphanenin her iş parçacığı için tuttuğu durum) ekledi; bunun üzerine 4 KB heap. 1 MB Flash'lı bir STM32F407'de bu önemsiz görünebilir, ama 16 KB Flash'lı bir MCU'da değildir. Asıl maliyet ise boyutta değil, davranışta.
+
+### <a name="c8-parçalanma-fragmentation"></a>Parçalanma (fragmentation)
+
+`malloc`'un en büyük sorunu, uzun süre çalışan bir sistemde belleğin parçalanmasıdır. Toplam boş bellek yeterli olduğu halde, istenen boyutta <b>bitişik</b> bir boş alan kalmayabilir. [`heap_sim.c`](../code/08_memory/heap_sim.c) 512 byte'lık bir dizi üzerinde basit bir "ilk sığan" (first-fit) ayırıcıyla bunu gösteriyor. Her bloğun önünde 8 byte'lık bir başlık var:
+
+![heap_sim: 7 x malloc(64) heap'i dolduruyor; B, D, F serbest bırakılınca 192 byte boş ama en büyük blok 64 byte ve malloc(128) NULL dönüyor; C de serbest kalınca bloklar birleşip 208 byte oluyor ve malloc(128) başarılı](../images/memory/06_heap_sim.png)
+
+```bash
+cd ~/Embedded_System/code/08_memory
+make heap_sim && ./heap_sim
+```
+
+- 7 tane 64 byte'lık blok heap'i dolduruyor (her biri 64 + 8 başlık = 72 byte). Son blok 72 byte: kalan 8 byte ayrı bir bloğa bölünmeye değmedi.
+- B, D ve F serbest bırakılınca 192 byte boş, ama en büyük boş blok 64 byte. `malloc(128)` <b>NULL</b> dönüyor.
+- C de serbest bırakılınca B, C ve D birleşiyor (208 byte) ve istek karşılanıyor.
+
+Gerçek bir cihazda bu durum günler sonra, belirli bir mesaj sırasından sonra ortaya çıkar: test sırasında hiç görülmemiş bir "bellek yetmedi" hatası. Bu tür hataları laboratuvarda tekrar üretmek neredeyse imkânsızdır.
+
+İki terim: <b>Dış parçalanma</b> (external fragmentation) yukarıdaki durumdur: boş alanlar küçük parçalara bölünmüş. <b>İç parçalanma</b> (internal fragmentation), ayrılan bloğun istenenden büyük olmasıyla boşa giden alandır: 20 byte istenip 24 byte verilmesi, her blok başına 8 byte'lık başlık.
+
+### <a name="c8-sızıntı-memory-leak"></a>Sızıntı (memory leak)
+
+`free` edilmeyen her blok, program bitene kadar kayıptır; gömülü bir cihazda program hiç bitmez. Sızıntılar genellikle hata yollarında olur: fonksiyon bir hata bulup erken döner ve ayırdığı belleği bırakmayı unutur ([Lab 8.3](#c8-812-uygulamalı-lab-ve-kodlama-soruları)). Masaüstünde Valgrind ve AddressSanitizer bunu bulur; MCU'da genellikle bunlar yoktur. Bu yüzden gömülü kod `malloc` sarmalayıcıları ve heap istatistikleriyle (açık blok sayısı, en düşük boş bellek) izlenir.
+
+---
+
+## <a name="c8-85-gömülü-sistemde-neden-dinamik-bellekten-kaçınılır"></a>8.5 Gömülü Sistemde Neden Dinamik Bellekten Kaçınılır?
+
+| Sorun | Neden önemli? |
+|---|---|
+| Parçalanma | Uzun süre çalışan sistemde zamanla `malloc` başarısız olur; test sırasında görülmez |
+| Belirsiz süre | `malloc` uygun bloğu ararken listeyi dolaşır; süresi heap'in durumuna bağlıdır. Gerçek zamanlı bir döngüde (motor kontrolü, ses) kabul edilemez |
+| Hata yönetimi | Her `malloc` çağrısı NULL dönebilir. Bir kesme içinde veya bir sürücünün derinliklerinde "bellek yok" durumunda ne yapılacak? |
+| Sızıntı | Hata yollarındaki eksik `free`'ler cihazı günler sonra çökertir |
+| Kesme/görev güvenliği | newlib'in `malloc`'u kesmeden çağrılamaz; RTOS'ta kilit gerektirir (`__malloc_lock`) |
+| Doğrulama | Toplam RAM ihtiyacı derleme anında bilinemez; `size` çıktısı gerçeği söylemez |
+
+Bu yüzden güvenlik kritik standartlar dinamik belleği kısıtlar veya yasaklar:
+
+- <b>MISRA C:2023 Rule 21.3</b>: `<stdlib.h>`'nin bellek ayırma fonksiyonları (`malloc`, `calloc`, `realloc`, `free`) kullanılmamalıdır.
+- <b>NASA/JPL "The Power of 10" Kural 3</b>: başlatma tamamlandıktan sonra dinamik bellek ayırma yapılmamalıdır.
+- Otomotivde (ISO 26262), havacılıkta (DO-178C) ve tıbbi cihazlarda (IEC 62304) dinamik bellek, ya tamamen yasaktır ya da ayrıntılı gerekçe ister.
+
+Yaygın ve kabul gören bir uzlaşma: <b>sadece açılışta ayır, hiç serbest bırakma</b>. Sistem başlarken yapılandırmaya göre tamponlar ayrılır; sonra hiç `free` yapılmaz. Parçalanma olamaz, sızıntı olamaz, açılışta yetmezse hemen fark edilir. FreeRTOS'un `heap_1.c` şeması tam olarak budur.
+
+---
+
+## <a name="c8-86-alternatifler-statik-ayırma-blok-havuzu-ve-arena"></a>8.6 Alternatifler: Statik Ayırma, Blok Havuzu ve Arena
+
+<b>Statik ayırma.</b> Bellek ihtiyacı derleme anında biliniyorsa en iyisi budur: global veya `static` diziler. Boyut `size` çıktısında görünür, linker sığmazsa hata verir, çalışma anında hiçbir maliyet yoktur.
+
+```c
+static uint8_t s_rx_buffer[256];             /* UART alım tamponu */
+static struct sensor_sample s_log[128];      /* son 128 ölçüm */
+```
+
+<b>Sabit boyutlu blok havuzu (memory pool).</b> Çalışma anında ayırma gerekiyorsa ama nesnelerin boyutu belliyse (mesajlar, paketler, zamanlayıcılar): N tane eşit boyutlu blok önceden ayrılır, `alloc` ve `free` bunlardan birini verir/geri alır. Bütün bloklar aynı boyutta olduğu için parçalanma olamaz; hem `alloc` hem `free` O(1)'dir. Bu bölümün mini projesi ([8.10](#c8-810-mini-proje)).
+
+<b>Arena (bump) ayırıcı.</b> Büyük bir bloktan sırayla parça verilir; tek tek serbest bırakma yoktur, hepsi birlikte sıfırlanır. Bir mesajı ayrıştırmak, bir komutu işlemek gibi "başla – kullan – hepsini bırak" işleri için idealdir. `alloc` bir toplama işlemidir ([Lab 8.2](#c8-812-uygulamalı-lab-ve-kodlama-soruları)).
+
+<b>RTOS heap şemaları.</b> FreeRTOS beş tane sunar: `heap_1` (sadece ayır), `heap_2` (eski, birleştirmesiz), `heap_3` (`malloc`'u kilitle sarar), `heap_4` (birleştirmeli first-fit, en yaygın), `heap_5` (birden fazla bellek bölgesi, ör. SRAM + CCM). Bölüm 33'te.
+
+| Yöntem | Ayırma süresi | Parçalanma | Serbest bırakma | Tipik kullanım |
+|---|---|---|---|---|
+| Statik | Yok (derleme anı) | Yok | Yok | Tamponlar, tablolar, sürücü durumları |
+| Blok havuzu | O(1) | Yok (iç parçalanma olabilir) | Tek tek, O(1) | Mesajlar, paketler, olaylar |
+| Arena | O(1) | Yok | Hepsi birden | Ayrıştırma, istek başına geçici veri |
+| `malloc`/`free` | Belirsiz | Var | Tek tek | Masaüstü; gömülüde sadece açılışta |
+
+---
+
+## <a name="c8-87-segmentation-fault-mcuda-neye-karşılık-gelir"></a>8.7 "Segmentation Fault" MCU'da Neye Karşılık Gelir?
+
+Bir MCU'da işletim sistemi olmadığı için "segmentation fault" mesajı da yoktur. Geçersiz bir bellek erişiminin sonucu, adresin bellek haritasında nereye düştüğüne bağlıdır:
+
+| Erişim | Ne olur? |
+|---|---|
+| Geçerli RAM'in içinde ama başka bir değişkenin üzerinde (taşma, sarkan işaretçi) | <b>Hiçbir şey</b>: sessiz bozulma. En tehlikelisi |
+| `0x0000 0000` (NULL) | Okuma Flash'ın aynasından değer döndürür, yazma iptal edilir ([6.9](#c6-69-tehlikeli-adresler-null-sarkan-hizasız)) |
+| Ayrılmış (reserved) bir bölge, ör. `0x2002 0000` – `0x3FFF FFFF` | <b>BusFault</b>; BusFault açılmadıysa <b>HardFault</b> |
+| Saati kapalı bir çevre biriminin register'ı | Okuma 0 döner, yazma etkisizdir; hata yok |
+| MPU'nun yasakladığı bir bölge | <b>MemManage</b> fault (MPU yapılandırılmışsa) |
+| Hizasız `LDRD`/`LDM` veya en düşük biti 0 olan bir dallanma adresi | <b>UsageFault</b> |
+
+Fault işleyicisi yazılmadıysa bütün bunlar startup kodundaki `Default_Handler`'ın sonsuz döngüsünde biter ([Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek)): program "donmuş" görünür. Bölüm 30'da fault register'larını (`CFSR`, `HFSR`, `BFAR`) okuyup hatanın hangi adresten ve hangi komuttan kaynaklandığını bulan bir fault işleyicisi yazacağız. Masaüstündeki "segmentation fault"un MCU'daki en yakın karşılığı budur: ama onu senin kurman gerekir.
+
+---
+
+## <a name="c8-88-özet"></a>8.8 Özet
+
+- STM32F407: 128 KB SRAM (`0x2000 0000`, DMA erişebilir) + 64 KB CCM (`0x1000 0000`, sadece CPU). Linker script RAM'i `.data`, `.bss`, heap ve stack arasında paylaştırır; `ASSERT` ayrılan alanların sığdığını denetler, stack'in gerçek kullanımını değil.
+- Cortex-M stack'i tam azalan; SP genel arayüzlerde 8'in katı. Çerçevede kaydedilen register'lar, LR, yerel diziler ve hiza dolgusu olur.
+- `-fstack-usage` fonksiyon başına kullanımı, `-Wstack-usage=N` sınırı aşanları gösterir. Toplam ihtiyaç = en derin çağrı yolu + her kesme seviyesi için istisna çerçevesi (32 veya 104+ byte) ve ISR'ın kendi yolu.
+- Özyineleme ve VLA stack ihtiyacını belirsizleştirir; döngü ve sabit boyutlu tampon kullan.
+- Stack taşması MCU'da genellikle sessizdir. Ölç (stack boyama), sınırla (`-Wstack-usage`), yakala (stack'i RAM'in altına koymak, MPU, kanarya).
+- Bare-metal `malloc` `_sbrk` ile heap'ten bellek alır; kod ve RAM maliyeti, belirsiz süre, parçalanma ve sızıntı getirir. Gömülüde sadece açılışta kullan veya hiç kullanma.
+- Alternatifler: statik ayırma, sabit boyutlu blok havuzu (O(1), parçalanmasız), arena.
+
+| Akılda kalsın | |
+|---|---|
+| Fonksiyon başına stack | `-fstack-usage` → `.su` |
+| Büyük çerçeve uyarısı | `-Wstack-usage=256` |
+| Kesme çerçevesi | 8 kelime (32 B); FPU ile 26 kelime (104 B) |
+| Stack ölçümü | Boya (`0xC5C5C5C5`), çalıştır, alttan tara |
+| `_sbrk` sınırı | Linker'ın `_eheap`'i, SP değil |
+| Dinamik bellek kuralı | Açılışta ayır, hiç serbest bırakma (veya havuz) |
+| Parçalanma yok | Eşit boyutlu bloklar |
+
+---
+
+## <a name="c8-89-karşılaşılabilecek-problemler"></a>8.9 Karşılaşılabilecek Problemler
+
+| Belirti | Sebep | Çözüm |
+|---|---|---|
+| Global değişkenler kendiliğinden değişiyor | Stack taşması `.bss`'i eziyor | Stack boyama ile ölç; büyük yerelleri `static` yap; `STACK_SIZE`'ı artır |
+| Rastgele HardFault, yeri her seferinde farklı | Stack taşması dönüş adresini ezdi | Su seviyesini ölç; stack'i RAM'in altına taşı veya MPU koruma bölgesi |
+| Sadece belirli girdilerde (uzun komut, derin menü) çökme | Özyineleme veya büyük VLA | Döngüye çevir; derinliği sınırla; `-Wstack-usage` |
+| Kesmeler sıklaşınca çökme | İç içe kesmelerin istisna çerçeveleri stack'i taşırıyor | En kötü durum hesabına ISR'ları ekle; ISR'ları kısa tut |
+| `malloc` günler sonra NULL dönüyor | Parçalanma veya sızıntı | Havuz/statik ayırma; heap istatistikleri; hata yollarında `free` |
+| `region SRAM overflowed` veya `RAM yetmiyor` link hatası | `.data + .bss + heap + stack` > RAM | Büyük tabloları `const` yap (Flash), tamponları küçült, `HEAP_SIZE` gereksizse 0 |
+| `undefined reference to '_sbrk'` | `malloc` kullanılıyor ama `_sbrk` yazılmamış | `_sbrk`'i yaz veya `malloc`'tan kurtul (`printf` de `malloc` çekebilir) |
+| Heap ile stack çarpışıyor | `_sbrk` sınır olarak SP kullanıyor | Sınır olarak linker'ın `_eheap`'ini kullan |
+| DMA, stack'teki tampona yazmıyor | Stack CCM'de; DMA CCM'ye erişemez | DMA tamponlarını SRAM1/SRAM2'de `static` tanımla |
+
+---
+
+## <a name="c8-810-mini-proje"></a>8.10 Mini Proje
+
+### <a name="c8-gereksinim"></a>Gereksinim
+
+Sabit boyutlu bloklardan oluşan bir bellek havuzu (memory pool) yaz:
+
+- Bellek dışarıdan, statik bir diziden verilsin; heap ve `_sbrk` kullanılmasın.
+- `pool_alloc` ve `pool_free` O(1) çalışsın: süreleri blok sayısından bağımsız olsun.
+- Bloklar 8 byte hizalı olsun (içine `double` veya `uint64_t` içeren yapılar konabilsin).
+- `pool_free` geçersiz işaretçileri (havuz dışı, blok başı olmayan) ve iki kez serbest bırakmayı reddetsin.
+- En düşük boş blok sayısı (su seviyesi) izlensin: havuzun boyutu buna göre ayarlanır.
+- Birim testleri bilgisayarda çalışsın; aynı kod kart için derlensin.
+
+Dosyalar: [`code/08_memory/mempool/`](../code/08_memory/mempool/).
+
+### <a name="c8-tasarım-boş-blokların-içinden-geçen-liste"></a>Tasarım: boş blokların içinden geçen liste
+
+Boş blokların listesini tutmak için ayrı bir dizi gerekmez. Bir blok boşken içindeki veri önemsizdir; o halde ilk kelimesine <b>bir sonraki boş bloğun adresini</b> yazabiliriz. Boş bloklar böylece kendi içlerinden geçen tek yönlü bir liste (free list) oluşturur:
+
+```text
+free_list
+   |
+   v
++--------+     +--------+     +--------+
+| next ---+--> | next ---+--> | NULL   |      boş bloklar
+| ...    |     | ...    |     | ...    |
++--------+     +--------+     +--------+
+
+alloc: listenin başını al          free: bloğu listenin başına ekle
+```
+
+```c
+typedef struct {
+    uint8_t *mem;           /* blokların başladığı adres */
+    size_t   block_size;    /* yuvarlanmış blok boyutu */
+    size_t   num_blocks;
+    void    *free_list;     /* ilk boş blok; her boş bloğun ilk kelimesi sonrakini gösterir */
+    size_t   free_count;
+    size_t   min_free;      /* şimdiye kadarki en düşük boş blok sayısı (su seviyesi) */
+} pool_t;
+```
+
+Blok boyutu, bir işaretçiyi tutabilecek kadar büyük ve 8'in katı olacak şekilde yuvarlanır:
+
+```c
+#define POOL_BLOCK_SIZE(n) \
+    ((((n) < sizeof(void *) ? sizeof(void *) : (n)) + POOL_ALIGN - 1u) & ~(size_t)(POOL_ALIGN - 1u))
+```
+
+### <a name="c8-ayırma-ve-serbest-bırakma"></a>Ayırma ve serbest bırakma
+
+```c
+void *pool_alloc(pool_t *p)
+{
+    void **blk = p->free_list;
+    if (blk == NULL) {
+        return NULL;                          /* havuz boş */
+    }
+    p->free_list = *blk;                      /* listenin başını çıkar: O(1) */
+    p->free_count--;
+    if (p->free_count < p->min_free) {
+        p->min_free = p->free_count;
+    }
+    return blk;
+}
+
+bool pool_free(pool_t *p, void *block)
+{
+    if (block == NULL || !is_valid_block(p, block)) {
+        return false;
+    }
+#if POOL_CHECK_DOUBLE_FREE
+    if (is_in_free_list(p, block)) {
+        return false;                         /* iki kez serbest bırakma */
+    }
+#endif
+    void **blk = block;
+    *blk = p->free_list;                      /* listenin başına ekle: O(1) */
+    p->free_list = blk;
+    p->free_count++;
+    return true;
+}
+```
+
+`is_valid_block`, işaretçinin havuzun sınırları içinde ve bir bloğun tam başında olduğunu kontrol eder (`(b - mem) % block_size == 0`). İki kez serbest bırakma kontrolü boş listeyi dolaştığı için O(n)'dir; geliştirme sırasında açık tutulur, üretimde `POOL_CHECK_DOUBLE_FREE=0` ile kapatılabilir.
+
+### <a name="c8-kullanım"></a>Kullanım
+
+```c
+#define MSG_SIZE  sizeof(struct can_msg)
+#define MSG_COUNT 16
+
+static _Alignas(POOL_ALIGN) uint8_t s_msg_mem[POOL_STORAGE_SIZE(MSG_SIZE, MSG_COUNT)];
+static pool_t s_msg_pool;
+
+pool_init(&s_msg_pool, s_msg_mem, sizeof(s_msg_mem), MSG_SIZE);
+
+struct can_msg *m = pool_alloc(&s_msg_pool);
+if (m != NULL) {
+    /* doldur, bir kuyruğa koy; işleyen taraf işi bitince pool_free(&s_msg_pool, m) */
+}
+```
+
+Havuzun belleği `static` bir dizi: `size` çıktısında `.bss` olarak görünür, linker sığmazsa hata verir.
+
+### <a name="c8-test"></a>Test
+
+[`test_pool.c`](../code/08_memory/mempool/test_pool.c) dört test fonksiyonu ve küçük bir `CHECK` makrosuyla (Bölüm 36'da Unity çerçevesine geçeceğiz) havuzu sınıyor: başlatma ve yuvarlama, havuz boşalana kadar ayırma (blokların hizalı ve çakışmasız olduğu, bütün bloğun kullanılabildiği), serbest bırakıp yeniden ayırma (su seviyesi), geçersiz ve çift serbest bırakma.
+
+![test_pool: init, alloc_until_empty, free_and_reuse ve invalid_free testleri geçti; 31 kontrol, 0 hata](../images/memory/08_pool_test.png)
+
+```bash
+cd ~/Embedded_System/code/08_memory/mempool
+make && ./test_pool
+```
+
+### <a name="c8-kartta-kod-ve-süre"></a>Kartta: kod ve süre
+
+![pool_arm.lst: 212 byte; pool_alloc döngüsüz, 10 komut: free_list'i oku, boşsa NULL, sonraki boş bloğu al, free_list ve free_count'u yaz, gerekirse min_free'yi güncelle](../images/memory/09_pool_arm.png)
+
+```bash
+make pool_arm.lst
+```
+
+Bütün havuz 212 byte; `malloc`'un 670 byte'ının üçte biri. `pool_alloc` <b>döngüsüz</b> 10 komut: süresi havuzda kaç blok olduğundan bağımsız. Bir kesme içinden bile çağrılabilir; tek şart, kesme ile ana kodun aynı havuzu aynı anda değiştirmemesidir: `free_list`'in okunup yazılması arasına bir kesme girerse liste bozulur. Ortak kullanımda çağrılar kısa bir kritik bölgeye alınır (Bölüm 17, 34).
+
+<b>Genişletme:</b>
+
+1. Farklı boyutlarda üç havuz (32, 128, 512 byte) kur ve istenen boyuta göre en küçük uygun havuzdan veren bir `mem_alloc(size_t n)` yaz. Bu, birçok RTOS'un "çok havuzlu" ayırıcısıdır.
+2. Çift serbest bırakmayı O(1)'de yakalamak için her blok için bir bitlik "dolu" haritası (bitmap) ekle ([Bölüm 4](#c4-bölüm-4--bit-düzeyinde-i̇şlemler)).
+3. `pool_alloc`'u kesmeleri kısa süre kapatarak (PRIMASK sakla-geri yükle, [Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek) Lab 5.4) güvenli hale getir.
+
+---
+
+## <a name="c8-811-teorik-değerlendirme-soruları"></a>8.11 Teorik Değerlendirme Soruları
+
+1. STM32F407'nin 192 KB RAM'i hangi bloklardan oluşur? CCM'nin diğerlerinden farkı nedir?
+2. "Tam azalan stack" ne demektir? Başlangıç SP'si neden `0x2002 0000` olabilir?
+3. Bir fonksiyonun stack çerçevesinde neler bulunabilir? Yaprak fonksiyonlar neden çoğu zaman hiç stack kullanmaz?
+4. `-fstack-usage` çıktısındaki `static` ve `dynamic` ne anlama gelir?
+5. 64 byte'lık yerel dizi kullanan bir fonksiyonun çerçevesi neden 72 byte olabilir?
+6. 16 byte çerçeveli özyinelemeli bir fonksiyon 500 elemanlı bir liste için kaç byte stack kullanır?
+7. Bir kesme geldiğinde stack'e ne yazılır? FPU kullanılıyorsa ne değişir?
+8. Bir programın en kötü durum stack ihtiyacı nasıl hesaplanır?
+9. Stack boyama yöntemini anlat. Ölçülen değer neden bir alt sınırdır?
+10. Stack taşmasını anında yakalamanın üç yolunu yaz.
+11. Bare-metal'de `malloc` belleği nereden alır? `_sbrk`'in sınır olarak SP kullanmasının tehlikesi nedir?
+12. Dış ve iç parçalanmayı birer örnekle açıkla.
+13. Gömülü sistemlerde dinamik bellekten kaçınılmasının dört sebebini yaz.
+14. Sabit boyutlu blok havuzu neden parçalanmaz? `alloc` neden O(1)'dir?
+15. Geçersiz bir adrese erişim Cortex-M4'te hangi sonuçları doğurabilir?
+
+### <a name="c8-cevap-anahtarı"></a>Cevap Anahtarı
+
+1. SRAM1 (112 KB) + SRAM2 (16 KB) `0x2000 0000`'da kesintisiz 128 KB; CCM 64 KB `0x1000 0000`'da. CCM'ye sadece CPU (D-bus) erişebilir, DMA ve diğer bus master'lar erişemez.
+2. Stack düşük adreslere doğru büyür (azalan) ve SP son yazılan elemanı gösterir (tam); `push` önce SP'yi azaltır sonra yazar. Bu yüzden SP RAM'in sonunun bir ötesinden başlayabilir; ilk yazma `0x2001 FFFC`'ye yapılır.
+3. Çağrılanın kaydetmesi gereken register'lar (`r4`–`r11`), LR (başka fonksiyon çağrılıyorsa), register'lara sığmayan veya adresi alınan yereller, yerel diziler, dördüncüden sonraki argümanlar, hiza dolgusu. Yaprak fonksiyon LR'yi kaydetmek zorunda değildir ve yerelleri genellikle `r0`–`r3`, `r12`'ye sığar.
+4. `static`: çerçeve boyutu derleme anında sabit ve belli. `dynamic`: boyut çalışma anında belirlenir (VLA, `alloca`); `dynamic,bounded` ise üst sınırı bilinen dinamik kullanım.
+5. LR için 4 byte ve SP'nin 8'in katı kalması için 4 byte dolgu: 64 + 4 + 4 = 72.
+6. 500 × 16 = 8000 byte (+ ilk çağıranın çerçevesi): 4 KB'lık stack'i taşırır.
+7. `R0`–`R3`, `R12`, `LR`, `PC`, `xPSR`: 8 kelime, 32 byte. FPU kullanılıyorsa `S0`–`S15` ve `FPSCR` de: 26 kelime (104 byte), hizayla 108'e kadar.
+8. Çağrı grafiğindeki en derin yolun çerçeveleri toplamı + iç içe geçebilecek her kesme önceliği için istisna çerçevesi + o ISR'ın en derin yolu (+ güvenlik payı).
+9. Bölge bilinen bir desenle doldurulur, program çalıştırılır, en alttan yukarı taranarak desenin bozulmadığı son nokta bulunur. Sadece o ana kadar <b>gerçekleşmiş</b> en kötü durumu gösterir; test edilmemiş bir yol veya kesme zamanlaması daha fazlasını kullanabilir. Ayrıca desenle aynı değeri yazan bir kullanım fark edilmez.
+10. Stack'i RAM'in en altına koymak (taşma ayrılmış bölgeye yazar → BusFault); MPU koruma bölgesi (MemManage); kanarya değerini periyodik kontrol (anında olmasa da). (Armv8-M'de `MSPLIM`.)
+11. `_sbrk` ile linker'ın ayırdığı heap bölgesinden (`_sheap`–`_eheap`). Sınır SP olursa heap stack'e kadar büyür; çarpışma anında hiçbir hata olmadan iki taraf birbirini ezer.
+12. Dış: B, D, F'nin serbest olduğu heap'te 192 byte boş ama en büyük blok 64 byte, 128 byte'lık istek başarısız. İç: 20 byte istendiğinde 24 byte'lık blok verilmesi ve her bloğun 8 byte'lık başlığı.
+13. Parçalanma, belirsiz ayırma süresi, NULL dönüşünün yönetilmesi zorluğu, sızıntılar, kesme/görev güvenliği, toplam RAM ihtiyacının derleme anında bilinmemesi, standartların (MISRA, JPL) yasaklaması.
+14. Bütün bloklar aynı boyutta; boşalan her blok, istenen her bloğun yerini tam olarak doldurur. Boş bloklar bir listede; `alloc` listenin başını alır, arama yapılmaz.
+15. Geçerli RAM'de sessiz bozulma; ayrılmış bölgede BusFault (açık değilse HardFault); MPU ihlalinde MemManage; hizasız `LDRD`/`LDM` veya geçersiz dallanmada UsageFault; saati kapalı çevre biriminde etkisiz erişim.
+
+---
+
+## <a name="c8-812-uygulamalı-lab-ve-kodlama-soruları"></a>8.12 Uygulamalı Lab ve Kodlama Soruları
+
+Dosyalar: [`code/08_memory/`](../code/08_memory/) ve [`code/08_memory/lab/`](../code/08_memory/lab/).
+
+<b>Lab 8.1 — Stack kullanımını tahmin et.</b> [`stack_usage.c`](../code/08_memory/stack_usage.c)'deki altı fonksiyonun Cortex-M4'teki çerçeve boyutunu tahmin et, sonra `make stack_usage.su` ile karşılaştır. Ardından `with_buffer`'daki diziyi 60 byte'a indir: çerçeve kaç olur? `static uint8_t buf[64];` yaparsan?
+
+<b>Çözüm:</b> Tahminler [8.2](#c8-82-stack-fonksiyon-çağrısı-ve-stack-çerçevesi)'deki tablodaki gibi. 60 byte'lık dizi: 60 + 4 (LR) = 64, zaten 8'in katı → 64 byte. `static` dizi: `.bss`'e taşınır, çerçeve 8 byte'a (LR + hiza) iner; ama fonksiyon artık reentrant değildir (iki kesme aynı anda çağırırsa aynı tamponu paylaşır).
+
+<b>Lab 8.2 — Arena ayırıcı.</b> Bir bellek bloğundan hizalı parçalar veren `arena_alloc(arena_t *a, size_t n, size_t align)`, hepsini birden geri alan `arena_reset` yaz. Taşmaya karşı güvenli bir sığma kontrolü yap ve en yüksek kullanımı izle.
+
+<b>Çözüm</b> ([`arena.c`](../code/08_memory/lab/arena.c)):
+
+```c
+static void *arena_alloc(arena_t *a, size_t n, size_t align)
+{
+    uintptr_t cur = (uintptr_t)(a->base + a->used);
+    uintptr_t aligned = (cur + (align - 1u)) & ~(uintptr_t)(align - 1u);
+    size_t pad = (size_t)(aligned - cur);
+    if (n > a->size - a->used || pad > a->size - a->used - n) {
+        return NULL;                                  /* yer yok (taşmasız kontrol) */
+    }
+    a->used += pad + n;
+    if (a->used > a->peak) {
+        a->peak = a->used;
+    }
+    return (void *)aligned;
+}
+```
+
+![arena: name ofset 0, vals ofset 8 (4'e hizalı), d ofset 24 (8'e hizalı), kullanım 32/64; 64 byte daha istenince NULL; reset sonrası kullanım 0, en yüksek 32; OK](../images/memory/10_lab_arena.png)
+
+Kontrolü `a->used + pad + n > a->size` diye yazmak, çok büyük bir `n` için toplamayı taşırıp yanlışlıkla "sığar" dedirtebilir. Çıkarmalarla yazılmış hali taşmaz. Hizalama `(x + a - 1) & ~(a - 1)` kalıbıdır: `a - 1` alt bitleri seçen maske, `~(a - 1)` onları temizleyen maske ([Bölüm 4](#c4-bölüm-4--bit-düzeyinde-i̇şlemler)); `align` 2'nin kuvveti olmalı.
+
+<b>Lab 8.3 — Sızıntıyı bul.</b> [`leak.c`](../code/08_memory/lab/leak.c) 1000 çerçeveyi işliyor, her çerçevede 32 byte'lık bir tampon ayırıp bırakıyor. Program sonunda kaç blok açık kalıyor? Sızıntının yerini bul ve düzelt. Böyle hataları kod yapısıyla nasıl önlersin?
+
+![leak: 1000 çerçeve, 100 hatalı, 100 blok ve 3200 byte açık; leak_fixed: 0 blok açık](../images/memory/11_lab_leak.png)
+
+```bash
+cd ~/Embedded_System/code/08_memory/lab
+make leak && ./leak
+make leak_fixed && ./leak_fixed
+```
+
+<b>Çözüm:</b> Her bozuk çerçevede (`copy[0] != 0xA5`) fonksiyon `tracked_free` çağırmadan dönüyor: 100 bozuk çerçeve = 100 blok, 3200 byte. Düzeltme o yola `free` eklemek. Yapısal önlemler: (1) tek çıkış noktası (`goto cleanup;` deseni: bütün hata yolları aynı temizlik koduna atlar); (2) tamponu çağıranın vermesi (fonksiyon hiç bellek ayırmaz); (3) burada olduğu gibi `malloc` hiç gerekmiyor: 32 byte'lık bir yerel dizi veya bir havuz bloğu yeterdi.
+
+<b>Lab 8.4 — En kötü durum stack hesabı.</b> Bir projenin `.su` dosyalarından ve çağrı grafiğinden şu bilgiler çıkarıldı (FPU kullanılıyor):
+
+```text
+main (24) -> app_loop (40) -> parse_cmd (96) -> format_reply (152)
+main (24) -> app_loop (40) -> log_write (64) -> uart_send (16)
+USART2_IRQHandler (32) -> ring_put (8)              öncelik 5
+SysTick_Handler (16)                                 öncelik 15 (en düşük)
+```
+
+İki kesme birbirini kesebilir mi? En kötü durum stack ihtiyacı nedir? `STACK_SIZE` olarak ne verirsin?
+
+<b>Çözüm:</b> Ana kodun en derin yolu: 24 + 40 + 96 + 152 = 312 byte. Daha düşük sayı daha yüksek öncelik olduğu için USART2 kesmesi (5) SysTick'i (15) kesebilir, tersi olamaz. En kötü durum: ana kod en derinde, SysTick gelir, onu da USART2 keser. FPU kullanıldığı için her istisna çerçevesi 104 byte (+ olası 4 byte hiza):
+
+```text
+312                       ana kod
++ 108 + 16                SysTick: istisna çerçevesi + işleyici
++ 108 + 32 + 8            USART2: istisna çerçevesi + işleyici + ring_put
+= 584 byte
+```
+
+Ölçülmemiş yollar (fonksiyon işaretçileri, kütüphane fonksiyonları) ve gelecekteki değişiklikler için en az %50–100 pay eklenir: 1 KB'lık bir `STACK_SIZE` makul bir başlangıçtır; stack boyama ile doğrulanır.
+
+---
+
+## <a name="c8-813-mülakat-soruları-ve-cevapları"></a>8.13 Mülakat Soruları ve Cevapları
+
+<b>S1. Stack ile heap arasındaki farklar nelerdir?</b>
+
+<b>İdeal cevap:</b> Stack, fonksiyon çağrılarının yerel değişkenlerini, kaydedilen register'larını ve dönüş adreslerini tutar; ayırma ve geri verme derleyicinin ürettiği `sub sp`/`add sp` ile otomatiktir, çok hızlıdır ve LIFO sırasındadır; ömür fonksiyonla sınırlıdır. Heap, programın açıkça istediği (`malloc`) ve açıkça bıraktığı (`free`) bellektir; ömür programcıya bağlıdır, ayırma süresi belirsizdir, parçalanma ve sızıntı olabilir. Cortex-M'de ikisi de aynı SRAM'dedir: linker script heap'i `.bss`'in arkasına, stack'i RAM'in sonuna koyar; stack aşağı, heap yukarı büyür. MCU'da ikisinin de taşması donanımca otomatik yakalanmaz.
+
+<b>Mülakatçı neyi ölçüyor?</b> Kavramları bellek haritasıyla ilişkilendirebilmeni. "Stack hızlıdır, heap yavaştır" demek yetmez; neden (ayırma süresi, arama) ve gömülüdeki sonuçları beklenir.
+
+---
+
+<b>S2. Stack taşması nedir? Bir MCU'da nasıl tespit eder ve önlersin?</b>
+
+<b>İdeal cevap:</b> Stack'in ayrılan alanı aşıp altındaki belleğe (heap, `.bss`, `.data`) yazmasıdır. MCU'da çoğu zaman sessizdir: global değişkenler bozulur, dönüş adresi ezilirse HardFault olur. Önleme: büyük yerel dizilerden, VLA'dan ve özyinelemeden kaçınmak; `-fstack-usage` ve `-Wstack-usage` ile statik analiz; en kötü durum hesabına kesmeleri dahil etmek. Tespit: stack boyama ile su seviyesi ölçmek, stack'in dibine kanarya koymak. Anında yakalama: stack'i RAM'in en altına yerleştirip taşmayı ayrılmış bölgede BusFault'a çevirmek veya MPU ile koruma bölgesi. RTOS'ta her görevin stack'i ayrı ölçülür (FreeRTOS `uxTaskGetStackHighWaterMark`, `configCHECK_FOR_STACK_OVERFLOW`).
+
+---
+
+<b>S3. Bir projenin stack boyutunu nasıl belirlersin?</b>
+
+<b>İdeal cevap:</b> İki yönden. Statik: her fonksiyonun çerçevesini `-fstack-usage` ile al, çağrı grafiğindeki en derin yolu topla, her kesme öncelik seviyesi için istisna çerçevesini (32 byte; FPU'yla 104+) ve ISR'ın kendi yolunu ekle. Fonksiyon işaretçileri ve özyineleme bu hesabı zorlaştırır. Dinamik: stack'i boyayıp gerçekçi en kötü senaryolarda (en uzun komutlar, en yoğun kesme yükü) çalıştır, su seviyesini ölç. Sonuca güvenlik payı (%50–100) ekle ve ölçümü sahadaki cihazda periyodik olarak tekrarla.
+
+---
+
+<b>S4. Gömülü sistemlerde neden `malloc` kullanılmaz? Kullanılıyorsa nasıl?</b>
+
+<b>İdeal cevap:</b> Parçalanma (uzun süre çalışan sistemde zamanla başarısızlık), belirsiz ayırma süresi (gerçek zamanlılığı bozar), sızıntı riski, NULL'u her yerde ele alma zorluğu, kesme/görev güvenliği (newlib `malloc`'u ISR'da çağrılamaz), RAM ihtiyacının derleme anında bilinememesi ve kod boyutu. MISRA C Rule 21.3 yasaklar. Kullanılıyorsa: sadece açılışta ayırıp hiç serbest bırakmamak (FreeRTOS `heap_1`); veya sabit boyutlu havuzlar; RTOS'ta kilitli ve istatistikli bir heap (`heap_4`) ve `vApplicationMallocFailedHook` ile başarısızlığın ele alınması.
+
+<b>Sık yapılan hata:</b> "Yavaş olduğu için" demekle yetinmek. Asıl sorun parçalanma ve belirsizliktir.
+
+---
+
+<b>S5. (Canlı kodlama) Sabit boyutlu bloklar veren bir bellek havuzu yaz: `init`, `alloc`, `free`.</b>
+
+<b>İdeal cevap:</b> Bloklar statik bir diziden; boş bloklar, her boş bloğun ilk kelimesinde bir sonrakinin adresini tutan bir listeye (free list) bağlı. `alloc` listenin başını alır, `free` bloğu başa ekler: ikisi de O(1). Konuşulması gerekenler: blok boyutunun işaretçiyi tutacak kadar büyük ve hizalı (8'in katı) olması; `free`'de işaretçinin havuza ait ve blok başı olduğunun kontrolü; çift `free`'nin tespiti (O(n) liste taraması veya bir bitmap); su seviyesi istatistiği; kesme ile ana kod arasında kullanılacaksa kritik bölge. Çözüm [8.10](#c8-810-mini-proje)'da.
+
+<b>Mülakatçı neyi ölçüyor?</b> İşaretçilerle rahat çalışmanı (boş bloğun içine işaretçi yazmak), hizalama bilgini ve kenar durumları (boş havuz, geçersiz `free`) kendiliğinden düşünmeni.
+
+---
+
+<b>S6. Bellek parçalanması (fragmentation) nedir? İç ve dış parçalanma farkı?</b>
+
+<b>İdeal cevap:</b> Dış parçalanma: farklı boyutlarda ayırıp serbest bırakmak, boş belleği küçük, bitişik olmayan parçalara böler; toplam boş bellek yeterli olsa da büyük bir istek karşılanamaz. İç parçalanma: ayrılan bloğun istenenden büyük olması (yuvarlama, blok başlığı, sabit boyutlu havuzda küçük nesneye büyük blok vermek). Sabit boyutlu havuz dış parçalanmayı tamamen ortadan kaldırır, karşılığında iç parçalanmayı kabul eder. Çok havuzlu tasarım (32/128/512 byte) ikisini dengeler.
+
+---
+
+<b>S7. Bir fonksiyon içinde 4 KB'lık yerel bir dizi tanımlamak doğru mudur?</b>
+
+<b>İdeal cevap:</b> Genellikle hayır. Tipik bir Cortex-M stack'i 1–8 KB'dır; 4 KB'lık tek bir çerçeve stack'i neredeyse tek başına doldurur, üstüne gelen bir kesme taşırır. Ayrıca kullanım `-fstack-usage` dışında görünmez. Seçenekler: dizi `static` (`.bss`'te, boyutu `size` çıktısında görünür; fonksiyon reentrant olmaz), modül düzeyinde statik tampon, havuzdan blok veya çağıranın verdiği tampon. Derleme sırasında `-Wstack-usage=N` ile bu tür fonksiyonları yakalarım.
+
+---
+
+<b>S8. Gömülü sistemde özyineleme (recursion) kullanır mısın?</b>
+
+<b>İdeal cevap:</b> Genellikle hayır. Her çağrı yeni bir stack çerçevesi açar; derinlik veriye bağlıysa (liste uzunluğu, ağaç derinliği, gelen mesaj) stack ihtiyacı derleme anında sınırlanamaz ve taşma riski oluşur. MISRA C Rule 17.2 doğrudan ve dolaylı özyinelemeyi yasaklar. Derinliği küçük ve kesin sınırlı bir durumda (ör. en fazla 3 seviyeli bir menü) kabul edilebilir; bunu belgelerim ve stack hesabına eklerim. Diğer durumlarda döngü veya sabit boyutlu açık bir stack (dizi) ile iteratif çözüm yazarım. Derleyici bazen kuyruk özyinelemesini döngüye çevirir, ama buna güvenilmez.
+
+---
+
+<b>S9. Cortex-M'de bir kesme geldiğinde stack'te ne olur?</b>
+
+<b>İdeal cevap:</b> İşlemci donanımsal olarak 8 kelimelik bir istisna çerçevesini o an kullanılan stack'e (Thread modunda MSP veya PSP) yazar: `R0`–`R3`, `R12`, `LR`, `PC`, `xPSR`. Kesilen kod FPU kullanıyorsa `S0`–`S15` ve `FPSCR` de eklenir (lazy stacking ile bu yazma ertelenebilir); toplam 26 kelime. Gerekirse 8 byte hizalama için bir kelime daha eklenir. LR'ye `EXC_RETURN` değeri yazılır; işleyici dönerken bu değer sayesinde çerçeve geri yüklenir. İşleyici Handler modunda her zaman MSP'yi kullanır; bu yüzden RTOS'ta bile kesmelerin stack ihtiyacı MSP'nin boyutuna eklenir. Bu donanım davranışı sayesinde ISR'lar sıradan C fonksiyonları olarak yazılabilir.
+
+---
+
+<b>S10. Bare-metal bir projede `malloc` çağırınca hangi fonksiyon çalışır? `undefined reference to _sbrk` hatası neden çıkar?</b>
+
+<b>İdeal cevap:</b> newlib'in `malloc`'u (`_malloc_r`) boş bir blok bulamazsa heap'i büyütmek için `_sbrk`'i çağırır. Bu, işletim sistemine özgü bir "sistem çağrısı"dır ve bare-metal'de kütüphane onu sağlamaz; uygulama yazmalıdır. `_sbrk` yazılmadıysa link hatası çıkar. `_sbrk` linker script'in ayırdığı heap bölgesinden (`end`/`_sheap` ile `_eheap` arası) parça vermeli, sınırı aşınca `-1` döndürüp `errno = ENOMEM` yapmalıdır. Dikkat: `printf`, `sprintf`'in bazı biçimleri ve `strdup` gibi fonksiyonlar dolaylı olarak `malloc` çağırabilir.
+
+---
+
+<b>S11. MCU'da "segmentation fault" olur mu?</b>
+
+<b>İdeal cevap:</b> O adla olmaz; MMU ve işletim sistemi yoktur. Geçersiz erişimin sonucu adrese bağlıdır: geçerli RAM içindeki yanlış bir adrese yazmak hiçbir hata vermez (en tehlikelisi), ayrılmış bir bölgeye erişmek BusFault üretir, MPU yapılandırılmışsa yasak bölgeye erişim MemManage fault, hizasız çoklu erişim veya geçersiz dallanma UsageFault üretir. Ayrı fault işleyicileri açılmadıysa hepsi HardFault'a dönüşür. Bir fault işleyicisi `CFSR`, `HFSR`, `BFAR`/`MMFAR` register'larını ve stack'teki istisna çerçevesinden PC'yi okuyarak hatanın yerini bulabilir. MPU, MCU'daki en yakın "segmentation fault" mekanizmasıdır.
+
+---
+
+<b>S12. Global değişkenler, yerel değişkenler ve `malloc` ile alınan bellek nerede durur? Kartın RAM'i yetmezse ilk neye bakarsın?</b>
+
+<b>İdeal cevap:</b> İlk değerli global/static'ler `.data`'da (RAM, ilk değerleri Flash'ta), ilk değersizler `.bss`'te (RAM); yereller stack'te veya register'larda; `malloc` belleği heap'te. `const` veriler Flash'ta (`.rodata`). RAM yetmezse önce `arm-none-eabi-size` ve `nm --size-sort` ile en büyük `.data`/`.bss` sembollerine bakarım: değişmeyen tablolar `const` yapılmamış olabilir (RAM'den Flash'a taşınır), tamponlar gereğinden büyük olabilir, heap ihtiyaçtan fazla ayrılmış olabilir. Sonra stack su seviyesini ölçüp `STACK_SIZE`'ı gerçek ihtiyaca indiririm. Son çare olarak bazı verileri CCM'ye taşırım (DMA erişmiyorsa).
+
+---
+
+## <a name="c8-814-kaynakça"></a>8.14 Kaynakça
+
+<b>Standartlar ve belgeler</b>
+
+- STMicroelectronics, <i>DS8626</i>, Rev 12. Bölüm 5, Figure 18 (bellek haritası).
+- STMicroelectronics, <i>RM0090</i>, Rev 22. Bölüm 2.3 (bellek haritası, gömülü SRAM, CCM).
+- STMicroelectronics, <i>PM0214</i>, Rev 10. Bölüm 2.1.2 (stack'ler), 2.3.7 (istisna girişi, dönüşü ve stack çerçevesi), 4.4.7 (`CCR.STKALIGN`).
+- Arm, <i>AAPCS32</i>, IHI 0042, 2024Q3. Bölüm 6.1 (çekirdek register'lar, çağrılanın kaydetmesi gerekenler), 6.2.1 (stack kısıtları).
+- GCC belgeleri: [`-fstack-usage`](https://gcc.gnu.org/onlinedocs/gcc/Developer-Options.html), [`-Wstack-usage`](https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html), `-fcallgraph-info`, `-foptimize-sibling-calls`.
+- newlib belgeleri: [System Calls](https://sourceware.org/newlib/libc.html#Syscalls) (`_sbrk` ve diğer stub'lar).
+- MISRA C:2023, Rule 17.2 (özyineleme), Rule 18.8 (VLA), Rule 21.3 (dinamik bellek).
+- Gerard J. Holzmann, ["The Power of 10: Rules for Developing Safety-Critical Code"](https://spinroot.com/gerard/pdf/P10.pdf), IEEE Computer, 2006 (Kural 1, 3).
+
+<b>Kitaplar ve makaleler</b>
+
+- Joseph Yiu, <i>The Definitive Guide to ARM Cortex-M3 and Cortex-M4 Processors</i>, 3. baskı. Bölüm 4.3 (stack), 8.4 (istisna sırası, stack çerçevesi), 13.3 (lazy stacking).
+- Michael Barr, Anthony Massa, <i>Programming Embedded Systems</i>, 2. baskı, O'Reilly. Bellek bölümü.
+- Interrupt (Memfault), ["Measuring Stack Usage the Hard Way"](https://interrupt.memfault.com/blog/measuring-stack-usage) ve ["From Zero to main(): Bare metal C"](https://interrupt.memfault.com/blog/zero-to-main-1).
+- Interrupt (Memfault), ["Using the MPU to detect stack overflows"](https://interrupt.memfault.com/blog/fix-bugs-and-secure-firmware-with-the-mpu).
+- FreeRTOS belgeleri: [Memory Management](https://www.freertos.org/a00111.html) (`heap_1` … `heap_5`), [Stack Usage and Stack Overflow Checking](https://www.freertos.org/Stacks-and-stack-overflow-checking.html).
+- Niall Murphy, "Safe Memory Utilization", Embedded Systems Programming, 2000; Jack Ganssle, "The Embedded Muse" sayıları (stack boyama).
+
+
+<div class="page-break"></div>
+
+# <a name="c9-bölüm-9--önişlemci-makrolar-ve-inline-fonksiyonlar"></a>Bölüm 9 — Önişlemci, Makrolar ve Inline Fonksiyonlar
+
+> <b>Bu bölümde:</b>
+> - Önişlemcinin derleyiciden önce ne yaptığını `gcc -E` çıktısında göreceksin; kart seçimi ve debug/release ayrımını koşullu derlemeyle yapacaksın.
+> - Makro yazmanın üç klasik tuzağını (parantez, yan etkili argüman, çift değerlendirme) gerçek açılımlarıyla göreceksin; çok satırlı makroların neden `do { } while (0)` ile yazıldığını derleme hatasıyla öğreneceksin.
+> - `#` ve `##` operatörlerini C standardından okuyacak, X-macro tekniğiyle tek bir listeden enum, tablo ve doğrulama kodu üreteceksin.
+> - `static inline` fonksiyonlarla makroları aynı Cortex-M4 koduna bakarak karşılaştıracaksın.
+> - `_Static_assert`, `__FILE__`, `__LINE__` ve ARM derleyicisinin hazır makrolarını; gömülü yazılımda sık kullanılan GCC özniteliklerini (`weak`, `section`, `aligned`, `used`, `naked`...) `nm` ve `objdump` ile göreceksin.
+> - X-macro ile tanımlanan hata kodları ve derleme anında filtrelenen, kapalı seviyeleri ikili dosyaya hiç girmeyen bir log sistemi yazacaksın.
+>
+> <b>Ön koşul:</b> [Bölüm 4](#c4-bölüm-4--bit-düzeyinde-i̇şlemler) — bit makroları, [Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek) — `static`, `inline`, [Bölüm 7](#c7-bölüm-7--struct-union-bit-field-ve-register-haritalama) — register yapıları.
+
+---
+
+## <a name="c9-91-önişlemcinin-i̇şi"></a>9.1 Önişlemcinin İşi
+
+C derleyicisi kaynak dosyayı doğrudan derlemez. Önce <b>önişlemci</b> (preprocessor) dosyayı bir metin olarak işler: `#include` edilen dosyaları içeri kopyalar, makroları açar, `#if` bloklarından seçilmeyenleri siler, yorumları kaldırır. Derleyicinin gördüğü şey bu işlemin sonucudur. Önişlemci C'yi bilmez: tipleri, değişkenleri, kapsamı tanımaz, sadece kelimeleri (token) değiştirir.
+
+Bu çıktıyı görmek için `gcc -E` (önişlemeden sonra dur) kullanılır; `-P` satır işaretlerini (`# 12 "board.h"`) gizler. [`pre_demo.c`](../code/09_preprocessor/pre_demo.c) bir kart başlığını include ediyor ve birkaç makro kullanıyor:
+
+```c
+#include "board.h"
+
+#define LED_PIN        12u
+#define LED_MASK       (1u << LED_PIN)
+#define DELAY_LOOPS    (CPU_HZ / 1000u)          /* board.h'den gelen CPU_HZ */
+
+unsigned delay_loops(void)
+{
+#if DEBUG_BUILD
+    return DELAY_LOOPS * 10u;                    /* debug: daha yavaş yanıp sönsün */
+#else
+    return DELAY_LOOPS;
+#endif
+}
+```
+
+![make pre_demo.i: önişlemci çıktısında makrolar açılmış ve #else dalı seçilmiş; pre_nucleo ile DEBUG_BUILD=1 dalı; pre_none ile kart seçilmeyince #error mesajı](../images/preproc/01_pre_demo.png)
+
+```bash
+cd ~/Embedded_System/code/09_preprocessor
+make pre_demo.i
+make pre_nucleo
+make pre_none
+```
+
+Üç şey dikkat çekiyor:
+
+- Derleyiciye giden metinde `LED_MASK`, `LED_PIN`, `CPU_HZ` gibi adlar <b>yok</b>; yerlerinde değerleri var. Makrolar ikili dosyada hiçbir iz bırakmaz, hata ayıklayıcı onları göremez (`const` değişkenlerden farkı, [Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek)).
+- `#if DEBUG_BUILD` derleme anında değerlendirilir; seçilmeyen dal derleyiciye hiç ulaşmaz. `-DDEBUG_BUILD=1` komut satırından bir makro tanımlar.
+- `board.h`'deki `#error` kart seçilmediğinde derlemeyi anlaşılır bir mesajla durdurur. Yanlış yapılandırmayla sessizce derlenen bir projeden çok daha iyidir.
+
+### <a name="c9-derleme-dört-aşamada"></a>Derleme dört aşamada
+
+```text
+main.c ──(önişlemci: cpp)──> main.i ──(derleyici: cc1)──> main.s ──(assembler: as)──> main.o
+                                                                                         │
+startup.o, diğer .o'lar, kütüphaneler ──────────────────────(linker: ld)─────────────> program.elf
+```
+
+`gcc` bu adımların hepsini sırayla çalıştıran bir sürücüdür. Her aşamanın çıktısını ayrı ayrı görmek mümkündür: `-E` (önişlemci), `-S` (assembly), `-c` (nesne dosyası). Bölüm 11'de bu zinciri adım adım izleyeceğiz.
+
+### <a name="c9-include--ve"></a>`#include`: `"..."` ve `<...>`
+
+`#include "board.h"` önce kaynak dosyanın klasöründe, sonra `-I` ile verilen klasörlerde arar. `#include <stdint.h>` sadece `-I` klasörlerinde ve sistem klasörlerinde arar. Kural: projenin kendi başlıkları için tırnak, derleyici ve kütüphane başlıkları için köşeli parantez.
+
+---
+
+## <a name="c9-92-nesne-ve-fonksiyon-benzeri-makrolar"></a>9.2 Nesne ve Fonksiyon Benzeri Makrolar
+
+İki tür makro vardır:
+
+```c
+#define LED_PIN      12u               /* nesne benzeri: bir değerin adı */
+#define SQUARE(x)    ((x) * (x))       /* fonksiyon benzeri: parametreli metin şablonu */
+```
+
+Fonksiyon benzeri makro bir fonksiyon <b>değildir</b>: argümanlar hesaplanıp aktarılmaz, metin olarak yerine konur. Bu basit kural üç tuzak doğurur. [`macro_traps.c`](../code/09_preprocessor/macro_traps.c) hepsini gösteriyor; önce önişlemcinin ne ürettiğine, sonra programın ne yazdırdığına bakalım:
+
+![macro_traps: SQUARE_BAD(1 + 2) açılımı 1 + 2 * 1 + 2 ve sonucu 5, 10 * DOUBLE_BAD(3) açılımı 10 * 3 + 3 ve sonucu 33; MIN(read_sensor(), 25) read_sensor'ı iki kez çağırıyor; SQUARE(i++) açılımı ((i++) * (i++))](../images/preproc/02_macro_traps.png)
+
+```bash
+make macro_traps.i
+make macro_traps && ./macro_traps
+```
+
+<b>1. Parantez.</b> `#define SQUARE_BAD(x) x * x` için `SQUARE_BAD(1 + 2)`, `1 + 2 * 1 + 2` olur: 5. `#define DOUBLE_BAD(x) x + x` için `10 * DOUBLE_BAD(3)`, `10 * 3 + 3` olur: 33. Kural: <b>her parametre ve bütün gövde parantez içinde</b>.
+
+```c
+#define SQUARE(x)    ((x) * (x))
+#define DOUBLE(x)    ((x) + (x))
+#define GPIOA_IDR    (*(volatile uint32_t *)(0x40020000u + 0x10u))   /* Lab 6.6 */
+```
+
+<b>2. Çift değerlendirme.</b> `MIN(a, b)` makrosu doğru parantezlense bile kazanan argümanı <b>iki kez</b> yazar: `((read_sensor()) < (25) ? (read_sensor()) : (25))`. Sensör iki kez okunur; ilk okuma 10, ikincisi 20 döndürdüğü için sonuç 10 değil 20. Bir register okuması, bir FIFO'dan veri çekme veya bir sayaç artırma da aynı şekilde iki kez yapılır.
+
+<b>3. Yan etkili argüman.</b> `SQUARE(i++)`, `((i++) * (i++))` olur: aynı değişken araya bir sıralama noktası girmeden iki kez değiştiriliyor. Bu tanımsız davranıştır ([Bölüm 3](#c3-bölüm-3--veri-tipleri-sayı-sistemleri-ve-bellekte-gösterim)); GCC bu durumu fark edip uyarıyor:
+
+![make macro_traps: GCC operation on i may be undefined uyarısı veriyor ve hatanın SQUARE makrosunun tanımından geldiğini gösteriyor](../images/preproc/03_seqpoint.png)
+
+Bu iki sorunun makro içinde genel bir çözümü yoktur. Ya argüman olarak yan etkisiz bir ifade verirsin (`int v = read_sensor(); MIN(v, 25)`), ya da makro yerine bir `static inline` fonksiyon yazarsın ([9.6](#c9-96-static-inline-fonksiyonlar-ve-makrolar)). GCC'nin ifade-deyim eklentisiyle tek değerlendirmeli bir `MIN` de yazılabilir ([Lab 9.1](#c9-912-uygulamalı-lab-ve-kodlama-soruları)).
+
+Birkaç yazım kuralı daha:
+
+- Makro adları BÜYÜK HARF; böylece okuyan "burada metin değiştiriliyor" diye bilir.
+- Fonksiyon benzeri makroda ad ile `(` arasında boşluk olmaz: `#define F (x) ...` "F" adlı nesne benzeri bir makrodur ve değeri `(x) ...`'dır.
+- Makro sonunda `;` olmaz; çağıran koyar.
+
+---
+
+## <a name="c9-93-çok-satırlı-makrolar-do---while-0"></a>9.3 Çok Satırlı Makrolar: `do { } while (0)`
+
+Bir makro birden fazla deyim içeriyorsa, onları sarmalamanın doğru yolu ilk bakışta tuhaf görünür. Neden basit bir `{ }` bloğu yetmez? [`dowhile.c`](../code/09_preprocessor/dowhile.c):
+
+```c
+/* HATALI: { } bloğu */
+#define LED_TOGGLE(pin)  { s_odr ^= (1u << (pin)); printf(...); }
+
+if (error)
+    LED_TOGGLE(14u);        /* kırmızı */
+else
+    LED_TOGGLE(12u);        /* yeşil */
+```
+
+![make dowhile_bad: else without a previous if derleme hatası; do-while(0) sürümü derlenip doğru çalışıyor](../images/preproc/04_dowhile.png)
+
+```bash
+make dowhile_bad
+make dowhile && ./dowhile
+```
+
+Açılımda `if (error) { ... };` oluşur: bloğun arkasındaki `;` ayrı bir boş deyimdir ve `if`'i sonlandırır. Ardından gelen `else`'in bağlanacağı bir `if` kalmaz. Çözüm, makroyu sonunda `;` bekleyen <b>tek bir deyime</b> çevirmektir:
+
+```c
+#define LED_TOGGLE(pin)                                               \
+    do {                                                              \
+        s_odr ^= (1u << (pin));                                       \
+        printf("PD%u -> %u\n", (pin), (unsigned)((s_odr >> (pin)) & 1u)); \
+    } while (0)
+```
+
+`do { ... } while (0)` gövdeyi bir kez çalıştırır ve sonunda `;` ister; derleyici döngüyü tamamen kaldırır, maliyeti sıfırdır. Satır sonlarındaki `\` makronun bir sonraki satırda devam ettiğini söyler; `\`'dan sonra boşluk bile olmamalıdır.
+
+Linux çekirdeği, FreeRTOS ve CMSIS'teki çok satırlı makroların hepsi bu kalıpla yazılır.
+
+---
+
+## <a name="c9-94--ve--operatörleri-x-macro"></a>9.4 `#` ve `##` Operatörleri; X-Macro
+
+### <a name="c9--metne-çevirme"></a>`#`: metne çevirme
+
+![C11 6.10.3.1 paragraf 2 (__VA_ARGS__) ve 6.10.3.2 paragraf 2: # işaretinden sonra gelen parametre, argümanın yazımını içeren bir metin sabitine dönüşür](../images/preproc/c11_stringize.png)
+
+<sub>Kaynak: ISO/IEC 9899:201x (C11) taslağı N1570, §6.10.3.1 paragraf 2 ve §6.10.3.2 paragraf 2, s. 168</sub>
+
+① `...` ile tanımlanan bir makroda `__VA_ARGS__`, değişken sayıdaki argümanların yerine geçer (log makrolarında kullanacağız). ② Gövdede `#` ile başlayan bir parametre, argümanın <b>yazıldığı haliyle</b> bir metin sabitine dönüşür.
+
+`#`, hata mesajlarında ifadenin kendisini yazdırmak için çok kullanışlıdır:
+
+```c
+#define SHOW(expr)   printf("%-28s = %ld\n", #expr, (long)(expr))
+
+SHOW(BIT_MSK(USART_SR_TXE));      /* "BIT_MSK(USART_SR_TXE)" = 128 */
+```
+
+### <a name="c9--birleştirme"></a>`##`: birleştirme
+
+![C11 6.10.3.3 paragraf 3: yerine koyma listesindeki her ## silinir ve önceki token sonrakiyle birleştirilir](../images/preproc/c11_paste.png)
+
+<sub>Kaynak: ISO/IEC 9899:201x (C11) taslağı N1570, §6.10.3.3, s. 169</sub>
+
+① `##` iki token'ı tek bir token yapar. Register ve bit adlarını parçalardan kurmak için kullanılır:
+
+```c
+#define REG(periph, reg)    periph##_##reg
+#define BIT_MSK(name)       (1u << name##_Pos)
+
+REG(GPIOD, ODR)             /* GPIOD_ODR */
+BIT_MSK(USART_SR_TXE)       /* (1u << USART_SR_TXE_Pos) */
+```
+
+### <a name="c9-i̇ki-seviyeli-metne-çevirme"></a>İki seviyeli metne çevirme
+
+`#` argümanı <b>açmadan</b> metne çevirir. Bir makronun değerini metin yapmak istiyorsan bir ara makro gerekir:
+
+```c
+#define STR_(x)     #x
+#define STR(x)      STR_(x)
+
+#define FW_MAJOR    2
+#define FW_MINOR    7
+#define FW_VERSION  STR(FW_MAJOR) "." STR(FW_MINOR)    /* "2" "." "7" -> "2.7" */
+```
+
+`STR_(FW_MAJOR)` doğrudan `"FW_MAJOR"` olur. `STR(FW_MAJOR)` ise önce argümanı açar (2), sonra `STR_(2)`'yi çağırır: `"2"`. Yan yana yazılan metin sabitlerini derleyici birleştirir.
+
+![stringify: BIT_MSK açılımları 128 ve 160, REG(GPIOD, ODR), STR_(FW_MAJOR) "FW_MAJOR" ve STR(FW_MAJOR) "2", FW_VERSION "2.7", __FILE__, __LINE__ ve __func__](../images/preproc/05_stringify.png)
+
+```bash
+make stringify && ./stringify
+```
+
+### <a name="c9-x-macro-tek-liste-birden-fazla-çıktı"></a>X-macro: tek liste, birden fazla çıktı
+
+Gömülü projelerde sık karşılaşılan bir sorun: bir `enum` (hata kodları, komutlar, durumlar) ve ona paralel bir tablo (adlar, açıklamalar, işleyiciler) ayrı ayrı tutulur. Biri güncellenip diğeri unutulduğunda tablo kayar: 5 numaralı hata 6 numaranın açıklamasıyla yazdırılır. <b>X-macro</b> tekniği bütün bilgiyi tek bir listede tutar ve her çıktıyı o listeden üretir:
+
+```c
+/*       ad              kod  açıklama */
+#define ERROR_LIST(X)                                  \
+    X(ERR_OK,             0,  "başarılı")              \
+    X(ERR_TIMEOUT,        1,  "zaman aşımı")           \
+    X(ERR_BUSY,           2,  "meşgul")                \
+    ...
+
+/* Çıktı 1: enum */
+typedef enum {
+#define X_ENUM(name, code, text) name = (code),
+    ERROR_LIST(X_ENUM)
+#undef X_ENUM
+    ERR_COUNT
+} err_t;
+
+/* Çıktı 2: açıklama tablosu */
+static const char *const s_texts[ERR_COUNT] = {
+#define X_TEXT(name, code, text) [name] = text,
+    ERROR_LIST(X_TEXT)
+#undef X_TEXT
+};
+```
+
+`ERROR_LIST` bir makro alır (`X`) ve her satır için onu çağırır. Hangi makroyu verirsen o çıktıyı üretir: `X_ENUM` enum satırları, `X_TEXT` tablo satırları. Yeni bir hata eklemek listeye bir satır eklemektir; enum ve bütün tablolar otomatik olarak güncellenir. Mini projede ([9.10](#c9-910-mini-proje)) bu tekniği kullanacağız; [Lab 9.4](#c9-912-uygulamalı-lab-ve-kodlama-soruları)'te register listeleri için.
+
+---
+
+## <a name="c9-95-koşullu-derleme"></a>9.5 Koşullu Derleme
+
+| Yönerge | Ne yapar? |
+|---|---|
+| `#if İFADE` | İfade sıfırdan farklıysa bloğu tut. İfadede sadece tamsayı sabitleri ve makrolar olabilir; tanımsız bir ad 0 sayılır |
+| `#ifdef AD` / `#ifndef AD` | Makro tanımlı mı / değil mi |
+| `#if defined(A) && !defined(B)` | Birden fazla koşulu birleştirmek |
+| `#elif`, `#else`, `#endif` | Dallar |
+| `#error "mesaj"` | Derlemeyi mesajla durdur |
+| `#warning "mesaj"` | Uyarı ver (C23'te standart, GCC'de eskiden beri) |
+| `#undef AD` | Makroyu kaldır |
+| `#pragma ...` | Derleyiciye özgü talimat (`#pragma once`, `#pragma GCC diagnostic`) |
+
+`#if` derleme anında, `if` çalışma anında karar verir. `#if` ile çıkarılan kod derleyiciye hiç ulaşmaz: yazım hatası bile içerse derleme bozulmaz, ama aynı zamanda derleyici onu hiç denetlemez. Bu yüzden mümkün olan yerlerde normal bir `if` ile sabit bir koşul tercih edilir; derleyici ölü dalı yine siler, ama kodu derler ve denetler. Mini projedeki log makroları bunu kullanıyor: `if ((level) <= LOG_LEVEL)`.
+
+### <a name="c9-tipik-kullanımlar"></a>Tipik kullanımlar
+
+<b>Debug/release:</b> `-DDEBUG_BUILD=1` veya standart `NDEBUG` (tanımlıysa `assert` devre dışı kalır).
+
+<b>Kart veya MCU seçimi:</b> [`board.h`](../code/09_preprocessor/board.h)'deki gibi; geçersiz seçimde `#error`.
+
+<b>Derleyici ve mimari tespiti:</b> Derleyici, hedefini anlatan yüzlerce makroyu kendiliğinden tanımlar. ARM derleyicisine soralım:
+
+![make arm_macros: __ARMEL__ 1 (little-endian), __ARM_ARCH 7, __ARM_ARCH_7EM__ 1 (Cortex-M4), __ARM_FEATURE_DSP 1, __ARM_FP 4 (tek duyarlık FPU), __GNUC__ 14, __thumb2__ 1](../images/preproc/06_arm_macros.png)
+
+```bash
+make arm_macros
+```
+
+Bu makrolar sayesinde aynı kaynak kod farklı çekirdeklere uyum sağlar. Örneğin CMSIS, `__ARM_FEATURE_DSP` tanımlıysa DSP komutlarını (SIMD), değilse C karşılığını kullanır; `__ARM_FP` tanımlı değilse FPU başlatma kodunu atlar. `-mfloat-abi=hard -mfpu=fpv4-sp-d16` bayrakları verilmeden derlenen kodda `__ARM_FP` tanımlı değildir ve kayan nokta işlemleri yazılımla yapılır (Bölüm 35).
+
+### <a name="c9-include-guard-ve-pragma-once"></a>Include guard ve `#pragma once`
+
+Bir başlık aynı derleme biriminde iki kez include edilirse içindeki tanımlar iki kez görünür ve derleme hatası verir. Her başlık bir <b>include guard</b> ile korunur:
+
+```c
+#ifndef BOARD_H
+#define BOARD_H
+/* ... başlığın içeriği ... */
+#endif /* BOARD_H */
+```
+
+İlk include'da `BOARD_H` tanımsızdır, içerik işlenir ve `BOARD_H` tanımlanır; ikinci include'da bütün blok atlanır. `#pragma once` aynı işi tek satırla yapar; GCC, Clang, IAR ve Keil destekler ama standart değildir. Bu kitapta standart olan include guard kullanılıyor. Guard adının projede benzersiz olması gerekir: iki farklı klasördeki `config.h` aynı `CONFIG_H` adını kullanırsa ikincisi sessizce atlanır.
+
+---
+
+## <a name="c9-96-static-inline-fonksiyonlar-ve-makrolar"></a>9.6 `static inline` Fonksiyonlar ve Makrolar
+
+`inline`, derleyiciye "bu fonksiyonu çağırmak yerine gövdesini çağrı yerine koyabilirsin" diye bir öneridir. Makrodan temel farkı, bunun bir <b>metin değiştirme olmamasıdır</b>:
+
+![C11 6.7.4 dipnot 138: inline yerleştirme metin değiştirme değildir ve yeni bir fonksiyon oluşturmaz](../images/preproc/c11_inline.png)
+
+<sub>Kaynak: ISO/IEC 9899:201x (C11) taslağı N1570, §6.7.4 dipnot 138, s. 126</sub>
+
+Inline bir fonksiyonun argümanları bir kez hesaplanır, tipleri denetlenir, kapsam kuralları geçerlidir; yani [9.2](#c9-92-nesne-ve-fonksiyon-benzeri-makrolar)'deki üç tuzağın hiçbiri yoktur. Peki bedeli? [`inline_vs_macro.c`](../code/09_preprocessor/inline_vs_macro.c) aynı işi bir makroyla ve bir `static inline` fonksiyonla yapıyor:
+
+```c
+#define MIN_MACRO(a, b)   ((a) < (b) ? (a) : (b))
+
+static inline uint32_t min_u32(uint32_t a, uint32_t b)
+{
+    return (a < b) ? a : b;
+}
+
+uint32_t clamp_macro(uint32_t adc)  { return MIN_MACRO(adc, 4000u); }
+uint32_t clamp_inline(uint32_t adc) { return min_u32(adc, 4000u); }
+```
+
+![inline_vs_macro.lst: clamp_macro ve clamp_inline aynı dört komuta derleniyor (cmp, it cs, movcs, bx lr); inline_warn: işaretli bir değeri min_u32'ye vermek -Wsign-conversion uyarısı veriyor](../images/preproc/07_inline.png)
+
+```bash
+make inline_vs_macro.lst inline_warn
+```
+
+İki fonksiyon <b>komutu komutuna aynı</b>: `-O2`'de inline fonksiyonun hiçbir çalışma anı bedeli yok. Kazanç tip denetiminde: `min_u32`'ye işaretli bir değer vermek `-Wsign-conversion` ile uyarı veriyor; aynı hatayı makro sessizce yutuyor.
+
+Neden `static inline`? Başlıkta tanımlanan bir fonksiyon her `.c` dosyasına kopyalanır. `static`, her kopyanın o dosyaya özel kalmasını sağlar; linker'da "multiple definition" hatası olmaz ([5.5](#c5-55-static-üç-farklı-anlam)). Derleyici fonksiyonu her yerde inline ederse hiç kopya kalmaz.
+
+| | Makro | `static inline` fonksiyon |
+|---|---|---|
+| Argümanlar | Metin olarak, belki birden fazla kez | Bir kez hesaplanır |
+| Tip denetimi | Yok | Var |
+| Hata ayıklama | Adım atılamaz, değeri görülemez | Adım atılabilir (`-O0`'da), yerel değişkenler görünür |
+| Hata mesajları | Açılımın içinden gelir, uzun ve karışık | Fonksiyonun kendisinden gelir |
+| Tipten bağımsız (generic) | Evet | Hayır (C11'de `_Generic` ile kısmen) |
+| Derleme anı sabiti (dizi boyutu, `case`, `#if`) | Evet | Hayır |
+| `#`, `##`, `__FILE__`/`__LINE__` (çağıranın) | Evet | Hayır |
+
+Kural: <b>yapabildiğin her şey için `static inline` fonksiyon</b>; sabitler, koşullu derleme, metin işlemleri (`#`, `##`), çağıranın dosya/satır bilgisi ve tipten bağımsızlık gerektiğinde makro.
+
+`inline` bir öneridir; derleyici `-O0`'da genellikle hiç inline etmez, `-Os`'de büyük fonksiyonları etmeyebilir. Zorlamak için `__attribute__((always_inline))`, engellemek için `__attribute__((noinline))` kullanılır ([9.8](#c9-98-gcc-öznitelikleri)).
+
+---
+
+## <a name="c9-97-derleme-anı-ve-çalışma-anı-kontrolleri"></a>9.7 Derleme Anı ve Çalışma Anı Kontrolleri
+
+### <a name="c9-_static_assert-derleme-anında"></a>`_Static_assert`: derleme anında
+
+[Bölüm 7](#c7-bölüm-7--struct-union-bit-field-ve-register-haritalama)'de register ofsetlerini doğrulamak için kullandığımız `_Static_assert(koşul, "mesaj")`, koşul yanlışsa derlemeyi durdurur. Kod üretmez; varsayımları belgelemenin en güçlü yoludur:
+
+```c
+_Static_assert(sizeof(struct pkt_header) == 3, "başlık 3 byte olmalı");
+_Static_assert(ERR_COUNT <= 32, "hata kodları 5 bite sığmalı");
+_Static_assert(__ARM_FP != 0 || !USE_FPU, "FPU kullanılıyor ama -mfpu verilmemiş");
+```
+
+C11'den önce aynı iş bir dizi boyutunu negatif yapma hilesiyle yapılırdı; [Lab 9.3](#c9-912-uygulamalı-lab-ve-kodlama-soruları)'teki `BUILD_BUG_ON_ZERO` bunun bir ifade içinde kullanılabilen sürümüdür.
+
+### <a name="c9-assert-çalışma-anında"></a>`assert`: çalışma anında
+
+`<assert.h>`'nin `assert(koşul)` makrosu koşul yanlışsa dosya adını, satırı ve ifadeyi yazdırıp programı durdurur. Bunu C standardının zorunlu kıldığı iki hazır makro mümkün kılar:
+
+![C11 6.10.8.1: zorunlu hazır makrolar; __FILE__ kaynak dosyanın adı, __LINE__ satır numarası](../images/preproc/c11_predefined.png)
+
+<sub>Kaynak: ISO/IEC 9899:201x (C11) taslağı N1570, §6.10.8.1, s. 175</sub>
+
+① `__FILE__` ve `__LINE__` makronun <b>kullanıldığı</b> yerin dosya adını ve satırını verir. Bir fonksiyonda bu bilgi elde edilemez; bu yüzden `assert` ve log fonksiyonları makro olarak yazılır. (`__func__` ise C99'dan beri her fonksiyonun içinde tanımlı bir değişkendir.)
+
+Masaüstündeki `assert` `stderr`'e yazar ve `abort()` çağırır; bare-metal'de ikisi de yoktur. Gömülü projeler kendi `ASSERT` makrolarını yazar:
+
+```c
+void assert_failed(const char *file, int line);          /* bilgiyi kaydet, LED yak, dur */
+
+#define ASSERT(cond)                                     \
+    do {                                                 \
+        if (!(cond)) {                                   \
+            assert_failed(LOG_FILE, __LINE__);           \
+        }                                                \
+    } while (0)
+```
+
+`assert_failed` dosya ve satırı RAM'de reset'ten etkilenmeyen bir alana (Bölüm 30'daki "kara kutu") yazabilir, bir hata ayıklayıcı bağlıysa `__asm__("bkpt #0")` ile durabilir veya watchdog'un sistemi yeniden başlatmasını bekleyebilir.
+
+> [!NOTE]
+> `__FILE__` derleyiciye verilen yolu içerir (`/home/mehmet/proje/src/drivers/uart.c` gibi) ve her `ASSERT`/log çağrısı bu metni Flash'a koyar. Yüzlerce kullanımda kilobaytlar eder. GCC 12+'nin `__FILE_NAME__` makrosu sadece dosya adını (`uart.c`) verir; mini projedeki `LOG_FILE` bunu kullanıyor. Daha da küçültmek için her dosyaya bir sayı (file ID) verilip metin yerine o kaydedilir.
+
+---
+
+## <a name="c9-98-gcc-öznitelikleri"></a>9.8 GCC Öznitelikleri
+
+Öznitelikler (attribute), derleyiciye C'nin ifade edemediği bilgiyi verir. Gömülü yazılımda sık kullanılanlar ([`attrs.c`](../code/09_preprocessor/attrs.c)):
+
+```c
+__attribute__((weak))            void board_init_hook(void) { }
+__attribute__((section(".ramfunc"))) uint32_t fast_crc_step(uint32_t crc, uint8_t b);
+__attribute__((aligned(32)))     uint8_t dma_buffer[64];
+__attribute__((used)) static const char fw_version[] = "FW 2.7";
+__attribute__((noreturn))        void system_halt(void);
+__attribute__((naked))           uint32_t get_msp(void);
+```
+
+![make attrs: nm'de board_init_hook W (weak), dma_buffer .bss'te ve bölümü 32 byte hizalı, fast_crc_step .ramfunc bölümünde, fw_version kullanılmadığı halde mevcut, get_msp'nin gövdesi sadece mrs ve bx lr](../images/preproc/08_attrs.png)
+
+```bash
+make attrs
+```
+
+| Öznitelik | Ne yapar? | Nerede kullanılır? |
+|---|---|---|
+| `weak` | Zayıf sembol: başka bir dosyada aynı adla güçlü bir tanım varsa o kullanılır (`nm`'de `W`) | Startup'taki kesme işleyicileri ([Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek)), kütüphanelerdeki geri çağrı "kancaları" |
+| `alias("ad")` | Bu sembol, başka bir sembolün diğer adıdır | `void SysTick_Handler(void) __attribute__((weak, alias("Default_Handler")));` |
+| `section(".ad")` | Nesneyi adı verilen bölüme koyar | RAM'de çalışacak kod (`.ramfunc`), Flash'ın belirli bir sayfasındaki yapılandırma, `.noinit` alanı (Bölüm 13, 30) |
+| `aligned(N)` | En az N byte hizalama | DMA tamponları, MPU bölgeleri, vektör tablosu (Bölüm 14, 29) |
+| `packed` | Dolguyu kaldır | Kablodaki düzen ([Bölüm 7](#c7-bölüm-7--struct-union-bit-field-ve-register-haritalama)) |
+| `used` | Hiçbir yerden referans verilmese de silme | Sürüm bilgisi, vektör tablosu, sadece asm'den çağrılan fonksiyonlar |
+| `unused` | "Kullanılmıyor" uyarısını sustur | Sadece bazı yapılandırmalarda kullanılan değişkenler |
+| `noreturn` | Fonksiyon geri dönmez | `system_halt`, `assert_failed`, `Reset_Handler` |
+| `naked` | Prolog/epilog (register kaydetme, stack çerçevesi) üretme | Bağlam değiştirme gibi tamamen assembly olan fonksiyonlar (Bölüm 32) |
+| `always_inline` / `noinline` | Inline kararını zorla | Kritik yoldaki küçük fonksiyonlar / ölçüm ve hata ayıklama |
+| `format(printf, n, m)` | printf biçim denetimi | Log fonksiyonları (mini proje) |
+| `deprecated("mesaj")` | Kullanıldığında uyarı ver | API değişiklikleri |
+
+Çıktıdan gözlemler: `dma_buffer`'ın bulunduğu `.bss` bölümünün hizası `2**5` = 32 oldu. `fast_crc_step` `.text`'te değil, kendi `.ramfunc` bölümünde: linker script bu bölümü RAM'e yerleştirirse (ve startup onu Flash'tan kopyalarsa) fonksiyon RAM'den çalışır; Flash silinirken veya bekleme durumlarından kaçınmak için kullanılır. `fw_version` hiçbir yerden kullanılmadığı halde `.rodata`'da duruyor: `used` olmasaydı derleyici onu silerdi. `get_msp`'de `push`/`pop` yok; sadece yazdığımız iki komut var.
+
+> [!WARNING]
+> Öznitelikler GCC'ye (ve onunla uyumlu Clang'a) özgüdür. IAR ve Keil benzer şeyleri farklı yazımla (`#pragma location`, `__weak`, `__packed`) yapar. Taşınabilir kod için bunları CMSIS'in `cmsis_compiler.h`'ındaki gibi makrolarla sarmalamak yaygındır: `__WEAK`, `__PACKED`, `__ALIGNED(x)`, `__NO_RETURN`, `__STATIC_INLINE`. C23 ise bazılarına standart bir yazım getirdi: `[[noreturn]]`, `[[deprecated]]`, `[[maybe_unused]]`, `alignas`.
+
+---
+
+## <a name="c9-99-özet"></a>9.9 Özet
+
+- Önişlemci derlemeden önce çalışan bir metin değiştiricidir: include, makro açma, koşullu derleme. Çıktısını `gcc -E -P` ile gör.
+- Fonksiyon benzeri makrolarda her parametre ve bütün gövde parantez içinde olmalı. Makro argümanları birden fazla kez değerlendirilebilir; yan etkili argüman verme.
+- Çok satırlı makrolar `do { ... } while (0)` ile tek bir deyime çevrilir.
+- `#` argümanı metne, `##` iki token'ı tek token'a çevirir; bir makronun değerini metin yapmak için iki seviyeli `STR` gerekir. X-macro tek bir listeden enum, tablo ve doğrulama üretir.
+- `#if` derleme anında karar verir; seçilmeyen kod derlenmez ve denetlenmez. Mümkünse sabit koşullu normal `if` kullan. Her başlık include guard ile korunur.
+- `static inline` fonksiyonlar makrolarla aynı kodu üretir ve tip denetimi, tek değerlendirme, hata ayıklanabilirlik sağlar. Makroyu sabitler, koşullu derleme, `#`/`##` ve `__FILE__`/`__LINE__` için kullan.
+- `_Static_assert` derleme anında, `ASSERT` çalışma anında doğrular. GCC öznitelikleri (`weak`, `section`, `aligned`, `used`, `naked`, `noreturn`) linker ve donanım ile konuşmanın yoludur.
+
+| Akılda kalsın | |
+|---|---|
+| Önişlemci çıktısı | `gcc -E -P dosya.c` |
+| Güvenli makro | `#define SQ(x) ((x) * (x))` |
+| Çok satırlı makro | `do { ... } while (0)` |
+| Makro değerini metin yapmak | `#define STR_(x) #x` + `#define STR(x) STR_(x)` |
+| Tek listeden çok çıktı | X-macro: `#define LIST(X) X(a, 1) X(b, 2)` |
+| Hazır makroları gör | <code>echo &#124; arm-none-eabi-gcc -dM -E -</code> |
+| Fonksiyon yerine makro ne zaman? | Sabit, `#if`, `#`/`##`, `__FILE__`/`__LINE__`, tipten bağımsızlık |
+
+---
+
+## <a name="c9-910-mini-proje"></a>9.10 Mini Proje
+
+### <a name="c9-gereksinim"></a>Gereksinim
+
+Bir sürücü projesi için hata kodu ve log altyapısı kur:
+
+- Hata kodları tek bir listede tanımlansın; enum, ad tablosu (`"ERR_TIMEOUT"`) ve açıklama tablosu (`"zaman aşımı"`) bu listeden üretilsin ve birbirinden kayamasın.
+- Hata dönen bir çağrıyı tek satırda kontrol edip, hata durumunda ifadenin metniyle loglayıp aynı hatayla dönen bir `TRY(expr)` makrosu olsun.
+- Log makroları (`LOG_ERR`, `LOG_WRN`, `LOG_INF`, `LOG_DBG`) dosya adını ve satırı otomatik eklesin, printf biçim denetimi yapılsın.
+- Log seviyesi derleme anında seçilsin; kapalı seviyelerin kodu ve metinleri ikili dosyaya hiç girmesin.
+
+Dosyalar: [`code/09_preprocessor/errlog/`](../code/09_preprocessor/errlog/).
+
+### <a name="c9-hata-kodları"></a>Hata kodları
+
+[`errors.h`](../code/09_preprocessor/errlog/errors.h)'deki `ERROR_LIST` ve ondan üretilen enum [9.4](#c9-94--ve--operatörleri-x-macro)'te gösterildi. [`errors.c`](../code/09_preprocessor/errlog/errors.c) aynı listeden iki tablo ve bir dizi derleme anı kontrolü üretiyor:
+
+```c
+static const char *const s_names[ERR_COUNT] = {
+#define X_NAME(name, code, text) [name] = #name,       /* # : ERR_TIMEOUT -> "ERR_TIMEOUT" */
+    ERROR_LIST(X_NAME)
+#undef X_NAME
+};
+
+/* Kodlar 0'dan başlayıp boşluksuz artmalı: tablo indeksi = kod */
+#define X_CHECK(name, code, text) _Static_assert((code) < ERR_COUNT, #name " kodu tablonun dışında");
+ERROR_LIST(X_CHECK)
+#undef X_CHECK
+```
+
+`[name] = ...` (adlı ilk değer) tablonun sırasını enum değerine bağlar. `X_CHECK` her hata için bir `_Static_assert` üretir: biri listeye kod olarak 50 yazarsa derleme durur.
+
+### <a name="c9-try-hata-yayma"></a>`TRY`: hata yayma
+
+```c
+#define TRY(expr)                                                         \
+    do {                                                                  \
+        err_t e_ = (expr);                                                \
+        if (e_ != ERR_OK) {                                               \
+            LOG_ERR("%s -> %s (%s)", #expr, err_text(e_), err_name(e_));  \
+            return e_;                                                    \
+        }                                                                 \
+    } while (0)
+```
+
+Bu makro bir fonksiyon olarak yazılamaz: çağıranın fonksiyonundan `return` etmesi, ifadenin <b>metnini</b> (`#expr`) ve çağıranın satır numarasını kullanması gerekiyor. `e_` adı çağıranın değişkenleriyle çakışmasın diye alt çizgiyle bitiyor; `expr` bir kez değerlendiriliyor. Kullanımı ([`sensor.c`](../code/09_preprocessor/errlog/sensor.c)):
+
+```c
+err_t sensor_init(void)
+{
+    uint8_t id;
+    TRY(bus_read(0x0F, &id));
+    if (id != 0x3F) {
+        LOG_WRN("beklenmeyen kimlik 0x%02X", id);
+        return ERR_HW;
+    }
+    TRY(bus_write(0x20, 0x67));                   /* 100 Hz, üç eksen */
+    LOG_INF("sensör hazır (kimlik 0x%02X)", id);
+    return ERR_OK;
+}
+```
+
+### <a name="c9-log-makroları"></a>Log makroları
+
+[`log.h`](../code/09_preprocessor/errlog/log.h):
+
+```c
+#ifndef LOG_LEVEL
+#define LOG_LEVEL LOG_LEVEL_INF
+#endif
+
+#ifdef __FILE_NAME__
+#define LOG_FILE __FILE_NAME__
+#else
+#define LOG_FILE __FILE__
+#endif
+
+void log_write(int level, const char *file, int line, const char *fmt, ...)
+    __attribute__((format(printf, 4, 5)));
+
+#define LOG_AT(level, ...)                                            \
+    do {                                                              \
+        if ((level) <= LOG_LEVEL) {                                   \
+            log_write((level), LOG_FILE, __LINE__, __VA_ARGS__);      \
+        }                                                             \
+    } while (0)
+
+#define LOG_ERR(...)  LOG_AT(LOG_LEVEL_ERR, __VA_ARGS__)
+#define LOG_DBG(...)  LOG_AT(LOG_LEVEL_DBG, __VA_ARGS__)
+```
+
+- `...` ve `__VA_ARGS__`: biçim metni ve argümanları olduğu gibi `log_write`'a geçer.
+- `format(printf, 4, 5)`: GCC, 4. parametreyi biçim metni, 5. ve sonrasını argümanlar olarak denetler; `LOG_INF("%d", "metin")` derleme uyarısı verir.
+- `if ((level) <= LOG_LEVEL)`: iki taraf da sabit olduğu için derleyici yanlış dalı tamamen siler. `#if` yerine `if` kullanıldığı için kapalı log satırları da derlenip denetlenir; yazım hatası sessizce saklanmaz.
+
+`log_write` platforma özgüdür: [`log_host.c`](../code/09_preprocessor/errlog/log_host.c) `vsnprintf` ile biçimlendirip ekrana yazar; Bölüm 23'te kart sürümü UART'a yazacak.
+
+### <a name="c9-çalıştırma"></a>Çalıştırma
+
+![errlog: hata tablosu ERROR_LIST'ten; normal açılışta [I] sensör hazır; okuma zaman aşımında [E] sensor.c:40 bus_read(0x0F, &id) -> zaman aşımı (ERR_TIMEOUT); yazma CRC hatası; debug sürümünde [D] satırları da görünüyor](../images/preproc/09_errlog.png)
+
+```bash
+cd ~/Embedded_System/code/09_preprocessor/errlog
+make && ./errlog
+make debug && ./errlog_debug
+```
+
+Hata mesajında hangi dosyanın hangi satırında, <b>hangi çağrının</b> (`bus_read(0x0F, &id)`), hangi hatayla başarısız olduğu yazıyor. Bu bilgilerin hepsi önişlemciden geliyor: `#expr`, `__FILE_NAME__`, `__LINE__` ve X-macro tabloları.
+
+### <a name="c9-kapalı-loglar-gerçekten-yok-mu"></a>Kapalı loglar gerçekten yok mu?
+
+Aynı `sensor.c`'yi Cortex-M4 için üç log seviyesiyle derleyip boyutlarını karşılaştıralım:
+
+![make arm_sizes: sensor_dbg.o 387 byte, sensor_inf.o 263 byte, sensor_err.o 210 byte](../images/preproc/10_errlog_sizes.png)
+
+```bash
+make arm_sizes
+```
+
+Debug logları kapatmak 124 byte, uyarı ve bilgi loglarını da kapatmak 53 byte daha kazandırdı: kod ve biçim metinleri birlikte gitti. `arm-none-eabi-strings sensor_err.o` ile bakarsan `"bus_read  reg=0x%02X -> 0x%02X"` metninin artık nesne dosyasında olmadığını görürsün. Sahadaki üründe sadece hata logları, geliştirme sırasında hepsi: tek bir `-DLOG_LEVEL=` farkıyla.
+
+<b>Genişletme:</b>
+
+1. Her log satırına SysTick'ten bir zaman damgası ekle ([Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek) mini projesi).
+2. `LOG_LEVEL`'ı dosya başına ayarlanabilir yap: `log.h`'yi include etmeden önce `#define LOG_LEVEL LOG_LEVEL_DBG` yazan dosya kendi seviyesini seçsin. (İpucu: bu zaten çalışıyor; neden?)
+3. `__FILE_NAME__` metni yerine her dosyaya derleme anında bir sayı ver (`-DFILE_ID=7`) ve `log_write`'a metin yerine sayıyı geçir. Flash'ta ne kadar kazanırsın?
+
+---
+
+## <a name="c9-911-teorik-değerlendirme-soruları"></a>9.11 Teorik Değerlendirme Soruları
+
+1. Önişlemci derleme sürecinin hangi aşamasında çalışır? Çıktısını nasıl görürsün?
+2. `#define SQUARE(x) x * x` için `SQUARE(a + 1)` ve `100 / SQUARE(2)` neye açılır?
+3. Makro argümanlarının birden fazla kez değerlendirilmesi neden tehlikelidir? Bir gömülü örnek ver.
+4. Çok satırlı bir makro neden `{ }` yerine `do { } while (0)` ile yazılır?
+5. `#` ve `##` operatörleri ne yapar? Birer örnek ver.
+6. `STR(FW_MAJOR)` için neden iki seviyeli bir makro gerekir?
+7. X-macro tekniği hangi sorunu çözer?
+8. `#if` ile `if` arasındaki fark nedir? Hangisi kodu derleyiciden saklar?
+9. Include guard nasıl çalışır? `#pragma once`'dan farkı nedir?
+10. `static inline` fonksiyonun makroya göre avantajları nelerdir? Hangi durumlarda makro gerekir?
+11. Başlıkta tanımlanan bir inline fonksiyon neden `static` olur?
+12. `_Static_assert` ile `assert` arasındaki fark nedir?
+13. `__FILE__` ve `__LINE__` neden bir fonksiyonun içinde kullanılarak `assert` yazılamaz?
+14. `weak`, `section` ve `used` özniteliklerinin birer gömülü kullanımını yaz.
+15. Kapalı bir log seviyesinin kodu ve metinleri ikili dosyadan nasıl tamamen çıkar?
+
+### <a name="c9-cevap-anahtarı"></a>Cevap Anahtarı
+
+1. Derlemeden önce: kaynak metni include, makro açma ve koşullu derleme ile işler, derleyiciye metin verir. `gcc -E` (satır işaretleri olmadan `-E -P`).
+2. `a + 1 * a + 1` (= 2a + 1) ve `100 / 2 * 2` (= 100). Doğrusu `((x) * (x))`.
+3. Yan etkiler tekrarlanır ve sonuç değişir: bir donanım register'ını, FIFO'yu veya bir sensörü iki kez okumak; `i++`'yı iki kez yapmak (tanımsız davranış); pahalı bir fonksiyonu iki kez çağırmak.
+4. `{ }` makrodan sonra gelen `;` ile birlikte iki deyim olur; `if (c) MACRO(); else ...` yapısında `else` bağlanamaz. `do { } while (0)` sonunda `;` bekleyen tek bir deyimdir.
+5. `#x`: argümanın metni (`#define SHOW(e) printf(#e)`). `a##b`: iki token'ı birleştirir (`REG(GPIOD, ODR)` → `GPIOD_ODR`).
+6. `#` argümanı açmadan metne çevirir; `STR_(FW_MAJOR)` `"FW_MAJOR"` olur. Ara makro önce argümanı açar (`2`), sonra metne çevirir (`"2"`).
+7. Paralel tutulan enum ve tabloların birbirinden kaymasını: bütün bilgi tek listede, her çıktı ondan üretilir.
+8. `#if` önişlemcide, derleme anında; seçilmeyen dal derleyiciye hiç gitmez (denetlenmez). `if` çalışma anında; sabit koşullu ölü dalı derleyici siler ama önce derler ve denetler.
+9. `#ifndef X_H / #define X_H / ... / #endif`: ikinci include'da blok atlanır. `#pragma once` aynı işi yapar ama standart değildir; guard'da ad çakışması riski vardır, `#pragma once`'da dosya kimliğini belirleme (bağlantılar, kopyalar) riski.
+10. Argümanlar bir kez hesaplanır, tip denetimi, kapsam kuralları, hata ayıklama, açık hata mesajları; aynı kod. Makro gerekir: derleme anı sabitleri (dizi boyutu, `case`, `#if`), `#`/`##`, çağıranın `__FILE__`/`__LINE__`'ı, çağıranın fonksiyonundan `return` (TRY), tipten bağımsızlık.
+11. Başlık birden fazla `.c`'ye girer; `static` olmazsa her dosyada aynı adlı dış bağlantılı bir tanım oluşur ve linker "multiple definition" der (veya C99 inline kurallarıyla "undefined reference"). `static` her kopyayı dosyaya özel yapar.
+12. `_Static_assert` derleme anında, sabit ifadelerle; kod üretmez. `assert` çalışma anında; `NDEBUG` tanımlıysa kaldırılır.
+13. Bir fonksiyonun içindeki `__FILE__`/`__LINE__` fonksiyonun kendi tanımının yerini verir, çağıranınkini değil. Makro çağrıldığı yerde açıldığı için çağıranın yerini verir.
+14. `weak`: startup'taki varsayılan kesme işleyicileri. `section`: RAM'den çalışacak fonksiyonlar, `.noinit` değişkenler. `used`: vektör tablosu, sürüm metni.
+15. Log makrosunun koşulu derleme anı sabiti olduğunda (`if (level <= LOG_LEVEL)` veya `#if`) derleyici kapalı dalı siler; çağrı kalmayınca biçim metni de hiçbir yerden referans almaz ve nesne dosyasına konmaz.
+
+---
+
+## <a name="c9-912-uygulamalı-lab-ve-kodlama-soruları"></a>9.12 Uygulamalı Lab ve Kodlama Soruları
+
+Dosyalar: [`code/09_preprocessor/lab/`](../code/09_preprocessor/lab/). Hepsi bilgisayarda derlenip çalışır (`-std=gnu11`: GCC eklentileri kullanılıyor).
+
+<b>Lab 9.1 — `MIN` makrosu.</b> Mülakat klasiği: "`MIN(a, b)` makrosu yaz ve sorunlarını söyle." Sonra argümanları bir kez değerlendiren bir sürüm yaz.
+
+<b>Çözüm</b> ([`min_safe.c`](../code/09_preprocessor/lab/min_safe.c)): `#define MIN(a, b) ((a) < (b) ? (a) : (b))`. Sorunları: argümanlar iki kez değerlendirilir (yan etkiler tekrarlanır), tip denetimi yok (işaretli/işaretsiz karşılaştırma tuzağı, [Bölüm 3](#c3-bölüm-3--veri-tipleri-sayı-sistemleri-ve-bellekte-gösterim)), farklı tipler sessizce dönüştürülür. GCC eklentileriyle tek değerlendirmeli sürüm:
+
+```c
+#define MIN_SAFE(a, b)                         \
+    ({                                         \
+        __typeof__(a) a_ = (a);                \
+        __typeof__(b) b_ = (b);                \
+        a_ < b_ ? a_ : b_;                     \
+    })
+```
+
+`({ ... })` (ifade-deyim) bir blok çalıştırıp son ifadesinin değerini döndürür; `__typeof__` argümanın tipinde geçici değişken açar. Standart C'de doğru cevap ise bir `static inline` fonksiyondur:
+
+![min_safe: MIN_NAIVE sonucu 20 ve next_sample 2 kez çağrıldı; MIN_SAFE ve min_int sonucu 10, 1 kez çağrıldı](../images/preproc/11_lab_min.png)
+
+<b>Lab 9.2 — Bir yıldaki saniye.</b> Nigel Jones'un "0x10 soru" testinin ilk sorusu: bir yıldaki saniye sayısını veren bir makro yaz (artık yılı yok say). Sonra bir yıldaki milisaniyeyi yaz.
+
+![seconds: GCC 1000 * 60 * 60 * 24 * 365 için integer overflow in expression of type int results in 1471228928 uyarısı veriyor; MS_PER_YEAR_BAD 1471228928, doğru değer 31536000000](../images/preproc/12_lab_seconds.png)
+
+```bash
+make seconds && ./seconds
+```
+
+<b>Çözüm</b> ([`seconds.c`](../code/09_preprocessor/lab/seconds.c)): `#define SECONDS_PER_YEAR (60UL * 60UL * 24UL * 365UL)`. Mülakatçının baktığı noktalar: (1) `#define` sözdizimi (sonda `;` yok), (2) çarpımı açık bırakmak (31536000 yazmak yerine; derleyici zaten hesaplar), (3) `UL`: 16 bitlik `int`'li bir işlemcide (eski 8/16 bit MCU'lar) 31 536 000 `int`'e sığmaz, taşar; `UL` çarpımı `unsigned long`'da yapar. Cortex-M'de `int` 32 bit olduğu için saniye sığar, ama milisaniye sığmaz: `1000 * 60 * 60 * 24 * 365` `int`'te taşar ve GCC sonucu 1 471 228 928 olarak uyarıyor. Doğrusu `(1000ULL * 60 * 60 * 24 * 365)`: ilk sabit `unsigned long long` olunca bütün çarpım 64 bitte yapılır.
+
+<b>Lab 9.3 — Güvenli `ARRAY_SIZE`.</b> `sizeof(a) / sizeof((a)[0])` bir işaretçiye uygulanırsa sessizce yanlış sonuç verir ([6.2](#c6-62-adres-aritmetiği-ve-diziler)). İşaretçiyle kullanıldığında derlenmeyen bir `ARRAY_SIZE` yaz.
+
+<b>Çözüm</b> ([`array_size.c`](../code/09_preprocessor/lab/array_size.c)): Bir dizinin tipi (`uint16_t[5]`) ilk elemanının adresinin tipinden (`uint16_t *`) farklıdır; bir işaretçide ikisi aynıdır. Aynıysa negatif genişlikli bir bit-field oluşturarak derlemeyi durdur (Linux çekirdeğinin `__must_be_array` tekniği):
+
+```c
+#define BUILD_BUG_ON_ZERO(cond)  ((int)(sizeof(struct { int must_be_array : (cond) ? -1 : 1; }) * 0))
+#define MUST_BE_ARRAY(a) \
+    BUILD_BUG_ON_ZERO(__builtin_types_compatible_p(__typeof__(a), __typeof__(&(a)[0])))
+
+#define ARRAY_SIZE(a)  (sizeof(a) / sizeof((a)[0]) + MUST_BE_ARRAY(a))
+```
+
+![array_size: dizi için ARRAY_SIZE 5; işaretçiyle kullanımda negative width in bit-field must_be_array derleme hatası](../images/preproc/13_lab_array_size.png)
+
+```bash
+make array_size && ./array_size
+make array_size_bad
+```
+
+`MUST_BE_ARRAY` geçerli durumda 0 değerinde bir sabit ifadedir; sonuca hiçbir şey eklemez ve kod üretmez. Hatalı kullanımda GCC ayrıca `-Wsizeof-pointer-div` uyarısı da veriyor; ama uyarılar göz ardı edilebilir, derleme hatası edilemez.
+
+<b>Lab 9.4 — X-macro ile register dökümü.</b> GPIO register'larının adını ve ofsetini tek bir X-macro listesinde tut. Listeden (1) her ofsetin [`stm32f407xx.h`](../code/drivers/stm32f407xx.h)'deki `GPIO_TypeDef` ile aynı olduğunu doğrulayan `_Static_assert`'leri, (2) bir GPIO portunun bütün register'larını adlarıyla yazdıran bir döküm fonksiyonunu üret.
+
+<b>Çözüm</b> ([`regdump.c`](../code/09_preprocessor/lab/regdump.c)):
+
+```c
+#define GPIO_REG_LIST(X)  \
+    X(MODER,   0x00)      \
+    X(OTYPER,  0x04)      \
+    ...
+    X(LCKR,    0x1C)
+
+#define X_CHECK(name, ofs) \
+    _Static_assert(offsetof(GPIO_TypeDef, name) == (ofs), "GPIO " #name " ofseti tutmuyor");
+GPIO_REG_LIST(X_CHECK)
+#undef X_CHECK
+
+static void gpio_dump(const char *port_name, GPIO_TypeDef *port)
+{
+#define X_PRINT(name, ofs) \
+    printf("  %-8s +0x%02X = 0x%08X\n", #name, (unsigned)(ofs), (unsigned)port->name);
+    GPIO_REG_LIST(X_PRINT)
+#undef X_PRINT
+}
+```
+
+![regdump: sahte GPIOD'nin MODER 0x55000000 ve ODR 0x00001000 dahil sekiz register'ı adı ve ofsetiyle yazdırılıyor](../images/preproc/14_lab_regdump.png)
+
+Tek bir isim (`name`) üç farklı yerde üç farklı rolde kullanılıyor: `offsetof`'un alan adı, `#name` ile metin, `port->name` ile erişim. Bu döküm fonksiyonu Bölüm 16'da GPIO sürücüsünü hata ayıklarken UART'tan çağrılabilir.
+
+<b>Lab 9.5 — Makro hata avı.</b> Her makroda bir hata var; bul ve düzelt.
+
+```c
+#define BIT(n)           1 << n
+#define IS_SET(r, n)     r & BIT(n) != 0
+#define CLEAR(r, mask)   r &= ~mask;
+#define SWAP(a, b)       { int t = a; a = b; b = t; }
+#define LED_ON()         GPIOD->BSRR = (1u << 12)  GPIOD->BSRR = (1u << 13)
+```
+
+<b>Çözüm:</b>
+
+1. `BIT(n)`: parantez yok ve `1` işaretli. `BIT(3) * 2` → `1 << 3 * 2` = 64; `BIT(31)` tanımsız davranış ([4.5](#c4-45-kaydırma-tuzakları)). → `#define BIT(n) (1u << (n))`.
+2. `IS_SET`: `!=`, `&`'den önce bağlanır: `r & (BIT(n) != 0)`. → `#define IS_SET(r, n) (((r) & BIT(n)) != 0u)`.
+3. `CLEAR`: sonda `;` (çağrıdaki `;` ile iki deyim; `if/else` bozulur) ve `~mask` parantezsiz (`CLEAR(r, A | B)` → `~A | B`). → `#define CLEAR(r, mask) ((r) &= ~(mask))`.
+4. `SWAP`: `{ }` (if/else sorunu), `int`'e sabitlenmiş tip, `t` adlı bir değişkenle çağrılınca (`SWAP(t, x)`) gölgeleme hatası. → `do { __typeof__(a) swap_tmp_ = (a); (a) = (b); (b) = swap_tmp_; } while (0)` ya da bir fonksiyon.
+5. `LED_ON`: iki ifade arasında `;` yok (derlenmez); olsa da `if` ile kullanıldığında ikincisi koşulsuz çalışır. → `#define LED_ON() (GPIOD->BSRR = (1u << 12) | (1u << 13))`: tek yazmada iki bit.
+
+---
+
+## <a name="c9-913-mülakat-soruları-ve-cevapları"></a>9.13 Mülakat Soruları ve Cevapları
+
+<b>S1. İki sayının küçüğünü veren standart bir `MIN` makrosu yaz. Bu makroyu kullanırken nelere dikkat edersin?</b>
+
+<b>İdeal cevap:</b> `#define MIN(a, b) ((a) < (b) ? (a) : (b))`: her argüman ve bütün ifade parantez içinde. Dikkat: argümanlar iki kez değerlendirilebilir; `MIN(x++, y)` veya `MIN(read_reg(), 10)` yan etkiyi tekrarlar. Tip denetimi yoktur; `MIN(-1, 1u)` işaretli/işaretsiz dönüşüm yüzünden `1u` döndürür. Çözümler: yan etkisiz argümanlar; tipli bir `static inline` fonksiyon; GCC'de `({ __typeof__(a) a_ = (a); ... })` ile tek değerlendirme. Bir de makronun adı çakışabilir: `<sys/param.h>` gibi başlıklar da `MIN` tanımlar.
+
+<b>Mülakatçı neyi ölçüyor?</b> Makronun metin değiştirme olduğunu ve bunun sonuçlarını bilmeni. Sadece makroyu yazmak yarım cevaptır; tuzakları söylemek beklenir.
+
+---
+
+<b>S2. Makro mu inline fonksiyon mu? Hangisini ne zaman kullanırsın?</b>
+
+<b>İdeal cevap:</b> Varsayılan olarak `static inline` fonksiyon: aynı makine kodunu üretir (optimizasyonla), argümanları bir kez hesaplar, tip denetimi yapar, hata ayıklanabilir, hata mesajları anlaşılırdır. Makroyu sadece fonksiyonun yapamadığı işler için kullanırım: derleme anı sabitleri (dizi boyutu, `case` etiketi, `#if`), koşullu derleme, `#`/`##` ile metin ve ad üretme, çağıranın `__FILE__`/`__LINE__`'ı (log, assert), çağıranın fonksiyonundan `return` (hata yayma), tipten bağımsız kod. `inline`'ın bir öneri olduğunu, `-O0`'da genellikle uygulanmadığını ve `always_inline` ile zorlanabileceğini de eklerim.
+
+---
+
+<b>S3. Bir yıldaki saniye sayısını veren bir önişlemci sabiti tanımla.</b>
+
+<b>İdeal cevap:</b> `#define SECONDS_PER_YEAR (60UL * 60UL * 24UL * 365UL)`. Sonda `;` yok; çarpım açık (okunur, derleyici hesaplar); `UL` son eki: 16 bitlik `int`'li bir sistemde 31 536 000 `int`'e sığmaz ve çarpım taşar. `UL` ile çarpım en az 32 bitlik `unsigned long`'da yapılır. Milisaniye isteseydiniz 32 bit de yetmez; `ULL` gerekir.
+
+<b>Mülakatçı neyi ölçüyor?</b> Sözdizimi, taşma farkındalığı ve tip bilgisi. Nigel Jones'a göre "UL'yi kendiliğinden ekleyen aday kazanır".
+
+---
+
+<b>S4. Çok satırlı bir makroyu neden `do { ... } while (0)` içine alırız?</b>
+
+<b>İdeal cevap:</b> Makroyu, sonuna `;` konan tek bir deyim gibi davranır hale getirmek için. Düz `{ }` ile yazılırsa `if (c) MACRO(); else ...` yapısında `}` ve ardından gelen `;` iki deyim olur ve `else` "previous if" bulamaz. Parantezsiz yazılırsa `if (c) MACRO();` sadece ilk deyimi koşula bağlar. `do-while(0)` döngüsü derleyici tarafından tamamen kaldırılır. Alternatif: GCC'nin `({ })` ifade-deyimi (değer döndürmesi gerekiyorsa).
+
+---
+
+<b>S5. `#` ve `##` operatörlerini açıkla. Bir kullanım örneği ver.</b>
+
+<b>İdeal cevap:</b> `#param`, argümanı olduğu gibi metne çevirir: `#define ASSERT(c) if (!(c)) fail(#c, __FILE__, __LINE__)` başarısız ifadeyi yazdırır. `a##b` iki token'ı birleştirir: `#define REG(p, r) p##_##r` → `REG(GPIOD, ODR)` = `GPIOD_ODR`; CMSIS'in `_Pos`/`_Msk` adlarını üretmek, X-macro'larda enum/fonksiyon adı üretmek. İnce nokta: `#` argümanı açmadan çevirir; bir makronun değerini metin yapmak için `#define STR(x) STR_(x)` / `#define STR_(x) #x` ikilisi gerekir.
+
+---
+
+<b>S6. X-macro nedir? Bir örnek ver.</b>
+
+<b>İdeal cevap:</b> Bir veri listesini, parametre olarak bir makro alan tek bir makroda tutup, farklı makrolar vererek listeden farklı kodlar üretme tekniğidir. Örnek: `#define ERRORS(X) X(OK, "tamam") X(TIMEOUT, "zaman aşımı")`; `X_ENUM` ile `enum { OK, TIMEOUT }`, `X_STR` ile `{"tamam", "zaman aşımı"}` tablosu üretilir. Enum ile tablo birbirinden kayamaz, yeni öğe tek satırla eklenir. Kullanım yerleri: hata kodları, komut tabloları, durum makineleri, register listeleri, yapılandırma parametreleri. Dezavantajı: okunması ilk başta zordur, hata mesajları makro açılımından gelir.
+
+---
+
+<b>S7. `#include "x.h"` ile `#include <x.h>` farkı nedir? Include guard neden gerekir?</b>
+
+<b>İdeal cevap:</b> Tırnak önce içeren dosyanın klasöründe, sonra `-I` ve sistem klasörlerinde arar; köşeli parantez sadece `-I` ve sistem klasörlerinde. Projenin başlıkları tırnakla, standart ve kütüphane başlıkları köşeli parantezle. Include guard (`#ifndef X_H / #define X_H / ... #endif`), aynı başlığın bir derleme biriminde iki kez işlenmesini önler; yoksa `typedef`, `struct` ve `enum` tanımları tekrarlanır ve derleme hatası olur. Guard bağlantı (link) sorunlarını çözmez: başlıkta değişken tanımı yapılırsa her `.c` dosyasında ayrı bir tanım oluşur ([Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek)).
+
+---
+
+<b>S8. `const`, `enum` ve `#define` arasında sabit tanımlarken nasıl seçim yaparsın?</b>
+
+<b>İdeal cevap:</b> [Bölüm 5](#c5-bölüm-5--volatile-const-static-extern-anahtar-kelimeler-ve-bellek)'teki S10'a ek olarak önişlemci açısından: `#define` tipsiz bir metin değiştirmedir, hata ayıklayıcıda görünmez, kapsam tanımaz (bir başlıktaki `#define SIZE 10`, her yerdeki `SIZE` adını değiştirir); ama `#if`'te kullanılabilen tek seçenektir. `enum` tamsayı sabitleri için tipli, kapsamlı ve hata ayıklayıcıda görünürdür; `case` ve dizi boyutunda kullanılabilir. `static const` her tipte olabilir (float, yapı, tablo), Flash'ta durur, ama C'de sabit ifade değildir. Sıra: önce `enum`/`static const`, koşullu derleme veya tipten bağımsız sabit gerekiyorsa `#define`; `#define`'da sabitlere son ek (`u`, `UL`) ve parantez.
+
+---
+
+<b>S9. `volatile` bir register'ı okuyan bir makroyu iki kez kullanmak sorun olur mu? `#define STATUS (*(volatile uint32_t *)0x40004400)` için `if (STATUS & TXE && STATUS & TC)`?</b>
+
+<b>İdeal cevap:</b> Evet: makro her kullanımda yeni bir `volatile` okuma demektir; iki okuma arasında register değişebilir ve koşul, aynı anda var olmamış bir duruma göre değerlendirilir. Ayrıca bazı durum register'larında okuma bir bayrağı temizler (USART'ta `SR` okunduktan sonra `DR` okunursa bazı hata bayrakları temizlenir); gereksiz okumalar yan etki yaratır. Doğrusu bir kez okuyup yerel değişkenle çalışmak: `uint32_t sr = STATUS; if ((sr & TXE) && (sr & TC))`. Bu, [Lab 5.3](#c5-513-uygulamalı-lab-ve-kodlama-soruları)'teki `square()` hatasının register sürümüdür.
+
+---
+
+<b>S10. `weak` sembol nedir? Startup kodunda neden kullanılır?</b>
+
+<b>İdeal cevap:</b> Zayıf (weak) sembol, aynı adla güçlü bir tanım varsa linker'ın onu tercih ettiği bir tanımdır; güçlü tanım yoksa zayıf olan kullanılır. Startup kodunda bütün kesme işleyicileri `__attribute__((weak, alias("Default_Handler")))` ile tanımlanır: uygulama `void USART2_IRQHandler(void)` yazdığında vektör tablosu onu gösterir; yazmadığında tablo `Default_Handler`'ı (sonsuz döngü) gösterir. Kütüphanelerde de kullanıcıya isteğe bağlı "kancalar" sunmak için kullanılır (FreeRTOS'un `vApplicationIdleHook`'u gibi). Tuzak: işleyici adını yanlış yazarsan (`USART2_IRQHandle`) hiçbir hata almazsın; kesme geldiğinde program `Default_Handler`'da takılır. `nm`'de `W` harfiyle görünür.
+
+---
+
+<b>S11. Değişken sayıda argüman alan bir log makrosu yaz. Dosya adını ve satırı otomatik eklesin.</b>
+
+<b>İdeal cevap:</b>
+
+```c
+void log_write(const char *file, int line, const char *fmt, ...)
+    __attribute__((format(printf, 3, 4)));
+
+#define LOG(...)  log_write(__FILE__, __LINE__, __VA_ARGS__)
+
+LOG("sıcaklık %d.%d C", t / 10, t % 10);
+```
+
+`...` ve `__VA_ARGS__` (C99) argümanları olduğu gibi aktarır; biçim metnini `__VA_ARGS__`'ın içinde bırakmak, argümansız çağrıda (`LOG("başladı")`) sondaki virgül sorununu ortadan kaldırır. Biçim metni ayrı bir parametre olursa (`LOG(fmt, ...)`) argümansız çağrıda `fmt, ` kalır; bunun için GCC'nin `##__VA_ARGS__` eklentisi veya C23'ün `__VA_OPT__(,)` kullanılır. `format(printf, ...)` özniteliği biçim hatalarını derleme anında yakalar. Seviye filtresi sabit bir koşulla eklenirse kapalı loglar ikili dosyaya hiç girmez; Flash'ı korumak için `__FILE__` yerine `__FILE_NAME__` veya dosya ID'si kullanılır.
+
+---
+
+<b>S12. `#if 0` ile kod devre dışı bırakmak ile `/* */` ile yorum satırı yapmak arasındaki fark nedir?</b>
+
+<b>İdeal cevap:</b> `/* */` iç içe geçmez: devre dışı bırakılan kodda bir `/* ... */` yorumu varsa ilk `*/` dış yorumu kapatır ve kodun geri kalanı derlenmeye çalışılır. `#if 0 ... #endif` iç içe yorumlardan etkilenmez ve içine başka `#if` blokları da alabilir. Ayrıca `#if 0` niyeti açıkça belirtir ve `#if 1` yapılarak hızlıca geri açılabilir. Yine de kalıcı olarak devre dışı bırakılmış kodu depoda tutmak yerine silmek ve sürüm kontrolüne güvenmek daha iyi bir alışkanlıktır (MISRA Dir 4.4).
+
+---
+
+## <a name="c9-914-kaynakça"></a>9.14 Kaynakça
+
+<b>Standartlar ve belgeler</b>
+
+- ISO/IEC 9899:2011 (C11), taslak N1570. §5.1.1.2 (çeviri aşamaları), §6.7.4 (`inline`, dipnot 138), §6.7.10 (`_Static_assert`), §6.10 (önişlemci yönergeleri), §6.10.3 (makro yerine koyma, `#`, `##`, `__VA_ARGS__`), §6.10.8 (hazır makrolar), §7.2 (`assert`).
+- GCC belgeleri: [The C Preprocessor](https://gcc.gnu.org/onlinedocs/cpp/) (özellikle "Macro Pitfalls", "Stringizing", "Concatenation", "Variadic Macros"), [Common Function Attributes](https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html), [Common Variable Attributes](https://gcc.gnu.org/onlinedocs/gcc/Common-Variable-Attributes.html), [Statement Exprs](https://gcc.gnu.org/onlinedocs/gcc/Statement-Exprs.html), [ARM Options](https://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html).
+- Arm, [ACLE (Arm C Language Extensions)](https://arm-software.github.io/acle/main/acle.html): `__ARM_ARCH`, `__ARM_FP`, `__ARM_FEATURE_DSP` makroları.
+- Arm, CMSIS-Core `cmsis_compiler.h` / `cmsis_gcc.h`: `__WEAK`, `__PACKED`, `__ALIGNED`, `__STATIC_INLINE`, `__NO_RETURN`.
+- MISRA C:2023, Dir 4.9 (fonksiyon benzeri makro yerine fonksiyon), Rule 20.x (önişlemci: 20.7 parametrelerin parantezlenmesi, 20.10 `#` ve `##` kullanımı), Dir 4.10 (include guard).
+
+<b>Kitaplar ve makaleler</b>
+
+- Brian W. Kernighan, Dennis M. Ritchie, <i>The C Programming Language</i>, 2. baskı, Bölüm 4.11 ("The C Preprocessor").
+- Peter van der Linden, <i>Expert C Programming</i>, Bölüm 2 ("It's not a bug, it's a language feature"): makro tuzakları.
+- Nigel Jones, ["A 'C' Test: The 0x10 Best Questions for Would-be Embedded Programmers"](https://rmbconsulting.us/publications/a-c-test-the-0x10-best-questions-for-would-be-embedded-programmers/) (soru 1: `SECONDS_PER_YEAR`, soru 2: `MIN`).
+- Randy Meyers, "The New C: X Macros", C/C++ Users Journal, Mayıs 2001.
+- Linux çekirdeği: `include/linux/build_bug.h` (`BUILD_BUG_ON_ZERO`), `include/linux/compiler.h` (`__must_be_array`), `include/linux/minmax.h` (tip denetimli `min`/`max`).
+- Michael Barr, <i>Embedded C Coding Standard (BARR-C:2018)</i>, Bölüm 6.3 (makrolar), 4.2 (başlık dosyaları).
+- Interrupt (Memfault), ["Embedded C/C++ Unit Testing Basics"](https://interrupt.memfault.com/blog/unit-testing-basics) ve ["Firmware Logging"](https://interrupt.memfault.com/blog/) yazıları (derleme anında filtrelenen loglar, dosya ID'leri).
 

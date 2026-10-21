@@ -52,10 +52,10 @@ Kitap bu katmanları aşağıdan yukarıya kurar. Her katman bir öncekinin üze
 | <b>II — Gömülü Sistemler için C</b> | [3. Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](03_data_types.md) | İkilik/onaltılık sistem, `stdint.h`, taşma, endianness |
 | | [4. Bit Düzeyinde İşlemler](04_bitwise_operations.md) | SET, CLEAR, TOGGLE, CHECK; register alanlarını güvenle değiştir |
 | | [5. `volatile`, `const`, `static`, `extern`](05_keywords.md) | Değişkenlerin bellekte nerede yaşadığını ve derleyicinin onlara ne yaptığını gör |
-| | 6. İşaretçiler ve Fonksiyon İşaretçileri | Adreslerle çalış, callback ve atlama tabloları yaz |
-| | 7. Struct, Union, Bit-field ve Register Haritalama | Padding'i hesapla, kendi `stm32f407xx.h` başlığını yaz |
-| | 8. Bellek Yönetimi: Stack, Heap ve Statik Bellek | Stack taşmasını ölç, memory pool yaz |
-| | 9. Önişlemci, Makrolar ve Inline Fonksiyonlar | Güvenli makrolar, X-macro, GCC öznitelikleri |
+| | [6. İşaretçiler ve Fonksiyon İşaretçileri](06_pointers.md) | Adreslerle çalış, callback ve atlama tabloları yaz |
+| | [7. Struct, Union, Bit-field ve Register Haritalama](07_structs.md) | Padding'i hesapla, kendi `stm32f407xx.h` başlığını yaz |
+| | [8. Bellek Yönetimi: Stack, Heap ve Statik Bellek](08_memory.md) | Stack taşmasını ölç, memory pool yaz |
+| | [9. Önişlemci, Makrolar ve Inline Fonksiyonlar](09_preprocessor.md) | Güvenli makrolar, X-macro, GCC öznitelikleri |
 | <b>III — Mimari, Derleme ve Açılış</b> | 10. ARM Cortex-M4 Mimarisi | Register'lar, MSP/PSP, modlar, istisna stack çerçevesi |
 | | 11. C Kodundan Makine Koduna: Derleme Süreci | `-E`, `-S`, `-c`, link; ELF'i `objdump` ve `readelf` ile incele |
 | | 12. Bellek Haritası, Bus Mimarisi ve Memory-Mapped I/O | Adres uzayı, bus matrisi, bit-banding |

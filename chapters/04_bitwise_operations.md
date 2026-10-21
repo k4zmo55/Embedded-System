@@ -190,7 +190,7 @@ Aynı kalıpları her seferinde elle yazmak hem yorucu hem hataya açıktır. Bu
     ((reg) = ((reg) & ~(msk)) | FIELD_PREP((value), (msk), (pos)))
 ```
 
-Makrolardaki her argümanın parantez içinde olduğuna dikkat et: `BIT(n + 1)` yazıldığında `1u << (n + 1)` açılır, `1u << n + 1` değil. Makro yazmanın kuralları ve tuzakları Bölüm 9'da. Aynı işlemleri tip denetimli `static inline` fonksiyonlarla da yazabilirsin; ikisinin karşılaştırması da orada.
+Makrolardaki her argümanın parantez içinde olduğuna dikkat et: `BIT(n + 1)` yazıldığında `1u << (n + 1)` açılır, `1u << n + 1` değil. Makro yazmanın kuralları ve tuzakları [Bölüm 9](09_preprocessor.md)'da. Aynı işlemleri tip denetimli `static inline` fonksiyonlarla da yazabilirsin; ikisinin karşılaştırması da orada.
 
 ### CMSIS adlandırması: `_Pos` ve `_Msk`
 

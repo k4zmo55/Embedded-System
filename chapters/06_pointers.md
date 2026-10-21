@@ -1068,7 +1068,7 @@ static inline bool button_pressed(void)
 }
 ```
 
-Hatalı makroda parantez yanlış yerde: `*` önce `0x40020000`'daki register'ı (`GPIOA_MODER`) okuyor, sonra okunan <b>değere</b> 0x10 ekliyor. Makro artık bir nesne değil bir değer; `GPIOA_IDR = 5;` derlenmez, okuma ise yanlış register'dan ve 16 fazlasıyla döner. Bu, makroların bütün gövdesini paranteze almanın sebebidir (Bölüm 9).
+Hatalı makroda parantez yanlış yerde: `*` önce `0x40020000`'daki register'ı (`GPIOA_MODER`) okuyor, sonra okunan <b>değere</b> 0x10 ekliyor. Makro artık bir nesne değil bir değer; `GPIOA_IDR = 5;` derlenmez, okuma ise yanlış register'dan ve 16 fazlasıyla döner. Bu, makroların bütün gövdesini paranteze almanın sebebidir ([Bölüm 9](09_preprocessor.md)).
 
 ---
 

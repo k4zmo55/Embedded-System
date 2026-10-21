@@ -24,7 +24,7 @@ Masaüstü programlarında değişkenlerin nerede durduğu pek düşünülmez. M
 | `.data` | İlk değeri sıfırdan farklı global ve `static` değişkenler | RAM'de çalışır, ilk değerleri Flash'ta saklanır | `uint32_t boot_count = 7;` |
 | `.bss` | İlk değeri olmayan veya 0 olan global ve `static` değişkenler | RAM, açılışta sıfırlanır | `uint32_t error_count;` |
 | stack | Fonksiyonların yerel değişkenleri, dönüş adresleri | RAM'in sonundan aşağı büyür | `uint32_t local[4];` |
-| heap | `malloc` ile ayrılan bellek | RAM (varsa) | Bölüm 8 |
+| heap | `malloc` ile ayrılan bellek | RAM (varsa) | [Bölüm 8](08_memory.md) |
 
 Teori yerine doğrudan bakalım. [`sections.c`](../code/05_keywords/sections/sections.c) farklı türde değişkenler tanımlıyor:
 
@@ -219,7 +219,7 @@ Bir de daha nadir bir kullanım: `setjmp`/`longjmp` arasında değeri korunması
 |---|---|
 | `0x40020C14u` | Register'ın adresi, işaretsiz bir tamsayı |
 | `(volatile uint32_t *)` | Bu sayıyı "volatile uint32_t'ye işaretçi" tipine çevir |
-| `*( ... )` | O adresteki değeri al: okunabilir ve yazılabilir bir nesne (Bölüm 6) |
+| `*( ... )` | O adresteki değeri al: okunabilir ve yazılabilir bir nesne ([Bölüm 6](06_pointers.md)) |
 
 ### `volatile` atomiklik sağlamaz
 
@@ -304,7 +304,7 @@ while ((*USART2_SR & (1u << 7)) == 0u) { }   /* TXE'yi bekle: her turda okunur *
 *USART2_SR = 0;                              /* derleme hatası: salt okunur */
 ```
 
-[5.2](#52-volatile-derleyiciye-bu-değer-senin-bilmediğin-yollarla-değişir-demek)'teki C11 örneği de aynı fikirdir: `extern const volatile int real_time_clock;`. CMSIS başlıkları bunun için `__I` (`volatile const`), `__O` (`volatile`, sadece yazılır), `__IO` (`volatile`) makrolarını tanımlar; Bölüm 7'de kendi başlığımızda kullanacağız.
+[5.2](#52-volatile-derleyiciye-bu-değer-senin-bilmediğin-yollarla-değişir-demek)'teki C11 örneği de aynı fikirdir: `extern const volatile int real_time_clock;`. CMSIS başlıkları bunun için `__I` (`volatile const`), `__O` (`volatile`, sadece yazılır), `__IO` (`volatile`) makrolarını tanımlar; [Bölüm 7](07_structs.md)'de kendi başlığımızda kullanacağız.
 
 ### `const` C'de "sabit ifade" değildir
 
@@ -468,8 +468,8 @@ Bütün kombinasyonlar tek tabloda:
 | Anahtar kelime | Anlamı | Gömülüde |
 |---|---|---|
 | `register` | "Bu değişkeni register'da tut" önerisi; adresi alınamaz | Modern derleyiciler yok sayar; kullanma (C++17'de kaldırıldı) |
-| `restrict` (C99) | Bu işaretçinin gösterdiği belleğe başka bir işaretçiden erişilmeyecek sözü | DSP ve `memcpy` gibi fonksiyonlarda derleyicinin daha agresif optimize etmesini sağlar. Söz tutulmazsa tanımsız davranış. `memcpy`'nin parametreleri `restrict`'tir; çakışan bölgeler için `memmove` gerekir (Bölüm 6). |
-| `inline` (C99) | Fonksiyonun çağrı yerine gömülmesi önerisi | Başlıklarda `static inline` olarak kullanılır; makrolara tip denetimli alternatif (Bölüm 9) |
+| `restrict` (C99) | Bu işaretçinin gösterdiği belleğe başka bir işaretçiden erişilmeyecek sözü | DSP ve `memcpy` gibi fonksiyonlarda derleyicinin daha agresif optimize etmesini sağlar. Söz tutulmazsa tanımsız davranış. `memcpy`'nin parametreleri `restrict`'tir; çakışan bölgeler için `memmove` gerekir ([Bölüm 6](06_pointers.md)). |
+| `inline` (C99) | Fonksiyonun çağrı yerine gömülmesi önerisi | Başlıklarda `static inline` olarak kullanılır; makrolara tip denetimli alternatif ([Bölüm 9](09_preprocessor.md)) |
 | `_Atomic` (C11) | Atomik nesne: işlemleri kesintisiz yapılır | Cortex-M3/M4'te 32 bitlik işlemler `LDREX/STREX` ile yapılır; 64 bit ve Cortex-M0'da kütüphane çağrısı gerekir. `<stdatomic.h>`. Bölüm 32. |
 
 ---
@@ -534,7 +534,7 @@ SysTick, Cortex-M çekirdeğinin içindeki 24 bitlik, aşağı sayan bir zamanla
 
 N saat çevriminde bir kesme için `RELOAD = N − 1`. Reset sonrası işlemci 16 MHz HSI ile çalıştığı için 1 ms = 16 000 çevrim, `RELOAD = 15 999`.
 
-Kesme fonksiyonunun adı `SysTick_Handler`'dır; startup kodundaki vektör tablosunun 15. girişi bu adı gösterir. Startup'ta bu ad `weak` olarak `Default_Handler`'a bağlı; bizim yazdığımız aynı adlı fonksiyon onun yerini alır (Bölüm 9 ve 14).
+Kesme fonksiyonunun adı `SysTick_Handler`'dır; startup kodundaki vektör tablosunun 15. girişi bu adı gösterir. Startup'ta bu ad `weak` olarak `Default_Handler`'a bağlı; bizim yazdığımız aynı adlı fonksiyon onun yerini alır ([Bölüm 9](09_preprocessor.md) ve 14).
 
 ### Kod
 
@@ -927,4 +927,4 @@ Sayaç 32 bit ve hizalı olduğu için okuma atomik; ISR'ın `++`'ı ana kod tar
 
 ---
 
-[← Bölüm 4: Bit Düzeyinde İşlemler](04_bitwise_operations.md) · [İçindekiler](README.md)
+[← Bölüm 4: Bit Düzeyinde İşlemler](04_bitwise_operations.md) · [İçindekiler](README.md) · [Bölüm 6: İşaretçiler ve Fonksiyon İşaretçileri →](06_pointers.md)

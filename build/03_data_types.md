@@ -266,7 +266,7 @@ Bir mimaride C tiplerinin boyutlarını o mimarinin <b>ABI</b>'si (Application B
 
 <sub>Kaynak: Arm IHI 0042 AAPCS32 (Procedure Call Standard for the Arm Architecture), 2024Q3, Bölüm 5.1 "Fundamental Data Types", s. 13</sub>
 
-Tablo makine tiplerini verir: word 4 byte ve 4 byte hizalı, işaretçiler 4 byte. "Bit 0 of a code pointer indicates the target instruction set type (0 Arm, 1 Thumb)" notu, [1.8](01_introduction.md#18-derle-yükle-çalıştır)'de vektör tablosunda gördüğümüz <b>+1 Thumb bitinin</b> kaynağıdır. C tiplerinin bu makine tiplerine eşlenmesi ise Bölüm 8'deki tablodadır:
+Tablo makine tiplerini verir: word 4 byte ve 4 byte hizalı, işaretçiler 4 byte. "Bit 0 of a code pointer indicates the target instruction set type (0 Arm, 1 Thumb)" notu, [1.8](01_introduction.md#18-derle-yükle-çalıştır)'de vektör tablosunda gördüğümüz <b>+1 Thumb bitinin</b> kaynağıdır. C tiplerinin bu makine tiplerine eşlenmesi ise belgenin 8. bölümündeki tablodadır:
 
 ![AAPCS32 Bölüm 8.1.1: C tiplerinin Arm makine tiplerine eşlenmesi; char satırı ve long satırları işaretli](../images/types/aapcs_c_types.png)
 
@@ -284,7 +284,7 @@ Belgeyi doğrulamanın en kesin yolu derleyiciye sormaktır. GCC, hedef için ta
 echo | arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -dM -E - | grep -E "__SIZEOF_|__CHAR_UNSIGNED__|__INT32_TYPE__"
 ```
 
-Bu yöntem kartı hiç bağlamadan, sadece derleyiciyle doğruluk kontrolü yapmanı sağlar. Bölüm 7'de aynı amaçla `_Static_assert` kullanacağız.
+Bu yöntem kartı hiç bağlamadan, sadece derleyiciyle doğruluk kontrolü yapmanı sağlar. [Bölüm 7](07_structs.md)'de aynı amaçla `_Static_assert` kullanacağız.
 
 ### `char`'ın işareti
 
@@ -321,7 +321,7 @@ Gömülü yazılımda bir değişkenin boyutu çoğu zaman donanım tarafından 
 | Tam genişlik (exact-width) | `uint8_t`, `int16_t`, `uint32_t`, `int64_t` | Tam olarak n bit | Register'lar, protokol alanları, bellek düzeninin önemli olduğu her yer |
 | En az (least) | `uint_least16_t` | En az n bit, en küçük tip | Tam genişliğin bulunmadığı egzotik mimariler |
 | Hızlı (fast) | `uint_fast8_t` | En az n bit, en hızlı tip | Döngü sayaçları, yerel hesaplar |
-| İşaretçi boyutunda | `uintptr_t`, `intptr_t` | Bir adresi tutabilecek tamsayı | Adresle aritmetik (Bölüm 6) |
+| İşaretçi boyutunda | `uintptr_t`, `intptr_t` | Bir adresi tutabilecek tamsayı | Adresle aritmetik ([Bölüm 6](06_pointers.md)) |
 | En büyük | `uintmax_t` | En geniş tamsayı | Nadiren |
 
 Cortex-M4'te `uint_fast8_t` ve `uint_fast16_t` aslında 32 bittir ([3.5](#35-cnin-tamsayı-tipleri-ve-boyutları)'teki derleyici çıktısı: `__INT_FAST8_TYPE__ int`). Çünkü 32 bitlik bir işlemci 8 bitlik değişkenle hesap yaparken sonucu her adımda 8 bite kırpmak için fazladan komut harcar. Sadece bir döngü sayacı için `uint8_t` yerine `uint32_t` (veya `uint_fast8_t`) kullanmak hem daha hızlı hem de [Lab 3.4](#315-uygulamalı-lab-ve-kodlama-soruları)'teki tuzaktan uzak tutar.
@@ -532,7 +532,7 @@ make endian_arm.lst
 Yani taşınabilir C yazmak performanstan feda etmek anlamına gelmiyor. (Doğrudan komutu istersen GCC'nin `__builtin_bswap32()` fonksiyonu da aynı `REV`'e derlenir.)
 
 > [!WARNING]
-> Bir byte tamponunu doğrudan `uint32_t *`'a çevirip okumak (`*(uint32_t *)&buf[1]`) cazip gelir ama iki sorunu vardır: adres 4'ün katı değilse <b>hizasız erişim</b> olur (Cortex-M4'te bazı komutlarda fault, Bölüm 7) ve C'nin <b>strict aliasing</b> kuralını çiğner (Bölüm 6). `load_be32` gibi byte byte okuyan fonksiyonlar veya `memcpy` kullan.
+> Bir byte tamponunu doğrudan `uint32_t *`'a çevirip okumak (`*(uint32_t *)&buf[1]`) cazip gelir ama iki sorunu vardır: adres 4'ün katı değilse <b>hizasız erişim</b> olur (Cortex-M4'te bazı komutlarda fault, [Bölüm 7](07_structs.md)) ve C'nin <b>strict aliasing</b> kuralını çiğner ([Bölüm 6](06_pointers.md)). `load_be32` gibi byte byte okuyan fonksiyonlar veya `memcpy` kullan.
 
 ---
 
@@ -725,7 +725,7 @@ Belleğin herhangi bir bölgesini `xxd` biçiminde döken bir `hexdump()` fonksi
  ofset 8 byte, onaltılık        ASCII (yazdırılamayanlar '.')
 ```
 
-- Girdi `const void *data, size_t len`: herhangi bir tipin adresi verilebilsin (`void *` Bölüm 6'da).
+- Girdi `const void *data, size_t len`: herhangi bir tipin adresi verilebilsin (`void *` [Bölüm 6](06_pointers.md)'da).
 - İçeride `const uint8_t *`'a çevir ve byte byte oku. Byte byte okumak her zaman güvenlidir: `uint8_t` (char tipleri) her nesneyi okumaya izinlidir.
 - Son satır 8 byte'tan kısaysa onaltılık sütunu boşlukla doldur ki ASCII sütunu hizalı kalsın.
 
@@ -778,7 +778,7 @@ make run
 - `0x12345678` → `78 56 34 12`: little-endian.
 - `int16_t -2` → `fe ff`: `0xFFFE`, ikiye tümleyen.
 - `1.0f` → `00 00 80 3f` (`0x3F80 0000`), `0.1f` → `cd cc cc 3d` (`0x3DCC CCCD`): [3.10](#310-kayan-nokta-ve-sabit-nokta-sayılar)'daki desenler.
-- `"STM32F4"` 8 byte'tır: sondaki `00` dizginin bitiş işaretidir (Bölüm 6).
+- `"STM32F4"` 8 byte'tır: sondaki `00` dizginin bitiş işaretidir ([Bölüm 6](06_pointers.md)).
 
 <b>Genişletme:</b> `hexdump()`'a bir başlangıç adresi parametresi ekle ve ofset yerine gerçek adresi yazdır (`0x2000 0000:` gibi). Bölüm 23'te kartın RAM'ini bu biçimde dökeceğiz.
 
@@ -1068,7 +1068,7 @@ if (~flags == 0xF0) {
 
 <b>İdeal cevap:</b> Değer 31 536 000'dir ve 32 bitlik `int`'e sığar, ama 16 bitlik `int`'li bir platformda taşar (tanımsız davranış). Taşınabilir yazım: `#define SECONDS_PER_YEAR (60UL * 60UL * 24UL * 365UL)`; `UL` ile hesap en az 32 bitlik `unsigned long`'da yapılır. Aynı tuzağın 32 bitte gerçekleşen hali: 30 günün milisaniyesi (`1000 * 60 * 60 * 24 * 30`) `INT_MAX`'ı aşar ([Lab 3.4](#315-uygulamalı-lab-ve-kodlama-soruları)).
 
-<b>Mülakatçı neyi ölçüyor?</b> Sabitlerin tipini ve önişlemcinin sadece metin değiştirdiğini bilmeni (makrolar Bölüm 9'da).
+<b>Mülakatçı neyi ölçüyor?</b> Sabitlerin tipini ve önişlemcinin sadece metin değiştirdiğini bilmeni (makrolar [Bölüm 9](09_preprocessor.md)'da).
 
 ---
 

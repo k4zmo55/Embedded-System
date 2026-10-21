@@ -262,13 +262,13 @@ Bu şekli bir kez anladığında `MODER`, `OTYPER`, `PUPDR`, `IDR`, `ODR`, `BSRR
 
 Reference manual birden fazla yonga ailesini anlattığı için bazen aynı çevre biriminin <b>iki ayrı bölümü</b> olur. RM0090'da RCC için iki bölüm var. Bir PDF okuyucuda `RCC_APB1ENR` diye aradığında ilk bulduğun yanlış olabilir:
 
-![pdfgrep ile RM0090'da RCC_APB1ENR araması: sayfa 184 (Bölüm 6) ve sayfa 246 (Bölüm 7)](../images/datasheet/01_pdfgrep.png)
+![pdfgrep ile RM0090'da RCC_APB1ENR araması: sayfa 184 (6. bölüm) ve sayfa 246 (7. bölüm)](../images/datasheet/01_pdfgrep.png)
 
 ```bash
 pdfgrep -n "RCC APB1 peripheral clock enable register" RM0090.pdf
 ```
 
-![RM0090: Bölüm 6 ve Bölüm 7 sayfa başlıkları ve Bölüm 7.3.13 RCC_APB1ENR register'ı; USART2EN biti işaretli](../images/datasheet/rm_two_rcc.png)
+![RM0090: 6. ve 7. bölümlerin sayfa başlıkları ve 7.3.13 RCC_APB1ENR register'ı; USART2EN biti işaretli](../images/datasheet/rm_two_rcc.png)
 
 <sub>Kaynak: RM0090 Rev 22, s. 184 (Bölüm 6.3.13) ve s. 246 (Bölüm 7.3.13)</sub>
 
@@ -464,7 +464,7 @@ Reference manual'da NVIC, SysTick ve SCB (System Control Block) register'ların�
 | SysTick zamanlayıcısı | `0xE000 E010` | Bölüm 19 |
 | NVIC (kesme denetleyicisi) | `0xE000 E100` | Bölüm 17 |
 | SCB (sistem kontrol bloğu: VTOR, fault register'ları...) | `0xE000 ED00` | Bölüm 14, 17, 30 |
-| MPU, FPU | `0xE000 ED90`, `0xE000 EF30` | Bölüm 8, 10 |
+| MPU, FPU | `0xE000 ED90`, `0xE000 EF30` | Bölüm 10, 30 |
 
 Bu adresler `0xE000 0000`'dan başlayan <b>Private Peripheral Bus (PPB)</b> bölgesindedir; bu bölge Cortex-M mimarisinin bir parçasıdır (Bölüm 12). Bir NXP veya Nordic yongasında da SysTick `0xE000 E010`'dadır. Arm'ın kendi belgesi olan <i>Cortex-M4 Devices Generic User Guide</i> (DUI 0553) aynı içeriği verir; PM0214 buna STM32'ye özgü ayrıntıları ekler (ör. STM32F4'te kesme önceliği için 4 bit kullanıldığı).
 
@@ -565,7 +565,7 @@ Bölüm 15'te 168 MHz'e çıkarken kullanacağımız 8 MHz'lik HSE'nin kaynağı
 - <b>Yer imleri (bookmarks):</b> PDF okuyucunun yan panelindeki içindekiler ağacını açık tut; RM0090'da 1741 sayfa arasında gezinmenin en hızlı yolu budur.
 - <b>Metin olarak ara:</b> Linux'ta `pdfgrep` (veya `pdftotext` + `grep`) ile bir ifadenin geçtiği bütün sayfaları bir anda listelersin ([2.4](#24-reference-manualın-anatomisi)'teki görüntü).
 - <b>Revizyonu not et:</b> Kodunda bir register'ın davranışına dayanıyorsan yorumuna belgenin adını, revizyonunu ve bölümünü yaz (`/* RM0090 Rev 22, 7.3.10 */`). Bu kitaptaki kodlar böyle yazıldı.
-- <b>Kendi özetini çıkar:</b> Sık kullandığın register'ların adres, bit ve anlamlarını bir sayfalık bir tabloda topla. Bölüm 7'de bu tabloyu bir C başlık dosyasına (`stm32f407xx.h`) çevireceğiz.
+- <b>Kendi özetini çıkar:</b> Sık kullandığın register'ların adres, bit ve anlamlarını bir sayfalık bir tabloda topla. [Bölüm 7](07_structs.md)'de bu tabloyu bir C başlık dosyasına (`stm32f407xx.h`) çevireceğiz.
 
 ---
 
@@ -687,7 +687,7 @@ int main(void)
 Dikkat edilecek noktalar:
 
 - `FLASH_SIZE_KB` bir `uint16_t` işaretçisiyle okunuyor; çünkü belge bu alanı 16 bit olarak tanımlıyor. 32 bit okusaydın yanındaki 2 byte'ı da alırdın.
-- `UID_BASE` bir dizi gibi kullanılıyor: `UID_BASE[1]` = `0x1FFF 7A14`. İşaretçi aritmetiği Bölüm 6'da.
+- `UID_BASE` bir dizi gibi kullanılıyor: `UID_BASE[1]` = `0x1FFF 7A14`. İşaretçi aritmetiği [Bölüm 6](06_pointers.md)'da.
 - `info` yerel bir değişken; çünkü [Bölüm 1](01_introduction.md)'in en küçük startup kodu global değişkenleri hazırlamıyor.
 - Saat açıldıktan sonraki geri okuma, [2.9](#29-errata-okumak)'daki errata maddesinin uygulamasıdır.
 
@@ -732,7 +732,7 @@ Beklenen: <b>yeşil</b> (DEV_ID = 0x413) ve <b>turuncu</b> (1024 KB) LED yanık,
 10. `|=` önce register'ı okur; o an kurulu olan bütün bekleyen bitler 1 olarak geri yazılır ve hepsi temizlenir. Diğer hatların kesmeleri kaybolur.
 11. RCC'de saat biti yazıldıktan sonra çevre biriminin etkin olması 2 AHB çevrimi (APB'de 1 + ön bölücü) sürebilir; bu sürede yapılan yazmalar kaybolabilir. Çözümler: `DSB`, n tane `NOP`, aynı RCC register'ını bir kez okumak.
 12. SB lehim köprüsüdür (solder bridge); lehimle kapatılan/açılan bağlantı. "Not Fitted" parçanın kartta takılı olmadığını gösterir.
-13. Sayfa başlığına bakarak: "Reset and clock control for STM32F405xx/07xx and STM32F415xx/17xx" yazan Bölüm 7 bizimkidir; Bölüm 6 F42x/43x içindir.
+13. Sayfa başlığına bakarak: "Reset and clock control for STM32F405xx/07xx and STM32F415xx/17xx" yazan 7. bölüm bizimkidir; 6. bölüm F42x/43x içindir.
 
 ---
 
