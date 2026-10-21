@@ -23,7 +23,7 @@ Masaüstü programlarında değişkenlerin nerede durduğu pek düşünülmez. M
 | `.data` | İlk değeri sıfırdan farklı global ve `static` değişkenler | RAM'de çalışır, ilk değerleri Flash'ta saklanır | `uint32_t boot_count = 7;` |
 | `.bss` | İlk değeri olmayan veya 0 olan global ve `static` değişkenler | RAM, açılışta sıfırlanır | `uint32_t error_count;` |
 | stack | Fonksiyonların yerel değişkenleri, dönüş adresleri | RAM'in sonundan aşağı büyür | `uint32_t local[4];` |
-| heap | `malloc` ile ayrılan bellek | RAM (varsa) | Bölüm 8 |
+| heap | `malloc` ile ayrılan bellek | RAM (varsa) | [Bölüm 8](08_memory.md) |
 
 Teori yerine doğrudan bakalım. [`sections.c`](../code/05_keywords/sections/sections.c) farklı türde değişkenler tanımlıyor:
 

@@ -1,0 +1,6 @@
+stack_usage.c:21:10:leaf	0	static
+stack_usage.c:27:6:with_buffer	72	static
+stack_usage.c:37:6:big_local	1032	static
+stack_usage.c:50:9:sum_rec	16	static
+stack_usage.c:61:9:sum_iter	0	static
+stack_usage.c:71:6:vla	8	dynamic

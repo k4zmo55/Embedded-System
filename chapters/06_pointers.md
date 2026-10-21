@@ -261,7 +261,7 @@ Kütüphanesiz (`-nostdlib`) bir projede `memset` ve `memcpy`'yi kendin yazman g
 make memset_arm.lst memset_arm_fixed.lst
 ```
 
-`memset`'in gövdesinde döngü yok: `bl 0 <memset>` ile <b>kendini</b> çağırıyor. Kartta bu, her çağrıda stack'e 8 byte daha koyan sonsuz bir özyinelemedir; stack RAM'in altına taşar ve program HardFault'a düşer (stack taşması Bölüm 8'de, HardFault Bölüm 30'da). Sıradan `clear_buffer` fonksiyonu da döngü yerine `memset`'e dallanıyor; bu normaldir ve genellikle daha hızlıdır.
+`memset`'in gövdesinde döngü yok: `bl 0 <memset>` ile <b>kendini</b> çağırıyor. Kartta bu, her çağrıda stack'e 8 byte daha koyan sonsuz bir özyinelemedir; stack RAM'in altına taşar ve program HardFault'a düşer (stack taşması [Bölüm 8](08_memory.md)'de, HardFault Bölüm 30'da). Sıradan `clear_buffer` fonksiyonu da döngü yerine `memset`'e dallanıyor; bu normaldir ve genellikle daha hızlıdır.
 
 Çözüm, kendi `memset`/`memcpy`'ni derlerken bu dönüşümü kapatmaktır: `-fno-tree-loop-distribute-patterns` (ikinci liste) ya da bütün projeyi `-ffreestanding` ile derlemek. `mystring` programı da bu yüzden bu bayrakla derleniyor; yoksa `my_memcpy`'nin çakışma örneği kütüphanenin `memcpy`'sine dönüşüp farklı bir sonuç verebilirdi.
 
@@ -1023,7 +1023,7 @@ static struct node *reverse(struct node *head)
 }
 ```
 
-O(n) zaman, O(1) ek bellek. Kenar durumlar: boş liste (`NULL` döner), tek düğüm (kendisi döner). Özyinelemeli çözüm daha kısadır ama her düğüm için bir stack çerçevesi harcar; 1000 düğümlük bir liste küçük bir MCU stack'ini taşırabilir (Bölüm 8). `remove_all` için [6.5](#65-adresin-adresi-adres-dizileri-ve-çok-boyutlu-diziler)'e bak.
+O(n) zaman, O(1) ek bellek. Kenar durumlar: boş liste (`NULL` döner), tek düğüm (kendisi döner). Özyinelemeli çözüm daha kısadır ama her düğüm için bir stack çerçevesi harcar; 1000 düğümlük bir liste küçük bir MCU stack'ini taşırabilir ([Bölüm 8](08_memory.md)). `remove_all` için [6.5](#65-adresin-adresi-adres-dizileri-ve-çok-boyutlu-diziler)'e bak.
 
 <b>Lab 6.5 — Hata avı.</b> [`ptr_bugs.c`](../code/06_pointers/lab/ptr_bugs.c)'deki beş fonksiyonun her birinde bir işaretçi hatası var. Hataları bul; GCC'nin hangilerini yakaladığına bak ve düzelt.
 

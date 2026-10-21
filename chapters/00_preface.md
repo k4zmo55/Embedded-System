@@ -53,7 +53,7 @@ Kitap bu katmanları aşağıdan yukarıya kurar. Her katman bir öncekinin üze
 | | [5. `volatile`, `const`, `static`, `extern`](05_keywords.md) | Değişkenlerin bellekte nerede yaşadığını ve derleyicinin onlara ne yaptığını gör |
 | | [6. İşaretçiler ve Fonksiyon İşaretçileri](06_pointers.md) | Adreslerle çalış, callback ve atlama tabloları yaz |
 | | [7. Struct, Union, Bit-field ve Register Haritalama](07_structs.md) | Padding'i hesapla, kendi `stm32f407xx.h` başlığını yaz |
-| | 8. Bellek Yönetimi: Stack, Heap ve Statik Bellek | Stack taşmasını ölç, memory pool yaz |
+| | [8. Bellek Yönetimi: Stack, Heap ve Statik Bellek](08_memory.md) | Stack taşmasını ölç, memory pool yaz |
 | | 9. Önişlemci, Makrolar ve Inline Fonksiyonlar | Güvenli makrolar, X-macro, GCC öznitelikleri |
 | <b>III — Mimari, Derleme ve Açılış</b> | 10. ARM Cortex-M4 Mimarisi | Register'lar, MSP/PSP, modlar, istisna stack çerçevesi |
 | | 11. C Kodundan Makine Koduna: Derleme Süreci | `-E`, `-S`, `-c`, link; ELF'i `objdump` ve `readelf` ile incele |
