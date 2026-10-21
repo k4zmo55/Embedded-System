@@ -17,3 +17,4 @@
 
 - [Bölüm 3 — Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](03_data_types.md)
 - [Bölüm 4 — Bit Düzeyinde İşlemler](04_bitwise_operations.md)
+- [Bölüm 5 — `volatile`, `const`, `static`, `extern`: Anahtar Kelimeler ve Bellek](05_keywords.md)

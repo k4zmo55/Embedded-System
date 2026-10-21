@@ -69,6 +69,7 @@ Bu repo, ARM Cortex-M4 (STM32F407, STM32F4DISCOVERY kartı) üzerinde register s
   ## N.k+6 Kaynakça
   ```
 - Lab çözümleri sorunun hemen altında `<b>Çözüm:</b>` ile verilir. `<details>` kullanma: PDF'te kapalı (gizli) basılır.
+- GCC/ld mesajlarındaki `` `isim' `` tırnaklarını metne kopyalama: tek backtick satırın geri kalanını bozar (ör. `</b>`'yi yutar). Metinde 'isim' yaz; aynen göstermek gerekiyorsa terminal görüntüsü kullan.
 - Tablo hücresinde `|` gerekiyorsa `<code>&#124;=</code>` yaz; `\|` PDF'te ters bölüyle görünür.
 - Mülakat soruları: soru → <b>İdeal cevap</b> → <b>Sık yapılan hata</b> → (varsa) <b>Mülakatçı neyi ölçüyor?</b>. Canlı kodlama sorularında çözüm kodu ve karmaşıklık/kenar durum tartışması.
 - Alt başlıklar `## N.x`, `### N.x.y`; adımlar `### Adım 1 — ...`. "Bölüm" kelimesi sadece bölümler için; alt başlıklara `[4.5](#45-...)` biçiminde link.

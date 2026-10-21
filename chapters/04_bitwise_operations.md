@@ -352,7 +352,7 @@ Her register'ın BSRR gibi bir karşılığı yoktur. O durumlarda kullanılacak
 - Register'a sadece tek bir yerden (ya sadece ana döngüden ya sadece kesmeden) yazacak şekilde tasarım yapmak.
 
 > [!IMPORTANT]
-> `volatile` bu sorunu <b>çözmez</b>. `volatile` derleyicinin okuma ve yazmaları silmesini veya birleştirmesini engeller (Bölüm 5); ama oku-değiştir-yaz yine üç ayrı komuttur. Mülakatlarda "volatile atomikliği garanti eder mi?" sorusunun cevabı <b>hayır</b>dır.
+> `volatile` bu sorunu <b>çözmez</b>. `volatile` derleyicinin okuma ve yazmaları silmesini veya birleştirmesini engeller ([Bölüm 5](05_keywords.md)); ama oku-değiştir-yaz yine üç ayrı komuttur. Mülakatlarda "volatile atomikliği garanti eder mi?" sorusunun cevabı <b>hayır</b>dır.
 
 ---
 

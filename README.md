@@ -21,6 +21,7 @@ Gömülü yazılıma sıfırdan başlayanlar için adım adım bir rehber: göm�
 
 - [Bölüm 3 — Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](build/03_data_types.md)
 - [Bölüm 4 — Bit Düzeyinde İşlemler](build/04_bitwise_operations.md)
+- [Bölüm 5 — `volatile`, `const`, `static`, `extern`: Anahtar Kelimeler ve Bellek](build/05_keywords.md)
 
 ## Bu Repo Nasıl Çalışır?
 

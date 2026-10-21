@@ -353,7 +353,7 @@ Her register'ın BSRR gibi bir karşılığı yoktur. O durumlarda kullanılacak
 - Register'a sadece tek bir yerden (ya sadece ana döngüden ya sadece kesmeden) yazacak şekilde tasarım yapmak.
 
 > [!IMPORTANT]
-> `volatile` bu sorunu <b>çözmez</b>. `volatile` derleyicinin okuma ve yazmaları silmesini veya birleştirmesini engeller (Bölüm 5); ama oku-değiştir-yaz yine üç ayrı komuttur. Mülakatlarda "volatile atomikliği garanti eder mi?" sorusunun cevabı <b>hayır</b>dır.
+> `volatile` bu sorunu <b>çözmez</b>. `volatile` derleyicinin okuma ve yazmaları silmesini veya birleştirmesini engeller ([Bölüm 5](05_keywords.md)); ama oku-değiştir-yaz yine üç ayrı komuttur. Mülakatlarda "volatile atomikliği garanti eder mi?" sorusunun cevabı <b>hayır</b>dır.
 
 ---
 
@@ -871,4 +871,4 @@ int highest_set_bit(uint32_t x)
 
 ---
 
-[← Bölüm 3: Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](03_data_types.md) · [İçindekiler](README.md)
+[← Bölüm 3: Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](03_data_types.md) · [İçindekiler](README.md) · [Bölüm 5: `volatile`, `const`, `static`, `extern`: Anahtar Kelimeler ve Bellek →](05_keywords.md)
