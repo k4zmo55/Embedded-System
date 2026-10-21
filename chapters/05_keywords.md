@@ -303,7 +303,7 @@ while ((*USART2_SR & (1u << 7)) == 0u) { }   /* TXE'yi bekle: her turda okunur *
 *USART2_SR = 0;                              /* derleme hatası: salt okunur */
 ```
 
-[5.2](#52-volatile-derleyiciye-bu-değer-senin-bilmediğin-yollarla-değişir-demek)'teki C11 örneği de aynı fikirdir: `extern const volatile int real_time_clock;`. CMSIS başlıkları bunun için `__I` (`volatile const`), `__O` (`volatile`, sadece yazılır), `__IO` (`volatile`) makrolarını tanımlar; Bölüm 7'de kendi başlığımızda kullanacağız.
+[5.2](#52-volatile-derleyiciye-bu-değer-senin-bilmediğin-yollarla-değişir-demek)'teki C11 örneği de aynı fikirdir: `extern const volatile int real_time_clock;`. CMSIS başlıkları bunun için `__I` (`volatile const`), `__O` (`volatile`, sadece yazılır), `__IO` (`volatile`) makrolarını tanımlar; [Bölüm 7](07_structs.md)'de kendi başlığımızda kullanacağız.
 
 ### `const` C'de "sabit ifade" değildir
 

@@ -474,7 +474,7 @@ volatile uint32_t *odr = (volatile uint32_t *)GPIOD_BASE + GPIOD_ODR_OFS;   /* H
 ((volatile uint32_t *)GPIOD_BASE)[GPIOD_ODR_OFS / 4u] /* uint32_t dizisi gibi: indeks = ofset / 4 */
 ```
 
-Bölüm 7'de bu hesapları tamamen ortadan kaldıran yöntemi, register'ları bir `struct` ile haritalamayı göreceksin.
+[Bölüm 7](07_structs.md)'de bu hesapları tamamen ortadan kaldıran yöntemi, register'ları bir `struct` ile haritalamayı göreceksin.
 
 ### Mülakat klasiği: "0x20000000 adresine 0xAA55 yaz"
 
@@ -708,7 +708,7 @@ memcpy(&ts, &rx[1], sizeof(ts));                 /* hizadan bağımsız, doğru 
 
 ① Bir nesneye sadece listedeki tiplerden biriyle erişilebilir. `uint32_t` bir nesneye `uint16_t` ile erişmek listede yok: tanımsız davranış. Derleyici bu kurala güvenerek "`uint16_t *` ile yapılan okuma `uint32_t` dizisini okuyamaz" varsayar ve okumayı dizinin ilklendirilmesinden önceye alabilir veya tamamen silebilir. ② <b>Karakter tipleri</b> (`char`, `unsigned char`, dolayısıyla `uint8_t`) her nesneye erişebilir. Bu yüzden `memcpy` ve hex dump ([Bölüm 3](03_data_types.md)) güvenlidir.
 
-Bir byte tamponunu farklı tipte yorumlamanın güvenli yolları: `memcpy` (yukarıdaki gibi), `union` (Bölüm 7'de), ya da bütün projeyi `-fno-strict-aliasing` ile derlemek (Linux çekirdeği böyle derlenir). Register erişimleri bu kuraldan etkilenmez: `volatile` erişimler zaten optimize edilmez ve o adreste "tanımlı" bir C nesnesi yoktur.
+Bir byte tamponunu farklı tipte yorumlamanın güvenli yolları: `memcpy` (yukarıdaki gibi), `union` ([Bölüm 7](07_structs.md)'de), ya da bütün projeyi `-fno-strict-aliasing` ile derlemek (Linux çekirdeği böyle derlenir). Register erişimleri bu kuraldan etkilenmez: `volatile` erişimler zaten optimize edilmez ve o adreste "tanımlı" bir C nesnesi yoktur.
 
 ---
 

@@ -283,7 +283,7 @@ Belgeyi doğrulamanın en kesin yolu derleyiciye sormaktır. GCC, hedef için ta
 echo | arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -dM -E - | grep -E "__SIZEOF_|__CHAR_UNSIGNED__|__INT32_TYPE__"
 ```
 
-Bu yöntem kartı hiç bağlamadan, sadece derleyiciyle doğruluk kontrolü yapmanı sağlar. Bölüm 7'de aynı amaçla `_Static_assert` kullanacağız.
+Bu yöntem kartı hiç bağlamadan, sadece derleyiciyle doğruluk kontrolü yapmanı sağlar. [Bölüm 7](07_structs.md)'de aynı amaçla `_Static_assert` kullanacağız.
 
 ### `char`'ın işareti
 
@@ -531,7 +531,7 @@ make endian_arm.lst
 Yani taşınabilir C yazmak performanstan feda etmek anlamına gelmiyor. (Doğrudan komutu istersen GCC'nin `__builtin_bswap32()` fonksiyonu da aynı `REV`'e derlenir.)
 
 > [!WARNING]
-> Bir byte tamponunu doğrudan `uint32_t *`'a çevirip okumak (`*(uint32_t *)&buf[1]`) cazip gelir ama iki sorunu vardır: adres 4'ün katı değilse <b>hizasız erişim</b> olur (Cortex-M4'te bazı komutlarda fault, Bölüm 7) ve C'nin <b>strict aliasing</b> kuralını çiğner ([Bölüm 6](06_pointers.md)). `load_be32` gibi byte byte okuyan fonksiyonlar veya `memcpy` kullan.
+> Bir byte tamponunu doğrudan `uint32_t *`'a çevirip okumak (`*(uint32_t *)&buf[1]`) cazip gelir ama iki sorunu vardır: adres 4'ün katı değilse <b>hizasız erişim</b> olur (Cortex-M4'te bazı komutlarda fault, [Bölüm 7](07_structs.md)) ve C'nin <b>strict aliasing</b> kuralını çiğner ([Bölüm 6](06_pointers.md)). `load_be32` gibi byte byte okuyan fonksiyonlar veya `memcpy` kullan.
 
 ---
 
