@@ -11,3 +11,4 @@
 **Kısım I — Başlarken**
 
 - [Bölüm 1 — Gömülü Sistemlere Giriş ve Geliştirme Ortamı](01_introduction.md)
+- [Bölüm 2 — Datasheet ve Reference Manual Okumak](02_reading_datasheets.md)

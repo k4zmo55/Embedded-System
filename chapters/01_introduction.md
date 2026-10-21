@@ -148,7 +148,7 @@ Bir mikrodenetleyicinin adı rastgele değildir; her harf bir özelliği anlatı
 | `6` | Sıcaklık aralığı | –40 … +85 °C (endüstriyel) |
 
 > [!NOTE]
-> Aynı reference manual (`{{docs.rm}}`) STM32F405/415/407/417/427/437/429/439 yongalarının hepsini anlatır. Bir çevre biriminin senin yongada olup olmadığını <b>datasheet</b> söyler. Örneğin `{{docs.rm}}` Ethernet'i anlatır ama STM32F405'te Ethernet yoktur. Bu yüzden ikisini birlikte okursun; ayrıntısı Bölüm 2'de.
+> Aynı reference manual (`{{docs.rm}}`) STM32F405/415/407/417/427/437/429/439 yongalarının hepsini anlatır. Bir çevre biriminin senin yongada olup olmadığını <b>datasheet</b> söyler. Örneğin `{{docs.rm}}` Ethernet'i anlatır ama STM32F405'te Ethernet yoktur. Bu yüzden ikisini birlikte okursun; ayrıntısı [Bölüm 2](02_reading_datasheets.md)'de.
 
 ---
 
@@ -291,7 +291,7 @@ Bir mikrodenetleyicide "LED'i yak" diye bir fonksiyon yoktur. Yonganın içinde,
 
 ### Adresler nereden geliyor?
 
-Bu kitabın en önemli alışkanlığı şudur: <b>Her sayının belgede bir kaynağı vardır.</b> Kodu yazmadan önce adresleri reference manual'dan bulalım. Burada sadece yolu göreceksin; nasıl aranacağını Bölüm 2 adım adım anlatıyor.
+Bu kitabın en önemli alışkanlığı şudur: <b>Her sayının belgede bir kaynağı vardır.</b> Kodu yazmadan önce adresleri reference manual'dan bulalım. Burada sadece yolu göreceksin; nasıl aranacağını [Bölüm 2](02_reading_datasheets.md) adım adım anlatıyor.
 
 <b>Taban adresleri.</b> Reference manual'ın "Memory and bus architecture" bölümündeki Table 1, her çevre biriminin adres aralığını verir:
 
@@ -494,7 +494,7 @@ Bu komut OpenOCD'yi çalıştırır. OpenOCD:
 
 1. `board/stm32f4discovery.cfg` dosyasından kartın ST-LINK üzerinden SWD ile bağlandığını öğrenir.
 2. Yongayı durdurur (`halted due to debug-request`). Durduğu anda `pc` (program sayacı) `Reset_Handler`'ın adresini, `msp` (stack işaretçisi) `_estack`'in değerini gösterir: bunlar vektör tablosundan okunan değerlerdir.
-3. Yonganın kimliğini okur (`device id = 0x10076413`: STM32F40x/41x ailesi) ve programı Flash'a yazar.
+3. Yonganın kimliğini okur (`device id = 0x101F6413`: STM32F40x/41x ailesi; ayrıntısı [Bölüm 2](02_reading_datasheets.md)'de) ve programı Flash'a yazar.
 4. Yazılanı geri okuyup karşılaştırır (`Verified OK`) ve yongayı resetler.
 
 Reset'ten sonra <b>yeşil LED yanıp sönmeye başlar.</b>
@@ -536,7 +536,7 @@ Tek satırlık C kodu üç adımlı bir işlemdir: register'ı <b>oku</b> (`ldr`
 
 | Programdaki yer | Konu | Bölüm |
 |---|---|---|
-| Adresleri ve bit numaralarını bulmak | Datasheet ve reference manual okumak | 2 |
+| Adresleri ve bit numaralarını bulmak | Datasheet ve reference manual okumak | [2](02_reading_datasheets.md) |
 | `uint32_t`, `0x40023830u` | Veri tipleri, onaltılık sayılar | 3 |
 | <code>&#124;=</code>, `&= ~`, `^=`, `<<` | Bit işlemleri | 4 |
 | `volatile` | Derleyici optimizasyonu ve donanım register'ları | 5 |

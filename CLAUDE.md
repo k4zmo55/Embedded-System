@@ -70,5 +70,5 @@ Bu repo, ARM Cortex-M4 (STM32F407, STM32F4DISCOVERY kartı) üzerinde register s
 - Vurgu `<b>...</b>`, kod `` `...` ``, kutular GitHub alert'leri: `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`.
 - Kod blokları dil etiketli: ```` ```c ````, ```` ```bash ````, ```` ```make ````, ```` ```ld ````, ```` ```asm ````, GDB/OpenOCD çıktısı ```` ```text ````. Mermaid kullanma; diyagramlar metin.
 - Host komutları hem terminal görüntüsü hem kopyalanabilir kod bloğu olarak verilir. Görüntülerin temsili olduğu önsözde yazılı; bölümde gerekiyorsa NOTE ile hatırlat.
-- Görsel yolları `../images/...`, alt metin açıklayıcı.
+- Görsel yolları `../images/...`, alt metin açıklayıcı. PDF'te görseller en çok 135 mm yüksekliğe sığdırılır; tam sayfa yüksekliği gereken uzun şekillerin (blok şeması gibi) dosya adı `_full.png` ile bitmeli.
 - Kaynak gösterilen görseller (RM, DS, UM, Arm belgeleri) olduğu gibi kalır, sadece işaret eklenir; künyesi altına yazılır.

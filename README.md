@@ -15,6 +15,7 @@ Gömülü yazılıma sıfırdan başlayanlar için adım adım bir rehber: göm�
 **Kısım I — Başlarken**
 
 - [Bölüm 1 — Gömülü Sistemlere Giriş ve Geliştirme Ortamı](build/01_introduction.md)
+- [Bölüm 2 — Datasheet ve Reference Manual Okumak](build/02_reading_datasheets.md)
 
 ## Bu Repo Nasıl Çalışır?
 

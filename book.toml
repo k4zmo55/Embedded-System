@@ -16,7 +16,7 @@ preface = "00_preface.md"
 
 [[book.parts]]
 title = "Başlarken"
-chapters = ["01_introduction.md"]
+chapters = ["01_introduction.md", "02_reading_datasheets.md"]
 
 # ---------------------------------------------------------------------------
 

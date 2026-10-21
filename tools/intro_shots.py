@@ -72,7 +72,7 @@ render("03_flash.png", TITLE, [
     t("[stm32f4x.cpu] halted due to debug-request, current mode: Thread"),
     note(f"xPSR: 0x01000000 pc: 0x{reset} msp: 0x{estack}", YELLOW, "  <-- Reset_Handler ve _estack"),
     t("** Programming Started **", GREEN),
-    note("Info : device id = 0x10076413", FG, "                  <-- STM32F40x/41x"),
+    note("Info : device id = 0x101F6413", FG, "                  <-- STM32F40x/41x"),
     t("Info : flash size = 1024 KiB"),
     t("** Programming Finished **", GREEN),
     t("** Verify Started **", GREEN),

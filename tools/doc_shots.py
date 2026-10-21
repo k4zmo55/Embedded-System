@@ -11,7 +11,7 @@ Bir sayfada kırpılacak yeri bulmak için:
 
 Bölüm betiklerinde (tools/<konu>_doc_shots.py):
 
-    from doc_shots import crop, set_default_out
+    from doc_shots import crop, box, row, hl, num, set_default_out
     set_default_out("images/gpio")
     crop("rm_gpio_moder.png", "rm0090", 283, (50, 90, 545, 330),
          marks=[box("Reset value"), num(1, 60, 120)])
@@ -66,7 +66,9 @@ def _doc(key):
 def find(key, page, text, nth=None):
     """Sayfadaki metnin kutularını [(x0, y0, x1, y1)] olarak döndürür (sol üst orijin)."""
     pg = _doc(key)[page - 1]
-    h = pg.get_height()
+    rot = pg.get_rotation()
+    # get_width/height döndürülmüş (görünen) boyutu verir; karakter kutuları döndürülmemiş sayfadadır
+    w, h = (pg.get_height(), pg.get_width()) if rot in (90, 270) else (pg.get_width(), pg.get_height())
     tp = pg.get_textpage()
     out = []
     s = tp.search(text, match_case=True)
@@ -75,8 +77,13 @@ def find(key, page, text, nth=None):
         boxes = [tp.get_charbox(i) for i in range(idx, idx + cnt)]
         boxes = [b for b in boxes if b[2] > b[0]]
         if boxes:
-            out.append((min(b[0] for b in boxes), h - max(b[3] for b in boxes),
-                        max(b[2] for b in boxes), h - min(b[1] for b in boxes)))
+            x0, y0 = min(b[0] for b in boxes), h - max(b[3] for b in boxes)
+            x1, y1 = max(b[2] for b in boxes), h - min(b[1] for b in boxes)
+            if rot == 90:
+                x0, y0, x1, y1 = h - y1, x0, h - y0, x1
+            elif rot == 270:
+                x0, y0, x1, y1 = y0, w - x1, y1, w - x0
+            out.append((x0, y0, x1, y1))
     return out if nth is None else out[nth]
 
 
@@ -90,6 +97,12 @@ def box(target, nth=0, pad=2.5):
 def hl(target, nth=0, pad=1.5):
     """Sarı fosforlu kalem."""
     return ("hl", target, nth, pad)
+
+
+def row(target, x0, x1, nth=0, pad=3.0, dy=(0, 0)):
+    """Tablo satırı çerçevesi: target metninin yüksekliğinde, x0..x1 genişliğinde.
+    dy=(üst, alt) çok satırlı hücreler için çerçeveyi yukarı/aşağı uzatır."""
+    return ("row", target, nth, pad, x0, x1, dy)
 
 
 def num(n, x, y):
@@ -108,13 +121,11 @@ def _resolve(key, page, target, nth, pad):
     return x0 - pad, y0 - pad, x1 + pad, y1 + pad
 
 
-def crop(name, key, page, rect, marks=(), scale=3.0, width=None):
-    """Sayfa bölgesini kırpıp işaretleri çizer ve OUT/name olarak kaydeder.
-    rect: (x0, y0, x1, y1) nokta, None ise bütün sayfa."""
+def _render(key, page, rect, marks=(), scale=3.0):
+    """Sayfa bölgesini işaretleriyle birlikte PIL görüntüsü olarak döndürür (PDF yoksa None)."""
     pdf = _doc(key)
     if pdf is None:
-        print(f"  atlandı (PDF yok): {name}")
-        return
+        return None
     pg = pdf[page - 1]
     img = pg.render(scale=scale).to_pil().convert("RGBA")
     if rect is None:
@@ -123,7 +134,12 @@ def crop(name, key, page, rect, marks=(), scale=3.0, width=None):
     d = ImageDraw.Draw(over)
     font = ImageFont.truetype(r"C:\Windows\Fonts\arialbd.ttf", int(9 * scale))
     for m in marks:
-        if m[0] in ("box", "hl"):
+        if m[0] == "row":
+            _, target, nth, pad, rx0, rx1, dy = m
+            _, y0, _, y1 = _resolve(key, page, target, nth, pad)
+            d.rounded_rectangle((rx0 * scale, (y0 - dy[0]) * scale, rx1 * scale, (y1 + dy[1]) * scale),
+                                radius=int(2 * scale), outline=RED, width=max(2, int(0.9 * scale)))
+        elif m[0] in ("box", "hl"):
             x0, y0, x1, y1 = (v * scale for v in _resolve(key, page, *m[1:]))
             if m[0] == "box":
                 d.rounded_rectangle((x0, y0, x1, y1), radius=int(2 * scale), outline=RED,
@@ -138,7 +154,10 @@ def crop(name, key, page, rect, marks=(), scale=3.0, width=None):
             d.text((cx, cy), str(n), font=font, fill="white", anchor="mm")
     img = Image.alpha_composite(img, over).convert("RGB")
     x0, y0, x1, y1 = (int(v * scale) for v in rect)
-    img = img.crop((x0, y0, x1, y1))
+    return img.crop((x0, y0, x1, y1))
+
+
+def _save(name, img, width=None):
     if width and img.width > width:
         img = img.resize((width, int(img.height * width / img.width)), Image.LANCZOS)
     # İnce gri çerçeve: alıntının sayfadan kesildiği belli olsun
@@ -147,6 +166,38 @@ def crop(name, key, page, rect, marks=(), scale=3.0, width=None):
     path = os.path.join(OUT, name)
     framed.save(path, optimize=True)
     print(path, framed.size)
+
+
+def crop(name, key, page, rect, marks=(), scale=3.0, width=None):
+    """Sayfa bölgesini kırpıp işaretleri çizer ve OUT/name olarak kaydeder.
+    rect: (x0, y0, x1, y1) nokta, None ise bütün sayfa."""
+    img = _render(key, page, rect, marks, scale)
+    if img is None:
+        print(f"  atlandı (PDF yok): {name}")
+        return
+    _save(name, img, width)
+
+
+def stack(name, parts, scale=3.0, gap=10, width=None):
+    """Birden fazla kırpıntıyı alt alta birleştirir; aralarına kesik çizgi konur.
+    parts: [(key, page, rect, marks), ...]. Ör. tablo başlığı + uzaktaki bir satır."""
+    imgs = [_render(k, p, r, m, scale) for k, p, r, m in parts]
+    if any(i is None for i in imgs):
+        print(f"  atlandı (PDF yok): {name}")
+        return
+    w = max(i.width for i in imgs)
+    g = int(gap * scale / 3)
+    out = Image.new("RGB", (w, sum(i.height for i in imgs) + g * (len(imgs) - 1)), "white")
+    d = ImageDraw.Draw(out)
+    y = 0
+    for k, im in enumerate(imgs):
+        out.paste(im, (0, y))
+        y += im.height
+        if k < len(imgs) - 1:
+            for x in range(0, w, 16):
+                d.line((x, y + g // 2, x + 8, y + g // 2), fill=(150, 150, 160), width=2)
+            y += g
+    _save(name, out, width)
 
 
 def cite(key, page, what=""):

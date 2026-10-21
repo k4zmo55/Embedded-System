@@ -363,6 +363,7 @@ th, td { border: 1px solid #d0d7de; padding: 5px 8px; vertical-align: top; text-
 th { background: #f6f8fa; }
 tr { break-inside: avoid; }
 img { max-width: 100%; max-height: 135mm; display: block; margin: 10px auto; break-inside: avoid; }
+img[src*="_full."] { max-height: 245mm; }
 p:has(+ pre), p:has(> img) { break-after: avoid; }
 p:has(> img) + p:has(> sub) { break-before: avoid; margin-top: -4px; }
 sub { vertical-align: baseline; font-size: 8pt; color: #57606a; }
@@ -426,7 +427,11 @@ def make_pdf(html_path, pdf_path):
         print("  ! Edge/Chrome bulunamadı, PDF atlandı")
         return False
     if pdf_path.exists():
-        pdf_path.unlink()
+        try:
+            pdf_path.unlink()
+        except PermissionError:
+            print(f"  ! {pdf_path.name} başka bir programda açık; kapatıp tekrar build al")
+            return False
     profile = html_path.parent / "browser-profile"  # açık tarayıcı oturumundan bağımsız çalışsın
     subprocess.run([exe, "--headless", "--disable-gpu", "--no-pdf-header-footer",
                     f"--user-data-dir={profile}", "--no-first-run", "--disable-extensions",

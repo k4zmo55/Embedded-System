@@ -48,7 +48,7 @@ Kitap bu katmanları aşağıdan yukarıya kurar. Her katman bir öncekinin üze
 | Kısım | Bölüm | Ne yapacaksın? |
 |---|---|---|
 | <b>I — Başlarken</b> | [1. Gömülü Sistemlere Giriş ve Geliştirme Ortamı](01_introduction.md) | Kartı tanı, araçları kur, HAL'siz ilk programını yükle |
-| | 2. Datasheet ve Reference Manual Okumak | Datasheet, reference manual, errata ve şematikte aradığını bul |
+| | [2. Datasheet ve Reference Manual Okumak](02_reading_datasheets.md) | Datasheet, reference manual, errata ve şematikte aradığını bul |
 | <b>II — Gömülü Sistemler için C</b> | 3. Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim | İkilik/onaltılık sistem, `stdint.h`, taşma, endianness |
 | | 4. Bit Düzeyinde İşlemler | SET, CLEAR, TOGGLE, CHECK; register alanlarını güvenle değiştir |
 | | 5. `volatile`, `const`, `static`, `extern` | Değişkenlerin bellekte nerede yaşadığını ve derleyicinin onlara ne yaptığını gör |
@@ -241,7 +241,7 @@ Gömülü yazılımcının asıl ders kitabı üreticinin belgeleridir. Bu kitap
 | <b>ES0182</b> Errata Sheet (Rev 19) | Bilinen silikon hataları ve geçici çözümleri |
 | AN4013, AN4031, AN2606, AN4488 | Zamanlayıcılar, DMA, sistem bootloader'ı, donanım tasarımı uygulama notları |
 
-Belgelerin nasıl okunacağı [Bölüm 1](01_introduction.md)'de ilk kez, Bölüm 2'de ayrıntılı olarak anlatılır.
+Belgelerin nasıl okunacağı [Bölüm 1](01_introduction.md)'de ilk kez, [Bölüm 2](02_reading_datasheets.md)'de ayrıntılı olarak anlatılır.
 
 ---
 
