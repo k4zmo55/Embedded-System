@@ -320,7 +320,7 @@ Gömülü yazılımda bir değişkenin boyutu çoğu zaman donanım tarafından 
 | Tam genişlik (exact-width) | `uint8_t`, `int16_t`, `uint32_t`, `int64_t` | Tam olarak n bit | Register'lar, protokol alanları, bellek düzeninin önemli olduğu her yer |
 | En az (least) | `uint_least16_t` | En az n bit, en küçük tip | Tam genişliğin bulunmadığı egzotik mimariler |
 | Hızlı (fast) | `uint_fast8_t` | En az n bit, en hızlı tip | Döngü sayaçları, yerel hesaplar |
-| İşaretçi boyutunda | `uintptr_t`, `intptr_t` | Bir adresi tutabilecek tamsayı | Adresle aritmetik (Bölüm 6) |
+| İşaretçi boyutunda | `uintptr_t`, `intptr_t` | Bir adresi tutabilecek tamsayı | Adresle aritmetik ([Bölüm 6](06_pointers.md)) |
 | En büyük | `uintmax_t` | En geniş tamsayı | Nadiren |
 
 Cortex-M4'te `uint_fast8_t` ve `uint_fast16_t` aslında 32 bittir ([3.5](#35-cnin-tamsayı-tipleri-ve-boyutları)'teki derleyici çıktısı: `__INT_FAST8_TYPE__ int`). Çünkü 32 bitlik bir işlemci 8 bitlik değişkenle hesap yaparken sonucu her adımda 8 bite kırpmak için fazladan komut harcar. Sadece bir döngü sayacı için `uint8_t` yerine `uint32_t` (veya `uint_fast8_t`) kullanmak hem daha hızlı hem de [Lab 3.4](#315-uygulamalı-lab-ve-kodlama-soruları)'teki tuzaktan uzak tutar.
@@ -531,7 +531,7 @@ make endian_arm.lst
 Yani taşınabilir C yazmak performanstan feda etmek anlamına gelmiyor. (Doğrudan komutu istersen GCC'nin `__builtin_bswap32()` fonksiyonu da aynı `REV`'e derlenir.)
 
 > [!WARNING]
-> Bir byte tamponunu doğrudan `uint32_t *`'a çevirip okumak (`*(uint32_t *)&buf[1]`) cazip gelir ama iki sorunu vardır: adres 4'ün katı değilse <b>hizasız erişim</b> olur (Cortex-M4'te bazı komutlarda fault, Bölüm 7) ve C'nin <b>strict aliasing</b> kuralını çiğner (Bölüm 6). `load_be32` gibi byte byte okuyan fonksiyonlar veya `memcpy` kullan.
+> Bir byte tamponunu doğrudan `uint32_t *`'a çevirip okumak (`*(uint32_t *)&buf[1]`) cazip gelir ama iki sorunu vardır: adres 4'ün katı değilse <b>hizasız erişim</b> olur (Cortex-M4'te bazı komutlarda fault, Bölüm 7) ve C'nin <b>strict aliasing</b> kuralını çiğner ([Bölüm 6](06_pointers.md)). `load_be32` gibi byte byte okuyan fonksiyonlar veya `memcpy` kullan.
 
 ---
 
@@ -724,7 +724,7 @@ Belleğin herhangi bir bölgesini `xxd` biçiminde döken bir `hexdump()` fonksi
  ofset 8 byte, onaltılık        ASCII (yazdırılamayanlar '.')
 ```
 
-- Girdi `const void *data, size_t len`: herhangi bir tipin adresi verilebilsin (`void *` Bölüm 6'da).
+- Girdi `const void *data, size_t len`: herhangi bir tipin adresi verilebilsin (`void *` [Bölüm 6](06_pointers.md)'da).
 - İçeride `const uint8_t *`'a çevir ve byte byte oku. Byte byte okumak her zaman güvenlidir: `uint8_t` (char tipleri) her nesneyi okumaya izinlidir.
 - Son satır 8 byte'tan kısaysa onaltılık sütunu boşlukla doldur ki ASCII sütunu hizalı kalsın.
 
@@ -777,7 +777,7 @@ make run
 - `0x12345678` → `78 56 34 12`: little-endian.
 - `int16_t -2` → `fe ff`: `0xFFFE`, ikiye tümleyen.
 - `1.0f` → `00 00 80 3f` (`0x3F80 0000`), `0.1f` → `cd cc cc 3d` (`0x3DCC CCCD`): [3.10](#310-kayan-nokta-ve-sabit-nokta-sayılar)'daki desenler.
-- `"STM32F4"` 8 byte'tır: sondaki `00` dizginin bitiş işaretidir (Bölüm 6).
+- `"STM32F4"` 8 byte'tır: sondaki `00` dizginin bitiş işaretidir ([Bölüm 6](06_pointers.md)).
 
 <b>Genişletme:</b> `hexdump()`'a bir başlangıç adresi parametresi ekle ve ofset yerine gerçek adresi yazdır (`0x2000 0000:` gibi). Bölüm 23'te kartın RAM'ini bu biçimde dökeceğiz.
 

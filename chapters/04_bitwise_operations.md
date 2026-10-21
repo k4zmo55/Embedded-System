@@ -547,7 +547,7 @@ static const struct field pllcfgr_fields[] = {
 };
 ```
 
-`GPIOx_MODER` gibi her pin için aynı alanın tekrarlandığı register'lar için `repeat` alanı kullanılır: 16 pin × 2 bit. (`struct` ve diziler Bölüm 6 ve 7'de ayrıntılı anlatılıyor; burada sadece veri tutmak için kullanılıyorlar.)
+`GPIOx_MODER` gibi her pin için aynı alanın tekrarlandığı register'lar için `repeat` alanı kullanılır: 16 pin × 2 bit. (`struct` ve diziler [Bölüm 6](06_pointers.md) ve 7'de ayrıntılı anlatılıyor; burada sadece veri tutmak için kullanılıyorlar.)
 
 ### Kod
 

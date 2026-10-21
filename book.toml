@@ -20,7 +20,7 @@ chapters = ["01_introduction.md", "02_reading_datasheets.md"]
 
 [[book.parts]]
 title = "Gömülü Sistemler için C"
-chapters = ["03_data_types.md", "04_bitwise_operations.md", "05_keywords.md"]
+chapters = ["03_data_types.md", "04_bitwise_operations.md", "05_keywords.md", "06_pointers.md"]
 
 # ---------------------------------------------------------------------------
 

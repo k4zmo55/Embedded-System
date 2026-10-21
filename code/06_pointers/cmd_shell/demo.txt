@@ -1,0 +1,8 @@
+help
+led green on
+led red toggle
+status
+blink blue 2
+led purple on
+blink red 99
+reboot

@@ -218,7 +218,7 @@ Bir de daha nadir bir kullanım: `setjmp`/`longjmp` arasında değeri korunması
 |---|---|
 | `0x40020C14u` | Register'ın adresi, işaretsiz bir tamsayı |
 | `(volatile uint32_t *)` | Bu sayıyı "volatile uint32_t'ye işaretçi" tipine çevir |
-| `*( ... )` | O adresteki değeri al: okunabilir ve yazılabilir bir nesne (Bölüm 6) |
+| `*( ... )` | O adresteki değeri al: okunabilir ve yazılabilir bir nesne ([Bölüm 6](06_pointers.md)) |
 
 ### `volatile` atomiklik sağlamaz
 
@@ -467,7 +467,7 @@ Bütün kombinasyonlar tek tabloda:
 | Anahtar kelime | Anlamı | Gömülüde |
 |---|---|---|
 | `register` | "Bu değişkeni register'da tut" önerisi; adresi alınamaz | Modern derleyiciler yok sayar; kullanma (C++17'de kaldırıldı) |
-| `restrict` (C99) | Bu işaretçinin gösterdiği belleğe başka bir işaretçiden erişilmeyecek sözü | DSP ve `memcpy` gibi fonksiyonlarda derleyicinin daha agresif optimize etmesini sağlar. Söz tutulmazsa tanımsız davranış. `memcpy`'nin parametreleri `restrict`'tir; çakışan bölgeler için `memmove` gerekir (Bölüm 6). |
+| `restrict` (C99) | Bu işaretçinin gösterdiği belleğe başka bir işaretçiden erişilmeyecek sözü | DSP ve `memcpy` gibi fonksiyonlarda derleyicinin daha agresif optimize etmesini sağlar. Söz tutulmazsa tanımsız davranış. `memcpy`'nin parametreleri `restrict`'tir; çakışan bölgeler için `memmove` gerekir ([Bölüm 6](06_pointers.md)). |
 | `inline` (C99) | Fonksiyonun çağrı yerine gömülmesi önerisi | Başlıklarda `static inline` olarak kullanılır; makrolara tip denetimli alternatif (Bölüm 9) |
 | `_Atomic` (C11) | Atomik nesne: işlemleri kesintisiz yapılır | Cortex-M3/M4'te 32 bitlik işlemler `LDREX/STREX` ile yapılır; 64 bit ve Cortex-M0'da kütüphane çağrısı gerekir. `<stdatomic.h>`. Bölüm 32. |
 
