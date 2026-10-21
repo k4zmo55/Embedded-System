@@ -156,7 +156,7 @@ uint8_t  c = 255;  c++;        /* c = 0           */
 uint32_t t = 0u - 1u;          /* t = 0xFFFFFFFF  */
 ```
 
-Gömülü sistemde sarma sürekli karşına çıkar: 16 bitlik bir zamanlayıcı sayacı 65 535'ten 0'a döner, 32 bitlik milisaniye sayacı yaklaşık 49,7 günde bir başa döner. Bölüm 19'da sarmaya dayanıklı zaman karşılaştırmasının (`now - start >= timeout`) tam da bu modülo davranışı sayesinde çalıştığını göreceksin.
+Gömülü sistemde sarma sürekli karşına çıkar: 16 bitlik bir zamanlayıcı sayacı 65 535'ten 0'a döner, 32 bitlik milisaniye sayacı yaklaşık 49,7 günde bir başa döner. Bölüm 17'de sarmaya dayanıklı zaman karşılaştırmasının (`now - start >= timeout`) tam da bu modülo davranışı sayesinde çalıştığını göreceksin.
 
 > [!WARNING]
 > İşaretsiz çıkarma <b>asla negatif olmaz</b>: `now - start` (5 − 10), −5 değil 4 294 967 291'dir. `if (now - start < 0)` koşulu her zaman yanlıştır; derleyici `-Wextra` ile uyarır ([3.7](#37-tamsayı-terfisi-ve-olağan-aritmetik-dönüşümler)).
@@ -437,7 +437,7 @@ make ub_mul ub_mul-san
 ./ub_mul-san
 ```
 
-`-fsanitize=undefined` işaretli taşmaları, sıfıra bölmeleri, sınır dışı kaydırmaları çalışma sırasında kontrol eden kod ekler. `-fsanitize-undefined-trap-on-error` hatada ayrıntılı mesaj yerine işlemciyi durdurur; böylece çalışma zamanı kütüphanesi gerekmez ve aynı yöntem Cortex-M'de de kullanılabilir (hata bir HardFault'a dönüşür, Bölüm 30).
+`-fsanitize=undefined` işaretli taşmaları, sıfıra bölmeleri, sınır dışı kaydırmaları çalışma sırasında kontrol eden kod ekler. `-fsanitize-undefined-trap-on-error` hatada ayrıntılı mesaj yerine işlemciyi durdurur; böylece çalışma zamanı kütüphanesi gerekmez ve aynı yöntem Cortex-M'de de kullanılabilir (hata bir HardFault'a dönüşür, Bölüm 28).
 
 Doğru yazım, çarpmayı en baştan yeterince geniş işaretsiz tipte yapmaktır:
 
@@ -446,7 +446,7 @@ uint32_t p = (uint32_t)m * m;      /* uint32_t * int -> uint32_t * uint32_t: tan
 ```
 
 > [!TIP]
-> Karışık tipli ifadelerde kural basit: <b>işlenenleri hesaplamadan önce açık dönüşümle (cast) hedef tipe getir</b> ve işaretli ile işaretsizi aynı ifadede karıştırma. MISRA C'nin "essential type" kuralları (Bölüm 36) tam olarak bu yaklaşımı zorunlu kılar.
+> Karışık tipli ifadelerde kural basit: <b>işlenenleri hesaplamadan önce açık dönüşümle (cast) hedef tipe getir</b> ve işaretli ile işaretsizi aynı ifadede karıştırma. MISRA C'nin "essential type" kuralları (Bölüm 34) tam olarak bu yaklaşımı zorunlu kılar.
 
 ---
 
@@ -537,7 +537,7 @@ Yani taşınabilir C yazmak performanstan feda etmek anlamına gelmiyor. (Doğru
 
 ## 3.9 Sensör ve ADC Verisini Çözmek
 
-Datasheet'ler veri formatını hep aynı birkaç kalıpla anlatır: kaç bit, işaretli mi, hangi byte önce, nasıl hizalı, birim başına kaç LSB. Kartın ivmeölçeri LIS3DSH'yi örnek alalım (Bölüm 25'te SPI ile okuyacağız).
+Datasheet'ler veri formatını hep aynı birkaç kalıpla anlatır: kaç bit, işaretli mi, hangi byte önce, nasıl hizalı, birim başına kaç LSB. Kartın ivmeölçeri LIS3DSH'yi örnek alalım (Bölüm 23'te SPI ile okuyacağız).
 
 ![LIS3DSH: OUT_T sıcaklık register'ı (ikiye tümleyen) ve OUT_X_L/OUT_X_H register'ları](../images/types/lis3dsh_out_x.png)
 
@@ -642,7 +642,7 @@ make fpu_arm.lst
 `scale_slow`: `float`'ı `double`'a çevir (`__aeabi_f2d`), yazılımla çarp (`__aeabi_dmul`), tekrar `float`'a çevir (`__aeabi_d2f`). `scale_fast`: tek bir `vmul.f32`. Bir `f` harfi, bir ISR içinde mikrosaniyeler kazandırır.
 
 > [!TIP]
-> GCC'nin `-Wdouble-promotion` bayrağı, `float`'ın sessizce `double`'a terfi ettiği yerlerde uyarı verir. Cortex-M4F projelerinde açık tut (Bölüm 35). `printf("%f", x)` de `float`'ı `double`'a terfi ettirir; bu kaçınılmazdır.
+> GCC'nin `-Wdouble-promotion` bayrağı, `float`'ın sessizce `double`'a terfi ettiği yerlerde uyarı verir. Cortex-M4F projelerinde açık tut (Bölüm 33). `printf("%f", x)` de `float`'ı `double`'a terfi ettirir; bu kaçınılmazdır.
 
 ### Sabit nokta (fixed-point)
 
@@ -700,7 +700,7 @@ q16_16_t q16_mul(q16_16_t a, q16_16_t b)
 |---|---|---|
 | Bilgisayarda doğru çalışan karakter/byte kodu kartta yanlış sonuç veriyor | Düz `char` x86'da işaretli, ARM'da işaretsiz | Sayılar için `int8_t`/`uint8_t`; `getchar()` dönüşünü `int`'te tut |
 | Döngü hiç bitmiyor | `uint8_t` sayaç 255'ten 0'a sarıyor, koşul hep doğru | Sayaç tipini sınırı tutacak genişlikte seç (`uint32_t`) |
-| Zaman aşımı kontrolü hiç tetiklenmiyor | `if (now - start < 0)` işaretsiz farkta hep yanlış | `if (now - start >= timeout)` (Bölüm 19) |
+| Zaman aşımı kontrolü hiç tetiklenmiyor | `if (now - start < 0)` işaretsiz farkta hep yanlış | `if (now - start >= timeout)` (Bölüm 17) |
 | `-O0`'da çalışan kod `-O2`'de farklı sonuç veriyor | İşaretli taşma veya başka bir tanımsız davranış | `-Wall -Wextra`, UBSan; sarma gerekiyorsa işaretsiz tip |
 | Negatif ivme 65 000 civarında pozitif sayı olarak okunuyor | İki byte birleştirildi ama `int16_t`'ye çevrilmedi | <code>(int16_t)((hi &lt;&lt; 8) &#124; lo)</code> biçiminde birleştir |
 | ADC gerilimi hep 0 çıkıyor | `raw / 4095 * 3000`: önce bölme 0'a yuvarlıyor | Önce çarp, sonra böl; ara sonucu `uint32_t`'de tut |
@@ -714,7 +714,7 @@ q16_16_t q16_mul(q16_16_t a, q16_16_t b)
 
 ### Gereksinim
 
-Belleğin herhangi bir bölgesini `xxd` biçiminde döken bir `hexdump()` fonksiyonu yaz ve onunla bir `uint32_t`'nin, negatif bir `int16_t`'nin, iki `float`'ın ve bir dizginin (string) bellekteki gösterimini incele. Program sistemin endianness'ını da yazsın. Bu fonksiyonu Bölüm 23'te UART üzerinden kartın belleğini dökmek için yeniden kullanacağız.
+Belleğin herhangi bir bölgesini `xxd` biçiminde döken bir `hexdump()` fonksiyonu yaz ve onunla bir `uint32_t`'nin, negatif bir `int16_t`'nin, iki `float`'ın ve bir dizginin (string) bellekteki gösterimini incele. Program sistemin endianness'ını da yazsın. Bu fonksiyonu Bölüm 21'de UART üzerinden kartın belleğini dökmek için yeniden kullanacağız.
 
 ### Tasarım
 
@@ -779,7 +779,7 @@ make run
 - `1.0f` → `00 00 80 3f` (`0x3F80 0000`), `0.1f` → `cd cc cc 3d` (`0x3DCC CCCD`): [3.10](#310-kayan-nokta-ve-sabit-nokta-sayılar)'daki desenler.
 - `"STM32F4"` 8 byte'tır: sondaki `00` dizginin bitiş işaretidir ([Bölüm 6](06_pointers.md)).
 
-<b>Genişletme:</b> `hexdump()`'a bir başlangıç adresi parametresi ekle ve ofset yerine gerçek adresi yazdır (`0x2000 0000:` gibi). Bölüm 23'te kartın RAM'ini bu biçimde dökeceğiz.
+<b>Genişletme:</b> `hexdump()`'a bir başlangıç adresi parametresi ekle ve ofset yerine gerçek adresi yazdır (`0x2000 0000:` gibi). Bölüm 21'de kartın RAM'ini bu biçimde dökeceğiz.
 
 ---
 

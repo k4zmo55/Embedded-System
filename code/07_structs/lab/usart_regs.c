@@ -5,7 +5,7 @@
  *   SR 0x00, DR 0x04, BRR 0x08, CR1 0x0C, CR2 0x10, CR3 0x14, GTPR 0x18
  *
  *   make usart_regs   (ARM için derlenir; ofsetler _Static_assert ile doğrulanır)
- * Bölüm 23'te bu yapı drivers/stm32f407xx.h'ye taşınacak.
+ * Bölüm 21'de bu yapı drivers/stm32f407xx.h'ye taşınacak.
  */
 #include <stdint.h>
 #include <stddef.h>
@@ -35,7 +35,7 @@ _Static_assert(offsetof(USART_TypeDef, GTPR) == 0x18u, "GTPR");
 #define USART_SR_TXE_Pos   7u
 #define USART_SR_TXE_Msk   (1u << USART_SR_TXE_Pos)
 
-/* Örnek: bir byte gönder (yoklamalı). Ayrıntısı Bölüm 23'te. */
+/* Örnek: bir byte gönder (yoklamalı). Ayrıntısı Bölüm 21'de. */
 void usart2_putc(char c)
 {
     while ((USART2->SR & USART_SR_TXE_Msk) == 0u) {

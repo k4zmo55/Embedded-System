@@ -7,7 +7,7 @@
  *   bir listeye (free list) bağlıdır.
  * - pool_free geçersiz işaretçiyi (havuz dışı, blok başı olmayan) ve POOL_CHECK_DOUBLE_FREE
  *   açıksa iki kez serbest bırakmayı reddeder.
- * - Kesme ile ana kod arasında paylaşılacaksa çağrılar kritik bölgeye alınmalıdır (Bölüm 17).
+ * - Kesme ile ana kod arasında paylaşılacaksa çağrılar kritik bölgeye alınmalıdır (Bölüm 15).
  */
 #ifndef POOL_H
 #define POOL_H

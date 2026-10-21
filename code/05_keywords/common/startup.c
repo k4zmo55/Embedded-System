@@ -5,7 +5,7 @@
  *   - ilk değerli global/static değişkenler (.data) Flash'tan RAM'e kopyalanır
  *   - ilk değersiz olanlar (.bss) sıfırlanır
  * Vektör tablosunda Cortex-M'nin ilk 16 girişi var; SysTick (15) kullanılabilir.
- * Tam startup kodu ve vektör tablosunun bütün IRQ'ları Bölüm 14'te.
+ * Tam startup kodu ve vektör tablosunun bütün IRQ'ları Bölüm 12'de.
  */
 #include <stdint.h>
 
@@ -34,7 +34,7 @@ void Default_Handler(void)
     }
 }
 
-/* weak: uygulama aynı adla bir fonksiyon yazarsa o kullanılır (Bölüm 9, 14) */
+/* weak: uygulama aynı adla bir fonksiyon yazarsa o kullanılır (Bölüm 9 ve 12) */
 void NMI_Handler(void)        __attribute__((weak, alias("Default_Handler")));
 void HardFault_Handler(void)  __attribute__((weak, alias("Default_Handler")));
 void MemManage_Handler(void)  __attribute__((weak, alias("Default_Handler")));

@@ -5,7 +5,7 @@
  *   .data                        -> RAM'de çalışır (VMA), ilk değerleri Flash'ta (LMA)
  *   .bss                         -> RAM, açılışta sıfırlanır
  *
- * Satır satır açıklaması Bölüm 13'te. Burada değişkenlerin nereye yerleştiğini
+ * Satır satır açıklaması Bölüm 12'de. Burada değişkenlerin nereye yerleştiğini
  * görebilmek için kullanılıyor.
  */
 ENTRY(Reset_Handler)

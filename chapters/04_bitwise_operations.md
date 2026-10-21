@@ -346,9 +346,9 @@ grep -A5 '<led_on_' bitops_arm.lst
 
 Her register'ın BSRR gibi bir karşılığı yoktur. O durumlarda kullanılacak genel çözümler:
 
-- <b>Kesmeleri kısa süre kapatmak</b> (kritik bölge): `__disable_irq(); reg |= m; __enable_irq();` (Bölüm 17).
+- <b>Kesmeleri kısa süre kapatmak</b> (kritik bölge): `__disable_irq(); reg |= m; __enable_irq();` (Bölüm 15).
 - <b>Bit-banding</b>: sadece Cortex-M3/M4'te ve sadece ilk 1 MB'lık bölgelerde vardır; Cortex-M0, M7 ve M33'te yoktur.
-- <b>LDREX/STREX</b> (özel yükle/sakla) komutlarıyla kilitsiz güncelleme (Bölüm 32).
+- <b>LDREX/STREX</b> (özel yükle/sakla) komutlarıyla kilitsiz güncelleme (Bölüm 30).
 - Register'a sadece tek bir yerden (ya sadece ana döngüden ya sadece kesmeden) yazacak şekilde tasarım yapmak.
 
 > [!IMPORTANT]
@@ -448,7 +448,7 @@ int highest_set_bit(uint32_t x)                  /* log2 tabanı, x = 0 için -1
 }
 ```
 
-`parity`, her adımda 32 biti ikiye katlayıp XOR'lar; sonunda bütün bitlerin XOR'u (yani 1 sayısının tek/çift olduğu) bit 0'da kalır. UART'ın parite biti (Bölüm 23) tam olarak budur. `__builtin_clz` baştaki sıfırları sayar (count leading zeros); `x = 0` için tanımsız olduğu için bu durum ayrıca kontrol edilir.
+`parity`, her adımda 32 biti ikiye katlayıp XOR'lar; sonunda bütün bitlerin XOR'u (yani 1 sayısının tek/çift olduğu) bit 0'da kalır. UART'ın parite biti (Bölüm 21) tam olarak budur. `__builtin_clz` baştaki sıfırları sayar (count leading zeros); `x = 0` için tanımsız olduğu için bu durum ayrıca kontrol edilir.
 
 ![puzzles programının çıktısı: bütün bulmacaların sonuçları ve testlerin geçmesi](../images/bitwise/05_puzzles.png)
 
@@ -579,7 +579,7 @@ make
 Sonuçları belgeyle karşılaştır:
 
 - Reset değeri: PLL girişi HSI (16 MHz), M = 16 → 1 MHz, N = 192 → 192 MHz VCO, P = 2 → 96 MHz.
-- `0x2740 2A04`: HSE (8 MHz), M = 4, N = 168, P = 2, Q = 7 → Bölüm 15'te kuracağımız 168 MHz ayarı ([Lab 4.3](#412-uygulamalı-lab-ve-kodlama-soruları)).
+- `0x2740 2A04`: HSE (8 MHz), M = 4, N = 168, P = 2, Q = 7 → Bölüm 13'te kuracağımız 168 MHz ayarı ([Lab 4.3](#412-uygulamalı-lab-ve-kodlama-soruları)).
 - `USART_SR` reset değeri `0xC0`: TXE ve TC 1, yani gönderme tamponu boş ve iletim tamamlanmış durumda.
 
 ![regdecode ile GPIOA_MODER reset değerinin pin pin çözülmesi](../images/bitwise/08_regdecode_moder.png)
@@ -819,7 +819,7 @@ Ama kullanmam: `a` ve `b` aynı bellek konumunu gösteriyorsa (ör. `swap(&x, &x
 
 <b>S10. Bir sayının tek mi çift mi olduğunu, 8'e bölümünü ve 8'e göre kalanını bit işlemleriyle bul.</b>
 
-<b>İdeal cevap:</b> Tek/çift: `x & 1u`. 8'e bölüm: `x >> 3`. Kalan: `x & 7u`. Bunlar sadece <b>işaretsiz</b> sayılar ve 2'nin kuvvetleri için geçerlidir; negatif işaretli sayılarda `-7 >> 3` = −1 iken `-7 / 8` = 0 ve `-7 & 7` = 1 iken `-7 % 8` = −7'dir. Modern derleyiciler `x / 8`'i zaten kaydırmaya çevirir; okunur olan `/` ve `%`'yi yazmak, işaretli sayılarda doğru sonucu da garanti eder. Ring buffer'larda (Bölüm 24) boyutu 2'nin kuvveti seçip `index & (SIZE - 1)` kullanmak bu yüzden yaygındır.
+<b>İdeal cevap:</b> Tek/çift: `x & 1u`. 8'e bölüm: `x >> 3`. Kalan: `x & 7u`. Bunlar sadece <b>işaretsiz</b> sayılar ve 2'nin kuvvetleri için geçerlidir; negatif işaretli sayılarda `-7 >> 3` = −1 iken `-7 / 8` = 0 ve `-7 & 7` = 1 iken `-7 % 8` = −7'dir. Modern derleyiciler `x / 8`'i zaten kaydırmaya çevirir; okunur olan `/` ve `%`'yi yazmak, işaretli sayılarda doğru sonucu da garanti eder. Ring buffer'larda (Bölüm 22) boyutu 2'nin kuvveti seçip `index & (SIZE - 1)` kullanmak bu yüzden yaygındır.
 
 ---
 

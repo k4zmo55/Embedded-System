@@ -45,7 +45,7 @@ uint32_t next_id(void)                       /* .text   : kod                   
 }
 ```
 
-Bu programı derleyip linker'ın hangi adresi verdiğine bakıyoruz. Bu bölümden itibaren kodlar, `.data`'yı kopyalayıp `.bss`'i sıfırlayan biraz daha gelişmiş bir startup ve linker script kullanıyor ([`code/05_keywords/common/`](../code/05_keywords/common/)); ikisinin ayrıntısı Bölüm 13 ve 14'te.
+Bu programı derleyip linker'ın hangi adresi verdiğine bakıyoruz. Bu bölümden itibaren kodlar, `.data`'yı kopyalayıp `.bss`'i sıfırlayan biraz daha gelişmiş bir startup ve linker script kullanıyor ([`code/05_keywords/common/`](../code/05_keywords/common/)); ikisinin ayrıntısı Bölüm 12'de.
 
 ![sections programının boyutu ve nm çıktısı: her sembolün adresi, boyutu ve bölümü](../images/keywords/01_sections.png)
 
@@ -178,7 +178,7 @@ void unlock_vol(void)   { REG_VOL   = 0x45670123u; REG_VOL   = 0xCDEF89ABu; }
 
 <b>3. Boş bekleme döngüsü.</b> `delay_plain` tamamen silindi: geriye sadece `bx lr` (fonksiyondan dön) kaldı. [Bölüm 1](01_introduction.md)'deki `delay()` fonksiyonunun parametresini bu yüzden `volatile` yapmıştık. (Zamanlama için doğru araç SysTick ve zamanlayıcılardır; bu bölümün mini projesi bunun ilk örneği.)
 
-<b>4. Bir durum register'ını iki kez okumak.</b> `read_twice_plain` register'ı bir kez okuyup sonucu ikiyle çarpıyor (`lsls r0, r0, #1`). Donanım register'larında <b>her okumanın bir anlamı vardır</b>: bir sonraki okumada değer değişmiş olabilir ve bazı register'larda okumanın kendisi bir etki yaratır (USART'ın `SR`'den sonra `DR`'yi okuyarak bayrak temizleme sırası, Bölüm 23). `volatile`'lı sürüm iki ayrı `ldr` yapıyor.
+<b>4. Bir durum register'ını iki kez okumak.</b> `read_twice_plain` register'ı bir kez okuyup sonucu ikiyle çarpıyor (`lsls r0, r0, #1`). Donanım register'larında <b>her okumanın bir anlamı vardır</b>: bir sonraki okumada değer değişmiş olabilir ve bazı register'larda okumanın kendisi bir etki yaratır (USART'ın `SR`'den sonra `DR`'yi okuyarak bayrak temizleme sırası, Bölüm 21). `volatile`'lı sürüm iki ayrı `ldr` yapıyor.
 
 > [!NOTE]
 > `-O0` ile derlediğinde dört örneğin hepsi `volatile`'sız da "doğru" çalışır, çünkü optimizasyon yapılmaz. Bu, `volatile` hatalarının en sinsi yanıdır: debug derlemede (`-O0`) her şey çalışır, release derlemede (`-O2`) cihaz kilitlenir. `make O=0` ile kendin dene.
@@ -193,7 +193,7 @@ void unlock_vol(void)   { REG_VOL   = 0x45670123u; REG_VOL   = 0xCDEF89ABu; }
 |---|---|---|
 | <b>Donanım register'ları</b> | Değeri donanım değiştirir; yazmaların ve okumaların her birinin bir etkisi vardır | `#define GPIOD_ODR (*(volatile uint32_t *)0x40020C14u)` |
 | <b>Kesme ile ana kod arasında paylaşılan değişkenler</b> | Kesme, derleyicinin "görmediği" bir anda değeri değiştirir | `static volatile uint32_t g_ticks;` |
-| <b>Birden fazla görev (RTOS) veya DMA ile paylaşılan bellek</b> | Başka bir yürütme bağlamı veya bus master değeri değiştirir | DMA'nın doldurduğu tampon, görevler arası bayrak (Bölüm 29, 33) |
+| <b>Birden fazla görev (RTOS) veya DMA ile paylaşılan bellek</b> | Başka bir yürütme bağlamı veya bus master değeri değiştirir | DMA'nın doldurduğu tampon, görevler arası bayrak (Bölüm 27 ve 31) |
 
 Bir de daha nadir bir kullanım: `setjmp`/`longjmp` arasında değeri korunması gereken yerel değişkenler.
 
@@ -245,7 +245,7 @@ fill(buf);                           /* tampona yaz */
 DMA_S0CR |= DMA_SxCR_EN;             /* volatile: DMA'yı başlat */
 ```
 
-Derleyici `buf`'a yazmaları `EN` bitinin yazılmasından sonraya taşıyabilir (veya bir kısmını register'da bekletebilir); DMA eksik veriyi gönderir. Çözüm bir <b>bellek bariyeri</b>dir: derleyici için `__asm__ volatile("" ::: "memory")`, işlemci ve bus için `DMB`/`DSB` komutları (CMSIS'te `__DMB()`, `__DSB()`). Ayrıntısı Bölüm 17 ve 29'da.
+Derleyici `buf`'a yazmaları `EN` bitinin yazılmasından sonraya taşıyabilir (veya bir kısmını register'da bekletebilir); DMA eksik veriyi gönderir. Çözüm bir <b>bellek bariyeri</b>dir: derleyici için `__asm__ volatile("" ::: "memory")`, işlemci ve bus için `DMB`/`DSB` komutları (CMSIS'te `__DMB()`, `__DSB()`). Ayrıntısı Bölüm 15 ve 27'de.
 
 > [!IMPORTANT]
 > Mülakat cümlesi: <b>"`volatile` görünürlük (visibility) sağlar, atomiklik (atomicity) ve sıralama (ordering) sağlamaz."</b> Derleyiciye "bu değişkeni önbelleğe alma, her erişimi yap" der; eşzamanlı erişimi güvenli hale getirmez.
@@ -270,7 +270,7 @@ uint8_t       crc_table[256] = { ... };   /* .data, 256 byte Flash + 256 byte RA
 Konfigürasyon tabloları, font bitmap'leri, sinüs tabloları, metinler... hepsi `const` olmalı. [5.1](#51-bir-değişken-bellekte-nerede-yaşar)'deki `nm` çıktısında `crc_table`'ın `0x0800 0104` adresinde, Flash'ta olduğunu gördük.
 
 > [!WARNING]
-> `const` bir nesneyi işaretçi dönüşümüyle (`*(uint8_t *)&crc_table[0] = 5;`) değiştirmeye çalışmak tanımsız davranıştır ([5.2](#52-volatile-derleyiciye-bu-değer-senin-bilmediğin-yollarla-değişir-demek)'deki alıntıda ①). Bilgisayarda bu genellikle "segmentation fault" ile biter; Cortex-M4'te Flash'a sıradan bir `STR` komutuyla yazmak sessizce etkisiz kalır veya bir BusFault üretir (Bölüm 30). Aynı durum metin sabitleri için de geçerlidir: `char *s = "abc"; s[0] = 'x';` tanımsızdır; `const char *s` yaz.
+> `const` bir nesneyi işaretçi dönüşümüyle (`*(uint8_t *)&crc_table[0] = 5;`) değiştirmeye çalışmak tanımsız davranıştır ([5.2](#52-volatile-derleyiciye-bu-değer-senin-bilmediğin-yollarla-değişir-demek)'deki alıntıda ①). Bilgisayarda bu genellikle "segmentation fault" ile biter; Cortex-M4'te Flash'a sıradan bir `STR` komutuyla yazmak sessizce etkisiz kalır veya bir BusFault üretir (Bölüm 28). Aynı durum metin sabitleri için de geçerlidir: `char *s = "abc"; s[0] = 'x';` tanımsızdır; `const char *s` yaz.
 
 ### `const` ile işaretçiler
 
@@ -342,7 +342,7 @@ uint32_t next_id(void)
 `static uint32_t id = 0;` satırı fonksiyon her çağrıldığında çalışmaz: `id` programın başında startup tarafından ilklendirilir ([5.1](#51-bir-değişken-bellekte-nerede-yaşar)'de `.bss`'te `id.0` olarak görmüştük). Fonksiyon içi `static` değişkenler, durumunu hatırlaması gereken fonksiyonlar için kullanılır: bir debounce sayacı, bir durum makinesinin durumu, ilk çağrıyı algılayan bir bayrak.
 
 > [!WARNING]
-> Fonksiyon içi `static` değişken kullanan bir fonksiyon <b>yeniden girilebilir (reentrant) değildir</b>: Hem ana koddan hem bir kesmeden (veya iki RTOS görevinden) çağrılırsa ikisi aynı değişkeni paylaşır ve birbirinin durumunu bozar. Bölüm 34'te bu konuya geri döneceğiz.
+> Fonksiyon içi `static` değişken kullanan bir fonksiyon <b>yeniden girilebilir (reentrant) değildir</b>: Hem ana koddan hem bir kesmeden (veya iki RTOS görevinden) çağrılırsa ikisi aynı değişkeni paylaşır ve birbirinin durumunu bozar. Bölüm 32'de bu konuya geri döneceğiz.
 
 ### Dosya kapsamında `static`: Kapsülleme
 
@@ -503,7 +503,7 @@ Bütün kombinasyonlar tek tabloda:
 | Bir kilit açma veya komut dizisi çalışmıyor | Art arda yazmaların ilki silindi (register `volatile` değil) | Register'a `volatile` ile eriş |
 | Sayaç ara sıra bir değer kaybediyor | `volatile` değişkende oku-değiştir-yaz yarışı | Kritik bölge, tek yazar veya `_Atomic` |
 | 64 bitlik zaman damgası ara sıra büyük sıçrama yapıyor | 32 bitlik çekirdekte 64 bitlik okuma iki parça | Tekrar okuma veya kritik bölge ([Lab 5.4](#513-uygulamalı-lab-ve-kodlama-soruları)) |
-| Global değişken açılışta rastgele değerli | Startup `.data`'yı kopyalamıyor veya `.bss`'i sıfırlamıyor | Startup kodunu kontrol et (Bölüm 14) |
+| Global değişken açılışta rastgele değerli | Startup `.data`'yı kopyalamıyor veya `.bss`'i sıfırlamıyor | Startup kodunu kontrol et (Bölüm 12) |
 | RAM yetmiyor, `.data` büyük | Değişmeyen tablolar `const` değil | Tabloları `const` yap: `.rodata`'ya geçer |
 | `multiple definition of 'x'` | Başlıkta değişken tanımı | Başlıkta `extern`, tanım tek `.c`'de |
 | `undefined reference to 'x'` | Tanım yok, `static` değişkene erişim veya `.c` dosyası derlemeye eklenmemiş | Tanımı ve bağlantıyı kontrol et; Makefile'daki kaynak listesini kontrol et |
@@ -585,7 +585,7 @@ Dikkat edilecek noktalar:
 
 - `g_ticks` `static`: başka dosya ona doğrudan dokunamaz. `volatile`: ana kod onu her turda bellekten okumak zorunda.
 - LED'ler `BSRR` ile sürülüyor ([4.6](04_bitwise_operations.md#46-okudeğiştiryaz-atomik-değildir)); oku-değiştir-yaz yok.
-- `(g_ticks - start) < ms` karşılaştırması, sayaç 2<sup>32</sup>'de sarsa bile doğru çalışır; çünkü işaretsiz çıkarma modülo 2<sup>32</sup>'dir ([Bölüm 3](03_data_types.md), 3.3). Bölüm 19'da ayrıntısıyla.
+- `(g_ticks - start) < ms` karşılaştırması, sayaç 2<sup>32</sup>'de sarsa bile doğru çalışır; çünkü işaretsiz çıkarma modülo 2<sup>32</sup>'dir ([Bölüm 3](03_data_types.md), 3.3). Bölüm 17'de ayrıntısıyla.
 - `g_ticks` 32 bit olduğu için Cortex-M4'te tek `LDR` ile okunur; okuma atomiktir.
 
 ### Derleme ve karşılaştırma
@@ -615,7 +615,7 @@ make flash P=blink_bug
 - `blink_ok`: Yeşil ve kırmızı LED yarım saniyede bir yer değiştirir.
 - `blink_bug`: <b>Yeşil LED yanar ve öyle kalır.</b> Program ilk `wait_ms(500)` çağrısında takılır.
 
-İlginç olan şu: `blink_bug` takılıyken SysTick kesmesi <b>çalışmaya devam eder</b>. GDB ile bağlanıp (`make debug` benzeri bir hedefle veya Bölüm 37'deki yöntemle) `print g_ticks` komutunu birkaç saniye arayla çalıştırırsan değerin arttığını görürsün. Sayaç artıyor, ama ana kod ona bakmıyor. Bu deney "`volatile`'ı unuttum" hatasının kartta nasıl göründüğünü bir kez görmen için tasarlandı: belirti genellikle "program donuyor" veya "bir yerde takılıyor"dur ve kesme fonksiyonu kusursuz çalışıyormuş gibi görünür.
+İlginç olan şu: `blink_bug` takılıyken SysTick kesmesi <b>çalışmaya devam eder</b>. GDB ile bağlanıp (`make debug` benzeri bir hedefle veya Bölüm 35'teki yöntemle) `print g_ticks` komutunu birkaç saniye arayla çalıştırırsan değerin arttığını görürsün. Sayaç artıyor, ama ana kod ona bakmıyor. Bu deney "`volatile`'ı unuttum" hatasının kartta nasıl göründüğünü bir kez görmen için tasarlandı: belirti genellikle "program donuyor" veya "bir yerde takılıyor"dur ve kesme fonksiyonu kusursuz çalışıyormuş gibi görünür.
 
 <b>Genişletme:</b> `g_ticks`'i `volatile` bırak ama `wait_ms`'te `g_ticks`'i yerel bir değişkene <b>bir kez</b> kopyalayıp döngüde o kopyayı karşılaştır. Ne olur? Neden?
 
@@ -760,7 +760,7 @@ uint64_t ticks_read_irqoff(void)
 }
 ```
 
-Birinci yöntemde kesmeler hiç kapanmaz; ikinci yöntem daha basittir ama kesme gecikmesini birkaç çevrim artırır. PRIMASK'ı "kapat-aç" yerine "sakla-geri yükle" şeklinde kullanmak, fonksiyonun zaten kesmelerin kapalı olduğu bir yerden çağrılması durumunda yanlışlıkla kesmeleri açmasını önler (Bölüm 17).
+Birinci yöntemde kesmeler hiç kapanmaz; ikinci yöntem daha basittir ama kesme gecikmesini birkaç çevrim artırır. PRIMASK'ı "kapat-aç" yerine "sakla-geri yükle" şeklinde kullanmak, fonksiyonun zaten kesmelerin kapalı olduğu bir yerden çağrılması durumunda yanlışlıkla kesmeleri açmasını önler (Bölüm 15).
 
 <b>Lab 5.5 — Başlık dosyasını düzelt.</b> [`linkage/bad/`](../code/05_keywords/linkage/bad/) klasöründeki proje "multiple definition of 'g_mode'" hatası veriyor ([5.6](#56-extern-ve-bağlantı-birden-fazla-dosyada-çalışmak)). Hatayı düzelt; `g_mode`'u sadece `uart.c` değiştirebilsin, `main.c` sadece okuyabilsin.
 
@@ -844,7 +844,7 @@ int square(volatile int *ptr)
 
 <b>S9. Bir ISR ile ana döngü arasında veri paylaşırken nelere dikkat edersin?</b>
 
-<b>İdeal cevap:</b> (1) Paylaşılan değişken `volatile` olmalı. (2) Erişim atomik olmalı: tek bir hizalı 32 bitlik okuma/yazma Cortex-M'de atomiktir, ama oku-değiştir-yaz ve 32 bitten geniş tipler değildir; gerekirse kısa kritik bölge veya atomik komut. (3) Mümkünse her değişkenin tek yazarı olsun (ör. ISR yazar, ana kod okur; ya da ring buffer'da ISR sadece `head`'i, ana kod sadece `tail`'i yazar, Bölüm 24). (4) ISR kısa olsun; ağır işi ana döngüye bırak. (5) Ana kodda volatile değişkeni bir kez yerel kopyaya alıp onunla çalış ki tutarlı bir değer üzerinde işlem yapılsın.
+<b>İdeal cevap:</b> (1) Paylaşılan değişken `volatile` olmalı. (2) Erişim atomik olmalı: tek bir hizalı 32 bitlik okuma/yazma Cortex-M'de atomiktir, ama oku-değiştir-yaz ve 32 bitten geniş tipler değildir; gerekirse kısa kritik bölge veya atomik komut. (3) Mümkünse her değişkenin tek yazarı olsun (ör. ISR yazar, ana kod okur; ya da ring buffer'da ISR sadece `head`'i, ana kod sadece `tail`'i yazar, Bölüm 22). (4) ISR kısa olsun; ağır işi ana döngüye bırak. (5) Ana kodda volatile değişkeni bir kez yerel kopyaya alıp onunla çalış ki tutarlı bir değer üzerinde işlem yapılsın.
 
 <b>Mülakatçı neyi ölçüyor?</b> Eşzamanlılığı bütün olarak düşünmeni. Sadece "volatile kullanırım" demek eksik cevaptır.
 
@@ -892,7 +892,7 @@ void loop(void)
 }
 ```
 
-Sayaç 32 bit ve hizalı olduğu için okuma atomik; ISR'ın `++`'ı ana kod tarafından kesilemez (ana kod ISR'ı kesemez). Hiçbir basış kaybolmaz ve kesmeleri kapatmaya gerek kalmaz. Gerçek bir sistemde buton için debounce da gerekir (Bölüm 16, 18).
+Sayaç 32 bit ve hizalı olduğu için okuma atomik; ISR'ın `++`'ı ana kod tarafından kesilemez (ana kod ISR'ı kesemez). Hiçbir basış kaybolmaz ve kesmeleri kapatmaya gerek kalmaz. Gerçek bir sistemde buton için debounce da gerekir (Bölüm 14 ve 16).
 
 ---
 

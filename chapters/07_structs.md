@@ -284,7 +284,7 @@ make overlay.lst overlay_errors
 ```
 
 - `led_on_struct` aynı oku-değiştir-yaz dizisini üretiyor; hatta GCC tabanı `0x40020C00` olarak alıp küçük ofsetle (20) eriştiği için 16 bitlik komutlar kullanabildi. Struct'ın çalışma anında hiçbir bedeli yok.
-- `pin_set(GPIO_TypeDef *port, uint32_t pin)`: aynı fonksiyon her port için çalışıyor. Bir port bir <b>işaretçi parametresi</b>; makrolarla bunu yapmak için her port için ayrı makro gerekirdi. Sürücü fonksiyonları (Bölüm 16) bu sayede tek bir yerde yazılır.
+- `pin_set(GPIO_TypeDef *port, uint32_t pin)`: aynı fonksiyon her port için çalışıyor. Bir port bir <b>işaretçi parametresi</b>; makrolarla bunu yapmak için her port için ayrı makro gerekirdi. Sürücü fonksiyonları (Bölüm 14) bu sayede tek bir yerde yazılır.
 - Tip denetimi: salt okunur `IDR`'ye yazmak derleme hatası (`__I` = `const`), yanlış yazılmış bir register adı (`ODRR`) derleme hatası ve GCC doğrusunu öneriyor. Makrolarla yanlış adres sessizce derlenirdi.
 
 ---
@@ -396,7 +396,7 @@ typedef struct
 
 <sub>Kaynak: STMicroelectronics, STM32CubeF4 / cmsis_device_f4, <code>Include/stm32f407xx.h</code> (Apache License 2.0); kısaltılmış alıntı</sub>
 
-Kendi başlığımız bilerek aynı adları ve düzeni kullanıyor; Bölüm 16'dan sonra yazdığın sürücüler küçük değişikliklerle CMSIS başlığıyla da derlenir. Farklar:
+Kendi başlığımız bilerek aynı adları ve düzeni kullanıyor; Bölüm 14'ten sonra yazdığın sürücüler küçük değişikliklerle CMSIS başlığıyla da derlenir. Farklar:
 
 | | Kendi başlığımız | CMSIS aygıt başlığı |
 |---|---|---|
@@ -543,7 +543,7 @@ make packet_arm.lst
 
 GCC, `p[0] | (p[1] << 8)` desenini tanıyor ve Cortex-M4'ün hizasız erişim desteğini kullanarak <b>tek bir</b> `ldrsh.w` (işaretli 16 bit yükle) ve `ldr.w` komutuna çeviriyor. Taşınabilir kod, bu işlemcide paketli yapı kadar hızlı. Cortex-M0'da derleyici byte okumalarını korur ama kod yine doğrudur. Bu yüzden profesyonel protokol kodunda tercih byte byte (veya `memcpy` + açık byte sırası çevirme) yöntemidir; struct overlay sadece doğrulanmış, aynı mimarili iki uç arasında kullanılır.
 
-<b>Genişletme:</b> Paketleri UART'tan byte byte gelecek şekilde, bir durum makinesiyle (`WAIT_SYNC → TYPE → LEN → PAYLOAD → CHECKSUM`) ayrıştır. Bölüm 24'te bu ayrıştırıcıyı UART kesmesi ve ring buffer ile birleştireceğiz.
+<b>Genişletme:</b> Paketleri UART'tan byte byte gelecek şekilde, bir durum makinesiyle (`WAIT_SYNC → TYPE → LEN → PAYLOAD → CHECKSUM`) ayrıştır. Bölüm 22'de bu ayrıştırıcıyı UART kesmesi ve ring buffer ile birleştireceğiz.
 
 ### Bölüm 2 — Struct overlay'li LED sürücüsü
 
@@ -679,7 +679,7 @@ typedef struct {
 #define USART2        ((USART_TypeDef *)USART2_BASE)
 ```
 
-Bölüm 23'te bu yapı `stm32f407xx.h`'ye taşınacak.
+Bölüm 21'de bu yapı `stm32f407xx.h`'ye taşınacak.
 
 <b>Lab 7.4 — `container_of`.</b> Bir yapının içindeki bir üyenin adresinden, o üyeyi içeren yapının adresini bulan `container_of(ptr, type, member)` makrosunu yaz. Bir zamanlayıcı listesinde test et: liste kodu sadece `struct list_node`'u bilsin.
 

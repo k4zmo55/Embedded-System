@@ -2,7 +2,7 @@
  * port_stm32.c — port.h'nin STM32F4DISCOVERY gerçeklemesi.
  *
  * LED'ler PD12 (yeşil), PD13 (turuncu), PD14 (kırmızı), PD15 (mavi).
- * Gecikme SysTick ile (Bölüm 5 mini projesi). Konsol henüz yok: UART Bölüm 23'te;
+ * Gecikme SysTick ile (Bölüm 5 mini projesi). Konsol henüz yok: UART Bölüm 21'de;
  * o zamana kadar port_puts hiçbir şey yapmaz.
  */
 #include "port.h"
@@ -56,5 +56,5 @@ void port_delay_ms(uint32_t ms)
 
 void port_puts(const char *s)
 {
-    (void)s;                                       /* Bölüm 23: UART'a yaz */
+    (void)s;                                       /* Bölüm 21: UART'a yaz */
 }

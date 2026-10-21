@@ -3,7 +3,7 @@
  *
  * main() başında stack bölgesinin şu an kullanılmayan kısmı boyanır. Sonra 200 düğümlü bir
  * liste özyinelemeyle toplanır. En yüksek kullanım g_stack_used değişkenine yazılır; değeri
- * GDB ile okunur (Bölüm 37):  (gdb) print g_stack_used
+ * GDB ile okunur (Bölüm 35):  (gdb) print g_stack_used
  *
  * Yeşil LED: kullanım ayrılan alanın %75'inin altında. Kırmızı LED: üstünde (tehlike).
  */

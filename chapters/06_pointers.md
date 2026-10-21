@@ -261,7 +261,7 @@ Kütüphanesiz (`-nostdlib`) bir projede `memset` ve `memcpy`'yi kendin yazman g
 make memset_arm.lst memset_arm_fixed.lst
 ```
 
-`memset`'in gövdesinde döngü yok: `bl 0 <memset>` ile <b>kendini</b> çağırıyor. Kartta bu, her çağrıda stack'e 8 byte daha koyan sonsuz bir özyinelemedir; stack RAM'in altına taşar ve program HardFault'a düşer (stack taşması [Bölüm 8](08_memory.md)'de, HardFault Bölüm 30'da). Sıradan `clear_buffer` fonksiyonu da döngü yerine `memset`'e dallanıyor; bu normaldir ve genellikle daha hızlıdır.
+`memset`'in gövdesinde döngü yok: `bl 0 <memset>` ile <b>kendini</b> çağırıyor. Kartta bu, her çağrıda stack'e 8 byte daha koyan sonsuz bir özyinelemedir; stack RAM'in altına taşar ve program HardFault'a düşer (stack taşması [Bölüm 8](08_memory.md)'de, HardFault Bölüm 28'de). Sıradan `clear_buffer` fonksiyonu da döngü yerine `memset`'e dallanıyor; bu normaldir ve genellikle daha hızlıdır.
 
 Çözüm, kendi `memset`/`memcpy`'ni derlerken bu dönüşümü kapatmaktır: `-fno-tree-loop-distribute-patterns` (ikinci liste) ya da bütün projeyi `-ffreestanding` ile derlemek. `mystring` programı da bu yüzden bu bayrakla derleniyor; yoksa `my_memcpy`'nin çakışma örneği kütüphanenin `memcpy`'sine dönüşüp farklı bir sonuç verebilirdi.
 
@@ -531,7 +531,7 @@ static button_cb_t s_on_press;               /* NULL: kayıtlı fonksiyon yok */
 
 void button_register(button_cb_t cb) { s_on_press = cb; }
 
-/* Kesme fonksiyonunun içinde (Bölüm 18): */
+/* Kesme fonksiyonunun içinde (Bölüm 16): */
 if (s_on_press != NULL) {                    /* çağırmadan önce NULL kontrolü */
     s_on_press(count);
 }
@@ -620,7 +620,7 @@ Little-endian olduğu için kelimeler byte'ları ters sırada görünür ([Böl�
 Bu ayrıntı neden önemli? Cortex-M sadece Thumb komut setini çalıştırır. Bir fonksiyon işaretçisine elle bir sayı atayıp (bir bootloader'dan uygulamaya atlarken olduğu gibi) en düşük biti 0 bırakırsan, işlemci "ARM durumuna" geçmeye çalışır ve UsageFault (INVSTATE) oluşur. Bootloader kodlarında `((void (*)(void))(*(uint32_t *)(APP_ADDR + 4)))()` gibi satırlar görürsün: adres elle yazılmaz, uygulamanın kendi vektör tablosundan (en düşük biti zaten 1 olan değer) okunur.
 
 > [!NOTE]
-> `(vector_t)&_estack` bir nesne adresini fonksiyon işaretçisine çeviriyor. Standart C bu dönüşümü tanımlamaz (`-Wpedantic` uyarır); GCC'de beklendiği gibi çalışır. Tablonun ilk girişi kod değil, bir veri adresi olduğu için bu cast'e ihtiyaç var. Bölüm 14'te tabloyu bir `union` ile yazmak gibi alternatifleri göreceksin.
+> `(vector_t)&_estack` bir nesne adresini fonksiyon işaretçisine çeviriyor. Standart C bu dönüşümü tanımlamaz (`-Wpedantic` uyarır); GCC'de beklendiği gibi çalışır. Tablonun ilk girişi kod değil, bir veri adresi olduğu için bu cast'e ihtiyaç var. Bölüm 12'de tabloyu bir `union` ile yazmak gibi alternatifleri göreceksin.
 
 ---
 
@@ -644,7 +644,7 @@ Masaüstünde NULL'a erişmek programı anında öldürür, hatayı bulmak kolay
 - NULL'a yazmak Flash'a yazmak demektir; Flash kilitli olduğu için yazma iptal edilir ve sadece `FLASH_SR`'de `PGSERR` bayrağı kurulur ({{docs.rm}} 3.6.4). Program devam eder.
 - NULL bir fonksiyon işaretçisini çağırmak, en düşük biti 0 olan bir adrese dallanmaktır. Cortex-M Thumb dışında bir duruma geçemeyeceği için anında UsageFault (INVSTATE) oluşur; fault işleyicileri ayrı açılmadıysa bu HardFault olarak görünür ([6.8](#68-fonksiyon-adresleri-ve-callbackler)).
 
-Bu yüzden NULL kontrolü MCU'da daha da önemlidir: hata seni durdurmaz, sessizce yanlış veriyle çalışmaya devam edersin. Profesyonel projelerde MPU ile `0x0000 0000` civarı erişime kapatılır ve NULL erişimi anında MemManage fault'a dönüşür (Bölüm 30).
+Bu yüzden NULL kontrolü MCU'da daha da önemlidir: hata seni durdurmaz, sessizce yanlış veriyle çalışmaya devam edersin. Profesyonel projelerde MPU ile `0x0000 0000` civarı erişime kapatılır ve NULL erişimi anında MemManage fault'a dönüşür (Bölüm 28).
 
 ### Sarkan (dangling) işaretçi
 
@@ -672,7 +672,7 @@ make analyze
 İki ilginç gözlem:
 
 - GCC `-O2`'de, yerel bir değişkenin adresini döndüren fonksiyonun <b>NULL döndürmesini</b> sağlıyor: madem bu adres kullanılamaz, en azından hemen fark edilsin. `-O0`'da ise geçerli görünen bir stack adresi döner ve hata ancak metin bozulduğunda fark edilir. Davranışın optimizasyona göre değişmesi, tanımsız davranışın tipik belirtisidir.
-- `-Wall -Wextra`, `wild()` fonksiyonundaki ilk değersiz işaretçiyi <b>yakalayamadı</b>; GCC'nin statik analizörü (`-fanalyzer`) yakaladı. Statik analiz araçlarını Bölüm 36'da derleme sürecine ekleyeceğiz.
+- `-Wall -Wextra`, `wild()` fonksiyonundaki ilk değersiz işaretçiyi <b>yakalayamadı</b>; GCC'nin statik analizörü (`-fanalyzer`) yakaladı. Statik analiz araçlarını Bölüm 34'te derleme sürecine ekleyeceğiz.
 
 Korunma kuralları: işaretçiyi tanımlarken ilk değer ver (bilmiyorsan `NULL`); `free`'den sonra işaretçiyi `NULL` yap; yerel değişkenin adresini ömründen uzun yaşayacak bir yere (global değişken, kuyruk, DMA tanımlayıcısı) koyma.
 
@@ -752,7 +752,7 @@ Bir byte tamponunu farklı tipte yorumlamanın güvenli yolları: `memcpy` (yuka
 | Dışarıdan gelen komut numarasıyla program çöküyor | Atlama tablosunda sınır kontrolü yok | `if (idx >= COUNT) return;` |
 | Paket ayrıştırmada `-O0`'da çalışan kod `-O2`'de UsageFault | Hizasız adreste `LDRD`/`LDM` | `memcpy` ile oku |
 | `-O2`'de tip dönüşümüyle okunan değer yanlış, "used uninitialized" uyarısı | Strict aliasing ihlali | `memcpy`, `union` veya `-fno-strict-aliasing` |
-| NULL'dan okunan değer hep `0x20020000` | STM32F4'te 0 adresi Flash'ın aynası; vektör tablosunun ilk kelimesi okunuyor | NULL kontrolü; MPU ile 0 bölgesini kapat (Bölüm 30) |
+| NULL'dan okunan değer hep `0x20020000` | STM32F4'te 0 adresi Flash'ın aynası; vektör tablosunun ilk kelimesi okunuyor | NULL kontrolü; MPU ile 0 bölgesini kapat (Bölüm 28) |
 
 ---
 
@@ -762,7 +762,7 @@ Bir byte tamponunu farklı tipte yorumlamanın güvenli yolları: `memcpy` (yuka
 
 Metin olarak gelen komutları (`led green on`, `blink red 3`, `status`, `help`) çalıştıran bir komut yorumlayıcı yaz. Komutlar `switch`/`if` zinciriyle değil, <b>fonksiyon işaretçisi tablosuyla</b> seçilsin; yeni komut eklemek tabloya bir satır eklemek olsun. Yorumlayıcı donanımı bilmesin: aynı `cmd.c` hem bilgisayarda (girdi klavyeden/dosyadan, LED'ler ekrana yazılır) hem kartta (LED'ler PD12–PD15) derlensin. C kütüphanesine bağımlı olmasın (`strcmp`, `strtok`, `atoi` yok), çünkü kartta `-nostdlib` ile derlenecek.
 
-UART sürücüsü Bölüm 23'te yazılacak; o zamana kadar kart sürümü komutları Flash'taki bir listeden okur. Bölüm 23'te aynı yorumlayıcıyı seri port üzerinden kullanacağız.
+UART sürücüsü Bölüm 21'de yazılacak; o zamana kadar kart sürümü komutları Flash'taki bir listeden okur. Bölüm 21'de aynı yorumlayıcıyı seri port üzerinden kullanacağız.
 
 ### Tasarım
 

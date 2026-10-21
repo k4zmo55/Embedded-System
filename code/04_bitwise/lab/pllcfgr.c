@@ -6,7 +6,7 @@
  *   f(SYS)  = f(VCO) / PLLP               (PLLP = 2, 4, 6, 8; alanda 00..11)
  *   f(USB)  = f(VCO) / PLLQ               (48 MHz olmalı)
  *
- * Bölüm 15'te bu değeri gerçek register'a yazıp kartı 168 MHz'e çıkaracağız.
+ * Bölüm 13'te bu değeri gerçek register'a yazıp kartı 168 MHz'e çıkaracağız.
  *
  * Derleme: make pllcfgr    Çalıştırma: ./pllcfgr
  */

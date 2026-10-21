@@ -1,6 +1,6 @@
 /*
  * log_host.c — log_write'ın bilgisayar gerçeklemesi: stdout'a yazar.
- * Kartta aynı fonksiyon UART'a yazacak (Bölüm 23).
+ * Kartta aynı fonksiyon UART'a yazacak (Bölüm 21).
  */
 #include <stdio.h>
 #include <stdarg.h>

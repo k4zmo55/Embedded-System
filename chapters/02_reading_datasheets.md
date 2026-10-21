@@ -76,7 +76,7 @@ Blok şeması yonganın haritasıdır. Bir çevre biriminin hangi bus'a bağlı 
 
 <sub>Kaynak: {{docs.ds}} {{docs.ds_rev}}, Figure 5 "STM32F40xxx block diagram", s. 20</sub>
 
-- ① <b>Cortex-M4 çekirdeği</b> (168 MHz, FPU, MPU, NVIC, debug birimleri). Sağındaki dikey blok, çekirdeği ve DMA'ları belleklere ve çevre birimlerine bağlayan <b>bus matrisidir</b> (Bölüm 12).
+- ① <b>Cortex-M4 çekirdeği</b> (168 MHz, FPU, MPU, NVIC, debug birimleri). Sağındaki dikey blok, çekirdeği ve DMA'ları belleklere ve çevre birimlerine bağlayan <b>bus matrisidir</b> (Bölüm 11).
 - ② <b>AHB1, 168 MHz</b>: Hızlı çevre birimlerinin bus'ı. GPIO portları, DMA'lar ve RCC buradadır.
 - ③ <b>APB2, en çok 84 MHz</b>: Daha yavaş bir çevre birimi bus'ı; USART1/6, SPI1, ADC'ler, TIM1/8/9/10/11, SYSCFG, EXTI.
 - ④ <b>APB1, en çok 42 MHz</b>: En yavaş bus; USART2/3, UART4/5, I2C'ler, SPI2/3, CAN'ler, TIM2–7/12–14.
@@ -128,7 +128,7 @@ Sonra seri haberleşmede kullanacağımız PA2:
 
 <sub>Kaynak: {{docs.ds}} {{docs.ds_rev}}, Table 7 "STM32F40xxx pin and ball definitions", s. 51</sub>
 
-PA2'nin alternate function'ları arasında <b>USART2_TX</b> var. Ama hangi "AF numarası" ile seçildiğini bu tablo söylemez; onun için alternate function tablosuna geçeriz. Aynı sayfadaki PA0 satırında pin adının `PA0/WKUP (PA0)` olarak yazıldığına dikkat et: parantez içindeki ad reset sonrası işlevdir; WKUP ise ek işlev (Standby'dan uyandırma pini, Bölüm 31).
+PA2'nin alternate function'ları arasında <b>USART2_TX</b> var. Ama hangi "AF numarası" ile seçildiğini bu tablo söylemez; onun için alternate function tablosuna geçeriz. Aynı sayfadaki PA0 satırında pin adının `PA0/WKUP (PA0)` olarak yazıldığına dikkat et: parantez içindeki ad reset sonrası işlevdir; WKUP ise ek işlev (Standby'dan uyandırma pini, Bölüm 29).
 
 ### Alternate function tablosu
 
@@ -141,7 +141,7 @@ Bir pin aynı anda tek bir işlev taşıyabilir. Pinin hangi çevre birimine ba�
 - ① <b>AF7</b> sütunu USART1/2/3'e ayrılmıştır.
 - ② PA2 satırı AF7 sütunuyla <b>USART2_TX</b>'te kesişir; bir alt satırda PA3 → USART2_RX.
 
-Yani PA2'yi USART2'nin TX pini yapmak için: `MODER2 = 10` (alternate function) ve `AFRL2 = 7`. Aynı tablodan PA5 → AF5 → SPI1_SCK (kart üzerindeki ivmeölçerin saati, Bölüm 25) ve PB6 → AF4 → I2C1_SCL (Bölüm 26) gibi eşleşmeleri de bulacaksın.
+Yani PA2'yi USART2'nin TX pini yapmak için: `MODER2 = 10` (alternate function) ve `AFRL2 = 7`. Aynı tablodan PA5 → AF5 → SPI1_SCK (kart üzerindeki ivmeölçerin saati, Bölüm 23) ve PB6 → AF4 → I2C1_SCL (Bölüm 24) gibi eşleşmeleri de bulacaksın.
 
 > [!TIP]
 > Alternate function tablosu ilk bakışta korkutucudur: 16 sütun, 140 satır. Okumanın kısa yolu: <b>önce sütunu bul</b> (hangi çevre birimi?), sonra o sütunda aşağı inerek çevre biriminin sinyalini taşıyan pinleri listele. Böylece "USART2_TX hangi pinlere çıkabilir?" sorusunun cevabını (PA2, PD5) tek sütundan okursun.
@@ -182,7 +182,7 @@ Datasheet'teki değerler üç gruptadır:
 
 <sub>Kaynak: {{docs.ds}} {{docs.ds_rev}}, Bölüm 6.3.1, Table 14 "General operating conditions", s. 81</sub>
 
-- ① AHB saati (HCLK) en çok <b>168 MHz</b>, ama sadece `PWR_CR` register'ındaki VOS biti 1 iken; 0 iken sınır 144 MHz. 168 MHz'e çıkmak için saatten önce gerilim ölçeğini ayarlamak gerekir (Bölüm 15).
+- ① AHB saati (HCLK) en çok <b>168 MHz</b>, ama sadece `PWR_CR` register'ındaki VOS biti 1 iken; 0 iken sınır 144 MHz. 168 MHz'e çıkmak için saatten önce gerilim ölçeğini ayarlamak gerekir (Bölüm 13).
 - ② APB1 en çok <b>42 MHz</b>, ③ APB2 en çok <b>84 MHz</b>. 168 MHz'lik sistem saatini APB1'e 4'e, APB2'ye 2'ye bölerek vermek zorundasın.
 - ④ Besleme gerilimi V<sub>DD</sub> <b>1,8 – 3,6 V</b>.
 
@@ -255,7 +255,7 @@ Functional description bölümünün şekilleri, register'ların donanımda neye
 - <b>Output driver</b>: <b>P-MOS</b> pini V<sub>DD</sub>'ye, <b>N-MOS</b> V<sub>SS</sub>'e çeker. İkisi birlikte çalışırsa <b>push-pull</b>, sadece N-MOS çalışırsa <b>open-drain</b> çıkış elde edilir (`GPIOx_OTYPER`).
 - <b>Output data register</b> (`GPIOx_ODR`) çıkış değerini tutar; <b>Bit set/reset registers</b> (`GPIOx_BSRR`) ODR'nin bitlerini tek tek kurar veya temizler.
 
-Bu şekli bir kez anladığında `MODER`, `OTYPER`, `PUPDR`, `IDR`, `ODR`, `BSRR` register'larının her birinin hangi anahtarı kontrol ettiğini görürsün. Ayrıntısı Bölüm 16'da.
+Bu şekli bir kez anladığında `MODER`, `OTYPER`, `PUPDR`, `IDR`, `ODR`, `BSRR` register'larının her birinin hangi anahtarı kontrol ettiğini görürsün. Ayrıntısı Bölüm 14'te.
 
 ### Aynı belgede iki RCC bölümü
 
@@ -325,7 +325,7 @@ Bölüm 1'deki `GPIOD_ODR ^= ...` satırı üç komutluk bir okuma-değiştirme-
 
 <sub>Kaynak: {{docs.rm}} {{docs.rm_rev}}, Bölüm 30.6.1 "Status register (USART_SR)", s. 1002</sub>
 
-`TC`, `RXNE`, `LBD`, `CTS` bayrakları donanım tarafından kurulur, yazılım tarafından <b>0 yazılarak</b> temizlenir; 1 yazmanın etkisi yoktur. `TXE`, `IDLE`, `ORE`... ise `r`'dir: yazılımla doğrudan temizlenemez, belirli bir okuma sırasıyla temizlenir (Bölüm 23). Sadece TC'yi temizlemek için:
+`TC`, `RXNE`, `LBD`, `CTS` bayrakları donanım tarafından kurulur, yazılım tarafından <b>0 yazılarak</b> temizlenir; 1 yazmanın etkisi yoktur. `TXE`, `IDLE`, `ORE`... ise `r`'dir: yazılımla doğrudan temizlenemez, belirli bir okuma sırasıyla temizlenir (Bölüm 21). Sadece TC'yi temizlemek için:
 
 ```c
 USART2_SR = ~(1u << 6);           /* DOĞRU: TC'ye 0, diğer rc_w0 bitlerine 1 (etkisiz) */
@@ -391,7 +391,7 @@ Adres hesabı her zaman aynıdır: <b>adres = çevre biriminin taban adresi + re
 
 ## 2.7 Uygulamalı Örnek: USART2'yi PA2/PA3'e Bağlamak
 
-Şimdi bütün belgeleri bir arada kullanalım. Görev: <b>Kartı bilgisayara seri porttan bağlamak için USART2'yi PA2 (TX) ve PA3 (RX) pinlerinde hazırla.</b> Bu, Bölüm 23'te yazacağımız UART sürücüsünün ilk adımı olacak.
+Şimdi bütün belgeleri bir arada kullanalım. Görev: <b>Kartı bilgisayara seri porttan bağlamak için USART2'yi PA2 (TX) ve PA3 (RX) pinlerinde hazırla.</b> Bu, Bölüm 21'de yazacağımız UART sürücüsünün ilk adımı olacak.
 
 ### Adım 1 — Kart: hangi pinler, nereye bağlanacak?
 
@@ -460,10 +460,10 @@ Reference manual'da NVIC, SysTick ve SCB (System Control Block) register'ların�
 
 | Çekirdek çevre birimi | Adres | Kitapta |
 |---|---|---|
-| SysTick zamanlayıcısı | `0xE000 E010` | Bölüm 19 |
-| NVIC (kesme denetleyicisi) | `0xE000 E100` | Bölüm 17 |
-| SCB (sistem kontrol bloğu: VTOR, fault register'ları...) | `0xE000 ED00` | Bölüm 14, 17, 30 |
-| MPU, FPU | `0xE000 ED90`, `0xE000 EF30` | Bölüm 10, 30 |
+| SysTick zamanlayıcısı | `0xE000 E010` | Bölüm 17 |
+| NVIC (kesme denetleyicisi) | `0xE000 E100` | Bölüm 15 |
+| SCB (sistem kontrol bloğu: VTOR, fault register'ları...) | `0xE000 ED00` | Bölüm 12, 15 ve 28 |
+| MPU, FPU | `0xE000 ED90`, `0xE000 EF30` | Bölüm 10 ve 28 |
 
 Bu adresler `0xE000 0000`'dan başlayan <b>Private Peripheral Bus (PPB)</b> bölgesindedir; bu bölge Cortex-M mimarisinin bir parçasıdır (Bölüm 12). Bir NXP veya Nordic yongasında da SysTick `0xE000 E010`'dadır. Arm'ın kendi belgesi olan <i>Cortex-M4 Devices Generic User Guide</i> (DUI 0553) aynı içeriği verir; {{docs.pm}} buna STM32'ye özgü ayrıntıları ekler (ör. STM32F4'te kesme önceliği için 4 bit kullanıldığı).
 
@@ -503,7 +503,7 @@ RCC_AHB1ENR |= (1u << 3);   /* GPIODEN */
 ```
 
 > [!TIP]
-> Yeni bir çevre birimiyle çalışmaya başlarken errata'da o çevre biriminin adını ara. STM32F407 errata'sında I2C, SPI, USART, ADC ve DMA için önemli maddeler vardır; ilgili bölümlerde (Bölüm 23–29) tek tek ele alınacak.
+> Yeni bir çevre birimiyle çalışmaya başlarken errata'da o çevre biriminin adını ara. STM32F407 errata'sında I2C, SPI, USART, ADC ve DMA için önemli maddeler vardır; ilgili bölümlerde (Bölüm 21–27) tek tek ele alınacak.
 
 ---
 
@@ -542,7 +542,7 @@ Yonganın sembolü bir kutudur; her bacak kutunun kenarında adı (PD12) ve numa
 - <b>SB13, SB14</b> üzerindeki kırmızı çarpı: Bu lehim köprüleri açık; yani PH0/PH1 kristale ayrılmış, başlıklara çıkmıyor.
 - <b>MCO</b> etiketi: Alternatif olarak ST-LINK'in ürettiği 8 MHz saatin buraya verilebileceğini gösterir ({{docs.um}} 7.11.1); varsayılan durumda takılı değil.
 
-Bölüm 15'te 168 MHz'e çıkarken kullanacağımız {{board.hse}}'lik HSE'nin kaynağı bu kristaldir.
+Bölüm 13'te 168 MHz'e çıkarken kullanacağımız {{board.hse}}'lik HSE'nin kaynağı bu kristaldir.
 
 ---
 
@@ -632,7 +632,7 @@ GDB, çalışan bir yongadaki herhangi bir adresi okuyabilir. `make debug` OpenO
 (gdb) x/3wx 0x1FFF7A10
 ```
 
-`x/wx` "bu adresteki 1 word'ü (w) onaltılık (x) göster" demektir; `h` yarım word (16 bit). Kendi kartındaki değerler farklı olacak: özellikle UID her yongada farklıdır. GDB'nin ayrıntıları Bölüm 37'de.
+`x/wx` "bu adresteki 1 word'ü (w) onaltılık (x) göster" demektir; `h` yarım word (16 bit). Kendi kartındaki değerler farklı olacak: özellikle UID her yongada farklıdır. GDB'nin ayrıntıları Bölüm 35'te.
 
 ### Bölüm B — Kod
 

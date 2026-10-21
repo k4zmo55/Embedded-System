@@ -16,6 +16,6 @@ enum led { LED_GREEN, LED_ORANGE, LED_RED, LED_BLUE, LED_COUNT };
 void port_led_set(enum led led, bool on);
 bool port_led_get(enum led led);
 void port_delay_ms(uint32_t ms);
-void port_puts(const char *s);          /* konsola metin yaz (kartta UART: Bölüm 23) */
+void port_puts(const char *s);          /* konsola metin yaz (kartta UART: Bölüm 21) */
 
 #endif

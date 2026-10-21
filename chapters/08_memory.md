@@ -32,7 +32,7 @@ Masaüstünde her program kendi sanal adres uzayında çalışır; işletim sist
 
 ① Kartın "192 KB RAM"i tek bir blok değil: 128 KB + 64 KB. ② SRAM1/SRAM2'ye bütün bus master'lar (CPU, DMA, USB, Ethernet) erişebilir. ③ CCM'ye <b>sadece CPU</b> erişebilir: DMA oradaki bir tampona yazamaz.
 
-Bu son ayrıntının pratik bir sonucu var. CCM sıfır bekleme durumlu ve bus matrisinden bağımsız olduğu için stack'i, sık kullanılan değişkenleri veya bir RTOS'un görev stack'lerini koymak için iyi bir yerdir. Ama stack CCM'deyse, stack'teki yerel bir diziyi DMA'ya vermek sessizce çalışmaz (Bölüm 29). Kitaptaki linker script'ler şimdilik sadece 128 KB'lık SRAM'i kullanıyor.
+Bu son ayrıntının pratik bir sonucu var. CCM sıfır bekleme durumlu ve bus matrisinden bağımsız olduğu için stack'i, sık kullanılan değişkenleri veya bir RTOS'un görev stack'lerini koymak için iyi bir yerdir. Ama stack CCM'deyse, stack'teki yerel bir diziyi DMA'ya vermek sessizce çalışmaz (Bölüm 27). Kitaptaki linker script'ler şimdilik sadece 128 KB'lık SRAM'i kullanıyor.
 
 ### Linker script RAM'i nasıl paylaştırır?
 
@@ -164,7 +164,7 @@ Bare-metal bir programda (RTOS'suz) hem ana kod hem kesmeler aynı stack'i (MSP)
 en derin ana kod yolu  +  her öncelik seviyesi için (istisna çerçevesi + en derin ISR yolu)
 ```
 
-Bölüm 17'de kesme öncelikleri, Bölüm 32'de RTOS'ta her görevin ayrı stack'i bu hesabın parçası olacak.
+Bölüm 15'te kesme öncelikleri, Bölüm 30'da RTOS'ta her görevin ayrı stack'i bu hesabın parçası olacak.
 
 ---
 
@@ -231,7 +231,7 @@ Kartta aynı fonksiyonlar linker script'in verdiği sınırlarla kullanılıyor 
 make watermark.elf
 ```
 
-Sembollerden yerleşimi okuyabiliyorsun: `.bss` `0x2000 0648`'de bitiyor, heap `0x2000 0648`–`0x2000 1648` (4 KB), stack için ayrılan alan `0x2001 F000`–`0x2002 0000` (4 KB). Bu derlemede `sum_rec` çağrı başına 8 byte (`push {r4, lr}`) kullanıyor: 200 düğüm × 8 = 1600 byte, artı `main`'in ve açılış kodunun çerçeveleri. Kartta `g_stack_used`'ı GDB ile okuyabilirsin (Bölüm 37):
+Sembollerden yerleşimi okuyabiliyorsun: `.bss` `0x2000 0648`'de bitiyor, heap `0x2000 0648`–`0x2000 1648` (4 KB), stack için ayrılan alan `0x2001 F000`–`0x2002 0000` (4 KB). Bu derlemede `sum_rec` çağrı başına 8 byte (`push {r4, lr}`) kullanıyor: 200 düğüm × 8 = 1600 byte, artı `main`'in ve açılış kodunun çerçeveleri. Kartta `g_stack_used`'ı GDB ile okuyabilirsin (Bölüm 35):
 
 ```text
 (gdb) print g_stack_used
@@ -240,14 +240,14 @@ Sembollerden yerleşimi okuyabiliyorsun: `.bss` `0x2000 0648`'de bitiyor, heap `
 Beklenen değer 1,6–1,7 KB civarıdır; yeşil LED yanmalı. `NODES`'u 500'e çıkarırsan kullanım 4 KB'ı geçer ve stack taşar: büyük ihtimalle `.bss`'teki `s_pool` listesinin son düğümleri ezilir ve program ya yanlış toplam hesaplar ya da HardFault'a düşer. Bu deneyi yapıp sonucu gözlemle.
 
 > [!TIP]
-> Profesyonel projelerde aynı ölçüm sürekli yapılır: bir görev periyodik olarak su seviyesini kontrol eder ve bir eşiği aşarsa uyarı kaydeder. FreeRTOS'un `uxTaskGetStackHighWaterMark()` fonksiyonu tam olarak bu tekniği kullanır (Bölüm 33).
+> Profesyonel projelerde aynı ölçüm sürekli yapılır: bir görev periyodik olarak su seviyesini kontrol eder ve bir eşiği aşarsa uyarı kaydeder. FreeRTOS'un `uxTaskGetStackHighWaterMark()` fonksiyonu tam olarak bu tekniği kullanır (Bölüm 31).
 
 ### Taşmayı yakalamak
 
 Ölçmek, taşmayı <b>önlemez</b>. Taşma anında hemen bir fault almak için üç yöntem var:
 
-- <b>Stack'i RAM'in en altına koymak.</b> Stack `0x2000 0000`'dan yukarıda başlar ve `.data`/`.bss` onun üstüne konursa, taşan stack `0x2000 0000`'ın altına iner. Bellek haritasına göre ([8.1](#81-bir-programın-bellek-düzeni)) orası ayrılmış (reserved) bir bölgedir: ilk yazma bir BusFault üretir. Maliyetsiz ve etkili bir yöntemdir; linker script'te sadece bölümlerin sırası değişir (Bölüm 13).
-- <b>MPU koruma bölgesi.</b> Stack'in altına 32 byte'lık erişimsiz bir MPU bölgesi koymak; taşma MemManage fault'a dönüşür (Bölüm 30).
+- <b>Stack'i RAM'in en altına koymak.</b> Stack `0x2000 0000`'dan yukarıda başlar ve `.data`/`.bss` onun üstüne konursa, taşan stack `0x2000 0000`'ın altına iner. Bellek haritasına göre ([8.1](#81-bir-programın-bellek-düzeni)) orası ayrılmış (reserved) bir bölgedir: ilk yazma bir BusFault üretir. Maliyetsiz ve etkili bir yöntemdir; linker script'te sadece bölümlerin sırası değişir (Bölüm 12).
+- <b>MPU koruma bölgesi.</b> Stack'in altına 32 byte'lık erişimsiz bir MPU bölgesi koymak; taşma MemManage fault'a dönüşür (Bölüm 28).
 - <b>Kanarya.</b> Stack'in en altına bilinen bir değer yazıp periyodik olarak kontrol etmek. Taşmayı sonradan fark eder, ama hiçbir donanım gerektirmez. (`-fstack-protector` ise fonksiyon içindeki tampon taşmalarını yakalamak için her çerçeveye kanarya koyar; ayrı bir konudur.)
 
 Cortex-M33 gibi Armv8-M çekirdeklerinde `MSPLIM`/`PSPLIM` register'ları stack sınırını donanımla denetler; Cortex-M4'te bu yoktur.
@@ -350,7 +350,7 @@ static struct sensor_sample s_log[128];      /* son 128 ölçüm */
 
 <b>Arena (bump) ayırıcı.</b> Büyük bir bloktan sırayla parça verilir; tek tek serbest bırakma yoktur, hepsi birlikte sıfırlanır. Bir mesajı ayrıştırmak, bir komutu işlemek gibi "başla – kullan – hepsini bırak" işleri için idealdir. `alloc` bir toplama işlemidir ([Lab 8.2](#812-uygulamalı-lab-ve-kodlama-soruları)).
 
-<b>RTOS heap şemaları.</b> FreeRTOS beş tane sunar: `heap_1` (sadece ayır), `heap_2` (eski, birleştirmesiz), `heap_3` (`malloc`'u kilitle sarar), `heap_4` (birleştirmeli first-fit, en yaygın), `heap_5` (birden fazla bellek bölgesi, ör. SRAM + CCM). Bölüm 33'te.
+<b>RTOS heap şemaları.</b> FreeRTOS beş tane sunar: `heap_1` (sadece ayır), `heap_2` (eski, birleştirmesiz), `heap_3` (`malloc`'u kilitle sarar), `heap_4` (birleştirmeli first-fit, en yaygın), `heap_5` (birden fazla bellek bölgesi, ör. SRAM + CCM). Bölüm 31'de.
 
 | Yöntem | Ayırma süresi | Parçalanma | Serbest bırakma | Tipik kullanım |
 |---|---|---|---|---|
@@ -374,7 +374,7 @@ Bir MCU'da işletim sistemi olmadığı için "segmentation fault" mesajı da yo
 | MPU'nun yasakladığı bir bölge | <b>MemManage</b> fault (MPU yapılandırılmışsa) |
 | Hizasız `LDRD`/`LDM` veya en düşük biti 0 olan bir dallanma adresi | <b>UsageFault</b> |
 
-Fault işleyicisi yazılmadıysa bütün bunlar startup kodundaki `Default_Handler`'ın sonsuz döngüsünde biter ([Bölüm 5](05_keywords.md)): program "donmuş" görünür. Bölüm 30'da fault register'larını (`CFSR`, `HFSR`, `BFAR`) okuyup hatanın hangi adresten ve hangi komuttan kaynaklandığını bulan bir fault işleyicisi yazacağız. Masaüstündeki "segmentation fault"un MCU'daki en yakın karşılığı budur: ama onu senin kurman gerekir.
+Fault işleyicisi yazılmadıysa bütün bunlar startup kodundaki `Default_Handler`'ın sonsuz döngüsünde biter ([Bölüm 5](05_keywords.md)): program "donmuş" görünür. Bölüm 28'de fault register'larını (`CFSR`, `HFSR`, `BFAR`) okuyup hatanın hangi adresten ve hangi komuttan kaynaklandığını bulan bir fault işleyicisi yazacağız. Masaüstündeki "segmentation fault"un MCU'daki en yakın karşılığı budur: ama onu senin kurman gerekir.
 
 ---
 
@@ -523,7 +523,7 @@ Havuzun belleği `static` bir dizi: `size` çıktısında `.bss` olarak görün�
 
 ### Test
 
-[`test_pool.c`](../code/08_memory/mempool/test_pool.c) dört test fonksiyonu ve küçük bir `CHECK` makrosuyla (Bölüm 36'da Unity çerçevesine geçeceğiz) havuzu sınıyor: başlatma ve yuvarlama, havuz boşalana kadar ayırma (blokların hizalı ve çakışmasız olduğu, bütün bloğun kullanılabildiği), serbest bırakıp yeniden ayırma (su seviyesi), geçersiz ve çift serbest bırakma.
+[`test_pool.c`](../code/08_memory/mempool/test_pool.c) dört test fonksiyonu ve küçük bir `CHECK` makrosuyla (Bölüm 34'te Unity çerçevesine geçeceğiz) havuzu sınıyor: başlatma ve yuvarlama, havuz boşalana kadar ayırma (blokların hizalı ve çakışmasız olduğu, bütün bloğun kullanılabildiği), serbest bırakıp yeniden ayırma (su seviyesi), geçersiz ve çift serbest bırakma.
 
 ![test_pool: init, alloc_until_empty, free_and_reuse ve invalid_free testleri geçti; 31 kontrol, 0 hata](../images/memory/08_pool_test.png)
 
@@ -540,7 +540,7 @@ make && ./test_pool
 make pool_arm.lst
 ```
 
-Bütün havuz 212 byte; `malloc`'un 670 byte'ının üçte biri. `pool_alloc` <b>döngüsüz</b> 10 komut: süresi havuzda kaç blok olduğundan bağımsız. Bir kesme içinden bile çağrılabilir; tek şart, kesme ile ana kodun aynı havuzu aynı anda değiştirmemesidir: `free_list`'in okunup yazılması arasına bir kesme girerse liste bozulur. Ortak kullanımda çağrılar kısa bir kritik bölgeye alınır (Bölüm 17, 34).
+Bütün havuz 212 byte; `malloc`'un 670 byte'ının üçte biri. `pool_alloc` <b>döngüsüz</b> 10 komut: süresi havuzda kaç blok olduğundan bağımsız. Bir kesme içinden bile çağrılabilir; tek şart, kesme ile ana kodun aynı havuzu aynı anda değiştirmemesidir: `free_list`'in okunup yazılması arasına bir kesme girerse liste bozulur. Ortak kullanımda çağrılar kısa bir kritik bölgeye alınır (Bölüm 15 ve 32).
 
 <b>Genişletme:</b>
 

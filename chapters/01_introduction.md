@@ -45,7 +45,7 @@ Gerçek zamanlı bir sistemde bir işin <b>doğru sonucu doğru zamanda</b> üre
 | <b>Yumuşak (soft) gerçek zaman</b> | Ara sıra gecikme kabul edilebilir, sadece kalite düşer | Video oynatma: bir kare geç gelirse görüntü takılır ama sistem çalışmaya devam eder |
 
 > [!NOTE]
-> "Gerçek zamanlı" demek "çok hızlı" demek değildir. 1 saniyede bir ölçüm yapıp bunu hiç geciktirmeyen bir sistem gerçek zamanlıdır; ortalaması 1 µs olan ama ara sıra 100 ms takılan bir sistem değildir. Bu kavram Bölüm 32'de RTOS ile birlikte tekrar ele alınacak.
+> "Gerçek zamanlı" demek "çok hızlı" demek değildir. 1 saniyede bir ölçüm yapıp bunu hiç geciktirmeyen bir sistem gerçek zamanlıdır; ortalaması 1 µs olan ama ara sıra 100 ms takılan bir sistem değildir. Bu kavram Bölüm 30'da RTOS ile birlikte tekrar ele alınacak.
 
 ---
 
@@ -93,7 +93,7 @@ Donanım seçimi yazılım yaklaşımını da belirler:
 | <b>RTOS</b> (FreeRTOS, Zephyr, ThreadX) | Küçük bir çekirdek görevleri önceliğe göre çalıştırır; zamanlama öngörülebilir. | Birden fazla zamanlama gereksinimi olan, karmaşıklaşan MCU yazılımları |
 | <b>Gömülü Linux</b> | Tam işletim sistemi: dosya sistemi, ağ yığını, süreçler, sürücüler. | Ağ, ekran, dosya sistemi, büyük yazılım yığını gereken; saniyelik açılışın sorun olmadığı sistemler |
 
-Bu kitap bare-metal ile başlar, Bölüm 32–34'te RTOS'a geçer. İkisinin temeli aynıdır: register'ları, kesmeleri ve belleği anlamak.
+Bu kitap bare-metal ile başlar, Bölüm 30–32'de RTOS'a geçer. İkisinin temeli aynıdır: register'ları, kesmeleri ve belleği anlamak.
 
 ---
 
@@ -179,9 +179,9 @@ Kitapta en çok kullanacağın parçalar (kılavuzun 7.5 ve 7.6 bölümlerinden)
 | B1 kullanıcı butonu (USER) | PA0 | Basılıyken 1 okunur ([1.14](#114-uygulamalı-lab-ve-kodlama-soruları)'teki Lab 1.4) |
 | B2 reset butonu | NRST | Yongayı resetler |
 | LD1 (COM), LD2 (PWR) | ST-LINK'e bağlı | Programlama sırasında LD1 kırmızı-yeşil yanıp söner |
-| 3 eksenli ivmeölçer | SPI1 (PA5, PA6, PA7), CS = PE3 | Bölüm 25'te |
-| Ses DAC'ı | I2C1 (PB6, PB9) + I2S3 | Bölüm 26'da kimliğini okuyacağız |
-| X2 kristali | PH0, PH1 | {{board.hse}} HSE saat kaynağı (Bölüm 15) |
+| 3 eksenli ivmeölçer | SPI1 (PA5, PA6, PA7), CS = PE3 | Bölüm 23'te |
+| Ses DAC'ı | I2C1 (PB6, PB9) + I2S3 | Bölüm 24'te kimliğini okuyacağız |
+| X2 kristali | PH0, PH1 | {{board.hse}} HSE saat kaynağı (Bölüm 13) |
 | P1, P2 başlıkları | Bütün pinler | Breadboard'a bağlantı için |
 
 ### Blok şeması
@@ -375,7 +375,7 @@ int main(void)
 - `|= (1u << 3)`: "Bit 3'ü 1 yap, diğer bitlere dokunma." `1u << 3` sayısı `0b1000`'dir.
 - `&= ~(3u << 24)`: "Bit 25 ve 24'ü 0 yap, diğerlerine dokunma." İki adımlı bu temizle-yaz kalıbının adı <b>read-modify-write</b>'tır.
 - `^= (1u << 12)`: "Bit 12'yi tersle." 1 ise 0, 0 ise 1 olur.
-- `delay()`: İşlemciyi boş bir döngüde döndürerek bekletir. Kaba bir yöntemdir; doğrusunu Bölüm 19'da SysTick ile yapacağız.
+- `delay()`: İşlemciyi boş bir döngüde döndürerek bekletir. Kaba bir yöntemdir; doğrusunu Bölüm 17'de SysTick ile yapacağız.
 
 Bit işlemleri [Bölüm 4](04_bitwise_operations.md)'ün konusu. Şimdilik "belgede bit 3 diyorsa koddaki `1u << 3` ona karşılık gelir" demen yeterli.
 
@@ -427,7 +427,7 @@ SECTIONS
 Vektör tablosu (`.isr_vector`) Flash'ın en başına (`0x0800 0000`), ardından kod (`.text`) yerleşir. `_estack`, 128 KB'lık ana SRAM'in bittiği adrestir: `0x2000 0000 + 0x2 0000` = `0x2002 0000`.
 
 > [!WARNING]
-> Bu en küçük startup kodu, global değişkenlerin ilk değerlerini RAM'e kopyalamaz ve sıfırlanması gerekenleri sıfırlamaz (`.data` ve `.bss`). Bu yüzden bu bölümdeki programlarda <b>global değişken kullanma</b>; sadece fonksiyon içindeki (yerel) değişkenleri ve `const` dizileri kullan. Eksiksiz startup kodu Bölüm 13 ve 14'te yazılacak.
+> Bu en küçük startup kodu, global değişkenlerin ilk değerlerini RAM'e kopyalamaz ve sıfırlanması gerekenleri sıfırlamaz (`.data` ve `.bss`). Bu yüzden bu bölümdeki programlarda <b>global değişken kullanma</b>; sadece fonksiyon içindeki (yerel) değişkenleri ve `const` dizileri kullan. Eksiksiz startup kodu Bölüm 12'de yazılacak.
 
 <b>`Makefile`:</b>
 
@@ -463,7 +463,7 @@ flash: $(PROG).elf
 | `-ffreestanding` | Standart C kütüphanesi ve işletim sistemi yok; `main` özel muamele görmez |
 | `-nostdlib` | Standart kütüphaneyi ve hazır startup dosyalarını bağlama; her şey bizim |
 | `-T linker.ld` | Bizim linker script'imizi kullan |
-| `-Wl,-Map=blink.map` | Neyin nereye yerleştiğini gösteren map dosyasını üret (Bölüm 13) |
+| `-Wl,-Map=blink.map` | Neyin nereye yerleştiğini gösteren map dosyasını üret (Bölüm 12) |
 
 ---
 
@@ -500,7 +500,7 @@ Bu komut OpenOCD'yi çalıştırır. OpenOCD:
 Reset'ten sonra <b>yeşil LED yanıp sönmeye başlar.</b>
 
 > [!NOTE]
-> LED yaklaşık 0,25 saniyede bir durum değiştirir. Hesap kabaca şöyle: reset sonrası işlemci {{board.hsi}} HSI saatiyle çalışır; `delay` döngüsünün her turu yaklaşık 8 saat çevrimi sürer; 500 000 × 8 / 16 000 000 ≈ 0,25 s. Bu sadece bir tahmindir: optimizasyon seviyesini değiştirirsen süre de değişir. Kesin zamanlama Bölüm 19'un konusu.
+> LED yaklaşık 0,25 saniyede bir durum değiştirir. Hesap kabaca şöyle: reset sonrası işlemci {{board.hsi}} HSI saatiyle çalışır; `delay` döngüsünün her turu yaklaşık 8 saat çevrimi sürer; 500 000 × 8 / 16 000 000 ≈ 0,25 s. Bu sadece bir tahmindir: optimizasyon seviyesini değiştirirsen süre de değişir. Kesin zamanlama Bölüm 17'nin konusu.
 
 ### Adım 3 — Binary'nin içine bakmak
 
@@ -514,7 +514,7 @@ arm-none-eabi-nm -n blink.elf
 ```
 
 - İlk 4 byte `00 00 02 20`. Cortex-M <b>little-endian</b>'dır: en düşük anlamlı byte önce gelir. Ters çevirince `0x2002 0000` = `_estack`. İşlemci açılınca stack işaretçisine (SP) bu değeri yükler.
-- Sonraki 4 byte `79 00 00 08` → `0x0800 0079`. `nm` çıktısında `Reset_Handler` `0x0800 0078`'de. Aradaki 1 fark bir hata değildir: adresin en düşük biti, fonksiyonun <b>Thumb</b> komut setinde olduğunu işlemciye söyler. Cortex-M sadece Thumb çalıştırdığı için bu bit her zaman 1 olmalıdır (Bölüm 10 ve 14).
+- Sonraki 4 byte `79 00 00 08` → `0x0800 0079`. `nm` çıktısında `Reset_Handler` `0x0800 0078`'de. Aradaki 1 fark bir hata değildir: adresin en düşük biti, fonksiyonun <b>Thumb</b> komut setinde olduğunu işlemciye söyler. Cortex-M sadece Thumb çalıştırdığı için bu bit her zaman 1 olmalıdır (Bölüm 10 ve 12).
 
 ### C'den makine koduna
 
@@ -585,7 +585,7 @@ Tek satırlık C kodu üç adımlı bir işlemdir: register'ı <b>oku</b> (`ldr`
 | `Error: init mode failed (unable to connect to the target)` | Yonga uyku modunda, SWD pinleri başka işe ayarlanmış veya kablo sorunlu | Reset (B2) butonuna basılı tutarken komutu çalıştır, buton bırak; başka bir USB kablosu dene |
 | Program yüklendi ama LED yanmıyor | GPIOD'nin saati açılmamış veya yanlış MODER alanına yazılmış | <code>RCC_AHB1ENR &#124;= (1u &lt;&lt; 3)</code> satırını ve `LED_GREEN * 2` kaydırmasını kontrol et ([Lab 1.3](#114-uygulamalı-lab-ve-kodlama-soruları)) |
 | LED sürekli yanık veya sönük kalıyor | `delay` döngüsü optimizasyonla silinmiş (`volatile` unutulmuş) | `delay`'in parametresinin `volatile` olduğundan emin ol; `-O0` ile derle |
-| Global bir değişkenin değeri saçma | En küçük startup `.data`'yı kopyalamıyor, `.bss`'i sıfırlamıyor | Bu bölümde global değişken kullanma; Bölüm 14'teki startup'a geç |
+| Global bir değişkenin değeri saçma | En küçük startup `.data`'yı kopyalamıyor, `.bss`'i sıfırlamıyor | Bu bölümde global değişken kullanma; Bölüm 12'deki startup'a geç |
 
 ---
 
@@ -814,7 +814,7 @@ Tam kod: `lab4_button.c`.
 
 <b>İdeal cevap:</b> M0/M0+ (Armv6-M): en küçük komut seti, donanım bölme yok, en düşük güç ve maliyet. M3 (Armv7-M): Thumb-2 komut setinin tamamı, donanım bölme, bit-banding, daha gelişmiş kesme yönetimi. M4 (Armv7E-M): M3 + DSP komutları (SIMD, MAC) + isteğe bağlı tek hassasiyetli FPU; sinyal işleme ve motor kontrolü için. M7: 6 aşamalı süperskalar pipeline, komut ve veri önbelleği, TCM bellek, isteğe bağlı çift hassasiyetli FPU; en yüksek performans, ama önbellek yüzünden DMA ile çalışırken önbellek tutarlılığına dikkat etmek gerekir.
 
-<b>Sık yapılan hata:</b> M7'nin önbelleğinin getirdiği DMA tutarlılık sorununu (Bölüm 29) bilmemek. Bunu eklemek seni öne çıkarır.
+<b>Sık yapılan hata:</b> M7'nin önbelleğinin getirdiği DMA tutarlılık sorununu (Bölüm 27) bilmemek. Bunu eklemek seni öne çıkarır.
 
 ---
 
@@ -847,13 +847,13 @@ Konuşarak yaz: "Önce saati açıyorum, çünkü STM32'de çevre birimleri saat
 - `volatile`'ı unutmak.
 - `1 << 31` gibi işaretli kaydırma (tanımsız davranış; `1u` kullan, [Bölüm 4](04_bitwise_operations.md)).
 
-<b>Ek puan:</b> "ODR yerine BSRR kullanırsam yazma atomik olur, kesme araya girse bile başka pinleri bozmam" demek (Bölüm 16).
+<b>Ek puan:</b> "ODR yerine BSRR kullanırsam yazma atomik olur, kesme araya girse bile başka pinleri bozmam" demek (Bölüm 14).
 
 ---
 
 <b>S8. Kart açıldığında ilk çalışan kod nedir?</b>
 
-<b>İdeal cevap (kısa):</b> Cortex-M reset'ten çıkınca vektör tablosunun ilk kelimesini MSP'ye, ikinci kelimesini PC'ye yükler; yani ilk çalışan kod <b>reset handler</b>'dır, `main` değil. Reset handler `.data`'yı Flash'tan RAM'e kopyalar, `.bss`'i sıfırlar, saat gibi sistem ayarlarını yapar (`SystemInit`), C kütüphanesini başlatır ve `main`'i çağırır. (STM32'de vektör tablosunun hangi bellekte aranacağını BOOT0/BOOT1 pinleri belirler.) Uzun cevap Bölüm 14'te.
+<b>İdeal cevap (kısa):</b> Cortex-M reset'ten çıkınca vektör tablosunun ilk kelimesini MSP'ye, ikinci kelimesini PC'ye yükler; yani ilk çalışan kod <b>reset handler</b>'dır, `main` değil. Reset handler `.data`'yı Flash'tan RAM'e kopyalar, `.bss`'i sıfırlar, saat gibi sistem ayarlarını yapar (`SystemInit`), C kütüphanesini başlatır ve `main`'i çağırır. (STM32'de vektör tablosunun hangi bellekte aranacağını BOOT0/BOOT1 pinleri belirler.) Uzun cevap Bölüm 12'de.
 
 <b>Sık yapılan hata:</b> "`main` çalışır" demek.
 
@@ -895,5 +895,5 @@ Konuşarak yaz: "Önce saati açıyorum, çünkü STM32'de çevre birimleri saat
 <b>Çevrim içi</b>
 
 - [Embedded Artistry](https://embeddedartistry.com/): gömülü yazılım makaleleri ve terimler sözlüğü
-- [Interrupt (Memfault) blogu](https://interrupt.memfault.com/): "Zero to main()" yazı dizisi (Bölüm 14 ile birlikte okunmalı)
+- [Interrupt (Memfault) blogu](https://interrupt.memfault.com/): "Zero to main()" yazı dizisi (Bölüm 12 ile birlikte okunmalı)
 - [Arm Developer: Cortex-M karşılaştırma tablosu](https://developer.arm.com/Processors)

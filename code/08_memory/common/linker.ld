@@ -5,7 +5,7 @@
  *     .data | .bss | ._heap (HEAP_SIZE, yukarı büyür) | boşluk | ._stack (STACK_SIZE, aşağı büyür)
  *
  * Heap ve stack için ayrılan alan RAM'e sığmazsa link aşamasında hata verir (ASSERT).
- * Satır satır açıklaması Bölüm 13'te.
+ * Satır satır açıklaması Bölüm 12'de.
  */
 ENTRY(Reset_Handler)
 

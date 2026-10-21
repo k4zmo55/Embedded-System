@@ -11,7 +11,7 @@ __attribute__((weak)) void board_init_hook(void)
 {
 }
 
-/* section: nesneyi adı verilen bölüme koy (ör. RAM'de çalışacak kod, Bölüm 13) */
+/* section: nesneyi adı verilen bölüme koy (ör. RAM'de çalışacak kod, Bölüm 12) */
 __attribute__((section(".ramfunc"))) uint32_t fast_crc_step(uint32_t crc, uint8_t b)
 {
     crc ^= b;
@@ -21,7 +21,7 @@ __attribute__((section(".ramfunc"))) uint32_t fast_crc_step(uint32_t crc, uint8_
     return crc;
 }
 
-/* aligned: DMA tamponları ve MPU bölgeleri hizalı olmalıdır (Bölüm 29, 30) */
+/* aligned: DMA tamponları ve MPU bölgeleri hizalı olmalıdır (Bölüm 27 ve 28) */
 __attribute__((aligned(32))) uint8_t dma_buffer[64];
 
 /* used: hiçbir yerden referans verilmese de silinmesin (ör. sürüm bilgisi) */

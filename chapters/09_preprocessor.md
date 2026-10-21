@@ -261,7 +261,7 @@ static const char *const s_texts[ERR_COUNT] = {
 make arm_macros
 ```
 
-Bu makrolar sayesinde aynı kaynak kod farklı çekirdeklere uyum sağlar. Örneğin CMSIS, `__ARM_FEATURE_DSP` tanımlıysa DSP komutlarını (SIMD), değilse C karşılığını kullanır; `__ARM_FP` tanımlı değilse FPU başlatma kodunu atlar. `-mfloat-abi=hard -mfpu=fpv4-sp-d16` bayrakları verilmeden derlenen kodda `__ARM_FP` tanımlı değildir ve kayan nokta işlemleri yazılımla yapılır (Bölüm 35).
+Bu makrolar sayesinde aynı kaynak kod farklı çekirdeklere uyum sağlar. Örneğin CMSIS, `__ARM_FEATURE_DSP` tanımlıysa DSP komutlarını (SIMD), değilse C karşılığını kullanır; `__ARM_FP` tanımlı değilse FPU başlatma kodunu atlar. `-mfloat-abi=hard -mfpu=fpv4-sp-d16` bayrakları verilmeden derlenen kodda `__ARM_FP` tanımlı değildir ve kayan nokta işlemleri yazılımla yapılır (Bölüm 33).
 
 ### Include guard ve `#pragma once`
 
@@ -363,7 +363,7 @@ void assert_failed(const char *file, int line);          /* bilgiyi kaydet, LED 
     } while (0)
 ```
 
-`assert_failed` dosya ve satırı RAM'de reset'ten etkilenmeyen bir alana (Bölüm 30'daki "kara kutu") yazabilir, bir hata ayıklayıcı bağlıysa `__asm__("bkpt #0")` ile durabilir veya watchdog'un sistemi yeniden başlatmasını bekleyebilir.
+`assert_failed` dosya ve satırı RAM'de reset'ten etkilenmeyen bir alana (Bölüm 28'deki "kara kutu") yazabilir, bir hata ayıklayıcı bağlıysa `__asm__("bkpt #0")` ile durabilir veya watchdog'un sistemi yeniden başlatmasını bekleyebilir.
 
 > [!NOTE]
 > `__FILE__` derleyiciye verilen yolu içerir (`/home/mehmet/proje/src/drivers/uart.c` gibi) ve her `ASSERT`/log çağrısı bu metni Flash'a koyar. Yüzlerce kullanımda kilobaytlar eder. GCC 12+'nin `__FILE_NAME__` makrosu sadece dosya adını (`uart.c`) verir; mini projedeki `LOG_FILE` bunu kullanıyor. Daha da küçültmek için her dosyaya bir sayı (file ID) verilip metin yerine o kaydedilir.
@@ -393,13 +393,13 @@ make attrs
 |---|---|---|
 | `weak` | Zayıf sembol: başka bir dosyada aynı adla güçlü bir tanım varsa o kullanılır (`nm`'de `W`) | Startup'taki kesme işleyicileri ([Bölüm 5](05_keywords.md)), kütüphanelerdeki geri çağrı "kancaları" |
 | `alias("ad")` | Bu sembol, başka bir sembolün diğer adıdır | `void SysTick_Handler(void) __attribute__((weak, alias("Default_Handler")));` |
-| `section(".ad")` | Nesneyi adı verilen bölüme koyar | RAM'de çalışacak kod (`.ramfunc`), Flash'ın belirli bir sayfasındaki yapılandırma, `.noinit` alanı (Bölüm 13, 30) |
-| `aligned(N)` | En az N byte hizalama | DMA tamponları, MPU bölgeleri, vektör tablosu (Bölüm 14, 29) |
+| `section(".ad")` | Nesneyi adı verilen bölüme koyar | RAM'de çalışacak kod (`.ramfunc`), Flash'ın belirli bir sayfasındaki yapılandırma, `.noinit` alanı (Bölüm 12 ve 28) |
+| `aligned(N)` | En az N byte hizalama | DMA tamponları, MPU bölgeleri, vektör tablosu (Bölüm 12 ve 27) |
 | `packed` | Dolguyu kaldır | Kablodaki düzen ([Bölüm 7](07_structs.md)) |
 | `used` | Hiçbir yerden referans verilmese de silme | Sürüm bilgisi, vektör tablosu, sadece asm'den çağrılan fonksiyonlar |
 | `unused` | "Kullanılmıyor" uyarısını sustur | Sadece bazı yapılandırmalarda kullanılan değişkenler |
 | `noreturn` | Fonksiyon geri dönmez | `system_halt`, `assert_failed`, `Reset_Handler` |
-| `naked` | Prolog/epilog (register kaydetme, stack çerçevesi) üretme | Bağlam değiştirme gibi tamamen assembly olan fonksiyonlar (Bölüm 32) |
+| `naked` | Prolog/epilog (register kaydetme, stack çerçevesi) üretme | Bağlam değiştirme gibi tamamen assembly olan fonksiyonlar (Bölüm 30) |
 | `always_inline` / `noinline` | Inline kararını zorla | Kritik yoldaki küçük fonksiyonlar / ölçüm ve hata ayıklama |
 | `format(printf, n, m)` | printf biçim denetimi | Log fonksiyonları (mini proje) |
 | `deprecated("mesaj")` | Kullanıldığında uyarı ver | API değişiklikleri |
@@ -528,7 +528,7 @@ void log_write(int level, const char *file, int line, const char *fmt, ...)
 - `format(printf, 4, 5)`: GCC, 4. parametreyi biçim metni, 5. ve sonrasını argümanlar olarak denetler; `LOG_INF("%d", "metin")` derleme uyarısı verir.
 - `if ((level) <= LOG_LEVEL)`: iki taraf da sabit olduğu için derleyici yanlış dalı tamamen siler. `#if` yerine `if` kullanıldığı için kapalı log satırları da derlenip denetlenir; yazım hatası sessizce saklanmaz.
 
-`log_write` platforma özgüdür: [`log_host.c`](../code/09_preprocessor/errlog/log_host.c) `vsnprintf` ile biçimlendirip ekrana yazar; Bölüm 23'te kart sürümü UART'a yazacak.
+`log_write` platforma özgüdür: [`log_host.c`](../code/09_preprocessor/errlog/log_host.c) `vsnprintf` ile biçimlendirip ekrana yazar; Bölüm 21'de kart sürümü UART'a yazacak.
 
 ### Çalıştırma
 
@@ -679,7 +679,7 @@ static void gpio_dump(const char *port_name, GPIO_TypeDef *port)
 
 ![regdump: sahte GPIOD'nin MODER 0x55000000 ve ODR 0x00001000 dahil sekiz register'ı adı ve ofsetiyle yazdırılıyor](../images/preproc/14_lab_regdump.png)
 
-Tek bir isim (`name`) üç farklı yerde üç farklı rolde kullanılıyor: `offsetof`'un alan adı, `#name` ile metin, `port->name` ile erişim. Bu döküm fonksiyonu Bölüm 16'da GPIO sürücüsünü hata ayıklarken UART'tan çağrılabilir.
+Tek bir isim (`name`) üç farklı yerde üç farklı rolde kullanılıyor: `offsetof`'un alan adı, `#name` ile metin, `port->name` ile erişim. Bu döküm fonksiyonu Bölüm 14'te GPIO sürücüsünü hata ayıklarken UART'tan çağrılabilir.
 
 <b>Lab 9.5 — Makro hata avı.</b> Her makroda bir hata var; bul ve düzelt.
 

@@ -21,7 +21,7 @@ static button_cb_t s_on_press;                 /* NULL: kayıtlı fonksiyon yok 
 
 static void button_register(button_cb_t cb) { s_on_press = cb; }
 
-static void button_simulate_press(void)        /* gerçekte EXTI ISR'ı çağırır (Bölüm 18) */
+static void button_simulate_press(void)        /* gerçekte EXTI ISR'ı çağırır (Bölüm 16) */
 {
     static uint32_t count;
     count++;

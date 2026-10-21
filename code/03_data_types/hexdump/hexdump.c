@@ -4,7 +4,7 @@
  *
  *   0000: 78 56 34 12 00 00 80 3f  xV4....?
  *
- * hexdump() bilgisayarda printf ile çalışır; Bölüm 23'te aynı fonksiyonu
+ * hexdump() bilgisayarda printf ile çalışır; Bölüm 21'de aynı fonksiyonu
  * UART üzerinden kartın belleğini dökmek için kullanacağız.
  *
  * Derleme: make        Çalıştırma: ./hexdump
