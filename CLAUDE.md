@@ -9,6 +9,10 @@ Bu repo, ARM Cortex-M4 (STM32F407, STM32F4DISCOVERY kartı) üzerinde register s
 | `chapters/NN_isim.md` | Bölüm kaynakları. Bütün düzenlemeler burada yapılır. |
 | `book.toml` | Bölüm sırası (`[[book.parts]]`) ve karta/araçlara/belgelere bağlı değerler (`[vars.*]`). |
 | `plan/toc_plan.md` | Kitabın içindekiler planı. Yeni bölüme başlamadan önce buna bak; plan değişirse güncelle. |
+| `plan/progress.md` | İlerleme kaydı: hangi bölüm bitti/onaylandı, sıradaki adım. Oturum başında oku, her bölümden sonra güncelle. |
+| `tools/link_chapter.py` | Yeni bölümü `book.toml`'deki var olan bir kısma ekler, önceki bölümlerdeki düz "Bölüm N" referanslarını linke çevirir, önsöz haritasını günceller |
+| `tools/docpage.py` | `sources/text/` içinde regex arayıp PDF sayfa numarasını verir |
+| `tools/contact_sheet.py` | Kontrol PDF'ini 6 sayfalık özet görüntülere çevirir (`build/.cache/chN_sheetK.png`) |
 | `code/NN_isim/` | Bölümün kaynak kodu. `code/drivers/` kitap boyunca büyüyen sürücü kütüphanesi. |
 | `images/<konu>/` | Görseller. Terminal görüntüleri `tools/<konu>_shots.py`, belge alıntıları `tools/<konu>_doc_shots.py` ile üretilir. |
 | `build/` | `python tools/book.py build` çıktısı. Elle düzenlenmez. `build/review/` bölüm bölüm kontrol PDF'leri. |
