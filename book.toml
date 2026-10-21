@@ -22,6 +22,10 @@ chapters = ["01_introduction.md", "02_reading_datasheets.md"]
 title = "Gömülü Sistemler için C"
 chapters = ["03_data_types.md", "04_bitwise_operations.md", "05_keywords.md", "06_pointers.md", "07_structs.md", "08_memory.md", "09_preprocessor.md"]
 
+[[book.parts]]
+title = "Mimari, Derleme ve Açılış"
+chapters = ["10_cortex_m4.md"]
+
 # ---------------------------------------------------------------------------
 
 [vars.board]

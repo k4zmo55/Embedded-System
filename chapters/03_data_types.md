@@ -1059,7 +1059,7 @@ if (~flags == 0xF0) {
 
 <b>S10. Cortex-M4F kullanan bir projede `double` kullanır mısın? Kesme içinde kayan nokta?</b>
 
-<b>İdeal cevap:</b> Cortex-M4F'nin FPU'su sadece tek hassasiyetlidir; `double` işlemleri yazılım kütüphanesiyle, çok daha yavaş yapılır. Zaman kritik kodda `float` kullanır, sabitlere `f` sonekini ekler, `sinf`/`sqrtf` gibi `float` fonksiyonlarını seçer, `-Wdouble-promotion` ile istemeden olan terfileri yakalarım. Kesme içinde FPU kullanmak mümkündür ama istisna girişinde FPU register'larının da stack'e yazılması gerekir (lazy stacking ile gecikme ve stack kullanımı artar; Bölüm 10). Kesin ve deterministik hesap gerekiyorsa veya FPU yoksa sabit noktalı aritmetik kullanırım.
+<b>İdeal cevap:</b> Cortex-M4F'nin FPU'su sadece tek hassasiyetlidir; `double` işlemleri yazılım kütüphanesiyle, çok daha yavaş yapılır. Zaman kritik kodda `float` kullanır, sabitlere `f` sonekini ekler, `sinf`/`sqrtf` gibi `float` fonksiyonlarını seçer, `-Wdouble-promotion` ile istemeden olan terfileri yakalarım. Kesme içinde FPU kullanmak mümkündür ama istisna girişinde FPU register'larının da stack'e yazılması gerekir (lazy stacking ile gecikme ve stack kullanımı artar; [Bölüm 10](10_cortex_m4.md)). Kesin ve deterministik hesap gerekiyorsa veya FPU yoksa sabit noktalı aritmetik kullanırım.
 
 ---
 

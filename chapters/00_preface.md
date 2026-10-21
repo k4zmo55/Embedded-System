@@ -55,7 +55,7 @@ Kitap bu katmanları aşağıdan yukarıya kurar. Her katman bir öncekinin üze
 | | [7. Struct, Union, Bit-field ve Register Haritalama](07_structs.md) | Padding'i hesapla, kendi `stm32f407xx.h` başlığını yaz |
 | | [8. Bellek Yönetimi: Stack, Heap ve Statik Bellek](08_memory.md) | Stack taşmasını ölç, memory pool yaz |
 | | [9. Önişlemci, Makrolar ve Inline Fonksiyonlar](09_preprocessor.md) | Güvenli makrolar, X-macro, GCC öznitelikleri |
-| <b>III — Mimari, Derleme ve Açılış</b> | 10. ARM Cortex-M4 Mimarisi | Register'lar, MSP/PSP, modlar, istisna stack çerçevesi |
+| <b>III — Mimari, Derleme ve Açılış</b> | [10. ARM Cortex-M4 Mimarisi](10_cortex_m4.md) | Register'lar, MSP/PSP, modlar, istisna stack çerçevesi |
 | | 11. Derleme Süreci ve Bellek Haritası | `-E`, `-S`, `-c`, link; ELF, `objcopy`; adres uzayı, bus matrisi, bit-banding |
 | | 12. Linker Script, Startup Kodu ve Reset Akışı | VMA/LMA, map dosyası; reset'ten `main`'e kadar her adımı kendin yaz |
 | <b>IV — Temel Çevre Birimleri</b> | 13. RCC: Saat Ağacı ve Çevre Birimi Saatleri | HSE + PLL ile 168 MHz, Flash bekleme durumları |
@@ -172,7 +172,7 @@ Kitabı baştan sona okumaya vaktin yoksa şu sırayı izle:
 | Süre | Ne çalış? |
 |---|---|
 | 1. hafta | [Bölüm 3](03_data_types.md)–9: gömülü C. Bütün mülakat sorularını kâğıtta çöz. |
-| 2. hafta | Bölüm 10, 12, 15 ve 16: mimari, linker, açılış ve kesmeler. "Reset'ten `main`'e" sorusunu ezbere değil anlayarak anlatabil. |
+| 2. hafta | [Bölüm 10](10_cortex_m4.md), 12, 15 ve 16: mimari, linker, açılış ve kesmeler. "Reset'ten `main`'e" sorusunu ezbere değil anlayarak anlatabil. |
 | 3. hafta | Bölüm 14, 18 ve 21–24: GPIO, zamanlayıcı, UART (ring buffer!), SPI, I2C. Hesap sorularını tekrar et. |
 | 4. hafta | Bölüm 27–31 ve 36: DMA, fault, RTOS ve soru bankası. Canlı kodlama kalıplarını süre tutarak yaz. |
 

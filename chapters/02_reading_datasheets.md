@@ -463,7 +463,7 @@ Reference manual'da NVIC, SysTick ve SCB (System Control Block) register'ların�
 | SysTick zamanlayıcısı | `0xE000 E010` | Bölüm 17 |
 | NVIC (kesme denetleyicisi) | `0xE000 E100` | Bölüm 15 |
 | SCB (sistem kontrol bloğu: VTOR, fault register'ları...) | `0xE000 ED00` | Bölüm 12, 15 ve 28 |
-| MPU, FPU | `0xE000 ED90`, `0xE000 EF30` | Bölüm 10 ve 28 |
+| MPU, FPU | `0xE000 ED90`, `0xE000 EF30` | [Bölüm 10](10_cortex_m4.md) ve 28 |
 
 Bu adresler `0xE000 0000`'dan başlayan <b>Private Peripheral Bus (PPB)</b> bölgesindedir; bu bölge Cortex-M mimarisinin bir parçasıdır (Bölüm 12). Bir NXP veya Nordic yongasında da SysTick `0xE000 E010`'dadır. Arm'ın kendi belgesi olan <i>Cortex-M4 Devices Generic User Guide</i> (DUI 0553) aynı içeriği verir; {{docs.pm}} buna STM32'ye özgü ayrıntıları ekler (ör. STM32F4'te kesme önceliği için 4 bit kullanıldığı).
 
