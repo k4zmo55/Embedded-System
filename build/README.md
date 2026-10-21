@@ -1,0 +1,13 @@
+# Embedded System
+
+**ARM Cortex-M4 ve STM32F407 ile Register Seviyesinde Gömülü Yazılım**
+
+> Otomatik üretildi: `python tools/book.py build`. Tek parça kitap: [Embedded_System.md](Embedded_System.md) · [Embedded_System.pdf](Embedded_System.pdf)
+
+## İçindekiler
+
+- [Önsöz](00_preface.md)
+
+**Kısım I — Başlarken**
+
+- [Bölüm 1 — Gömülü Sistemlere Giriş ve Geliştirme Ortamı](01_introduction.md)

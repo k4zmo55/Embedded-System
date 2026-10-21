@@ -1,0 +1,12 @@
+build/.cache/
+build/.stamp
+build/review/
+__pycache__/
+sources/
+.~lock.*#
+code/**/build/
+*.elf
+*.bin
+*.hex
+*.map
+*.o
