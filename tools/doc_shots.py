@@ -41,6 +41,8 @@ DOCS = {
     "an2606": ("an2606_bootloader.pdf", "AN2606 Rev 70 (STM32 system memory boot mode)"),
     "an4488": ("an4488_hw_dev.pdf", "AN4488 Rev 7 (Getting started with STM32F4 hardware)"),
     "lis3dsh": ("lis3dsh.pdf", "LIS3DSH Datasheet DocID022405 Rev 3"),
+    "n1570": ("n1570_c11.pdf", "ISO/IEC 9899:201x (C11) taslağı N1570"),
+    "aapcs32": ("aapcs32.pdf", "Arm IHI 0042 AAPCS32 (Procedure Call Standard for the Arm Architecture), 2024Q3"),
 }
 
 RED = (215, 30, 40)

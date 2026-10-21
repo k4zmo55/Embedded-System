@@ -22,6 +22,12 @@ Bu repo, ARM Cortex-M4 (STM32F407, STM32F4DISCOVERY kartı) üzerinde register s
 - Yeni bölüm: `chapters/NN_ingilizce_isim.md` (dosya adı İngilizce, snake_case), `book.toml`'e ekle, araya girdiyse `python tools/book.py renumber`. Önsözdeki <b>Kitabın Haritası</b> tablosunu güncelle.
 - Bitiş ölçütü: `python tools/book.py build` → `Kitap: N bölüm, sorun yok.`
 
+## Ortam notları (Windows)
+
+- Git Bash heredoc'ları (`python - <<'EOF'`) kaçış dizilerini (`\n`, `\r`, `\t`, `\a`) bozuyor. Dosya değiştiren Python betiklerini Write aracıyla scratchpad'e yazıp oradan çalıştır, ya da Edit aracını kullan.
+- `make` = `mingw32-make`; make'in hazır `CC=cc` değeri yüzünden Makefile'larda `CC ?= gcc` değil `CC = gcc` yaz. `/dev/null` yok: sadece uyarı görmek için `-fsyntax-only`.
+- Host'ta (Windows gcc) `long` 4 byte'tır, Ubuntu x86-64'te 8. Platforma bağlı çıktıyı terminal görüntüsüne koyma; ARM'a ait bilgiyi `arm-none-eabi-gcc -dM -E` veya `objdump` ile göster.
+
 ## Kod kuralları
 
 - Hedef: STM32F407VGT6, HAL ve CubeMX yok. Register erişimi önce elle adresle (ilk bölümler), [Bölüm 7]'den sonra kendi `code/drivers/stm32f407xx.h` başlığımızla.

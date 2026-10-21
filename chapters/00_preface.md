@@ -48,7 +48,7 @@ Kitap bu katmanları aşağıdan yukarıya kurar. Her katman bir öncekinin üze
 |---|---|---|
 | <b>I — Başlarken</b> | [1. Gömülü Sistemlere Giriş ve Geliştirme Ortamı](01_introduction.md) | Kartı tanı, araçları kur, HAL'siz ilk programını yükle |
 | | [2. Datasheet ve Reference Manual Okumak](02_reading_datasheets.md) | Datasheet, reference manual, errata ve şematikte aradığını bul |
-| <b>II — Gömülü Sistemler için C</b> | 3. Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim | İkilik/onaltılık sistem, `stdint.h`, taşma, endianness |
+| <b>II — Gömülü Sistemler için C</b> | [3. Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](03_data_types.md) | İkilik/onaltılık sistem, `stdint.h`, taşma, endianness |
 | | 4. Bit Düzeyinde İşlemler | SET, CLEAR, TOGGLE, CHECK; register alanlarını güvenle değiştir |
 | | 5. `volatile`, `const`, `static`, `extern` | Değişkenlerin bellekte nerede yaşadığını ve derleyicinin onlara ne yaptığını gör |
 | | 6. İşaretçiler ve Fonksiyon İşaretçileri | Adreslerle çalış, callback ve atlama tabloları yaz |
@@ -173,7 +173,7 @@ Kitabı baştan sona okumaya vaktin yoksa şu sırayı izle:
 
 | Süre | Ne çalış? |
 |---|---|
-| 1. hafta | Bölüm 3–9: gömülü C. Bütün mülakat sorularını kâğıtta çöz. |
+| 1. hafta | [Bölüm 3](03_data_types.md)–9: gömülü C. Bütün mülakat sorularını kâğıtta çöz. |
 | 2. hafta | Bölüm 10, 13, 14, 17: mimari, linker, açılış ve kesmeler. "Reset'ten `main`'e" sorusunu ezbere değil anlayarak anlatabil. |
 | 3. hafta | Bölüm 16, 20, 23–26: GPIO, zamanlayıcı, UART (ring buffer!), SPI, I2C. Hesap sorularını tekrar et. |
 | 4. hafta | Bölüm 29–33 ve 38: DMA, fault, RTOS ve soru bankası. Canlı kodlama kalıplarını süre tutarak yaz. |

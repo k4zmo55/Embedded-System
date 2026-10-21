@@ -920,4 +920,4 @@ INT_FLAGS = (1u << 5);   /* sadece bit 5'e 1 yazılır; 0 yazılan bitler etkile
 
 ---
 
-[← Bölüm 1: Gömülü Sistemlere Giriş ve Geliştirme Ortamı](01_introduction.md) · [İçindekiler](README.md)
+[← Bölüm 1: Gömülü Sistemlere Giriş ve Geliştirme Ortamı](01_introduction.md) · [İçindekiler](README.md) · [Bölüm 3: Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim →](03_data_types.md)

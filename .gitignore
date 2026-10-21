@@ -10,3 +10,13 @@ code/**/build/
 *.hex
 *.map
 *.o
+*.exe
+*.lst
+code/03_data_types/promotions
+code/03_data_types/endian
+code/03_data_types/sensor
+code/03_data_types/stdint_demo
+code/03_data_types/ub_mul
+code/03_data_types/ub_mul-san
+code/03_data_types/overflow-O0
+code/03_data_types/overflow-O2

@@ -12,3 +12,7 @@
 
 - [Bölüm 1 — Gömülü Sistemlere Giriş ve Geliştirme Ortamı](01_introduction.md)
 - [Bölüm 2 — Datasheet ve Reference Manual Okumak](02_reading_datasheets.md)
+
+**Kısım II — Gömülü Sistemler için C**
+
+- [Bölüm 3 — Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](03_data_types.md)

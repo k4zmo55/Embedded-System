@@ -537,7 +537,7 @@ Tek satırlık C kodu üç adımlı bir işlemdir: register'ı <b>oku</b> (`ldr`
 | Programdaki yer | Konu | Bölüm |
 |---|---|---|
 | Adresleri ve bit numaralarını bulmak | Datasheet ve reference manual okumak | [2](02_reading_datasheets.md) |
-| `uint32_t`, `0x40023830u` | Veri tipleri, onaltılık sayılar | 3 |
+| `uint32_t`, `0x40023830u` | Veri tipleri, onaltılık sayılar | [3](03_data_types.md) |
 | <code>&#124;=</code>, `&= ~`, `^=`, `<<` | Bit işlemleri | 4 |
 | `volatile` | Derleyici optimizasyonu ve donanım register'ları | 5 |
 | `*(volatile uint32_t *)0x...` | İşaretçiyle adrese erişim | 6 |
