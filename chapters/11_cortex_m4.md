@@ -88,7 +88,7 @@ PSR üç register'ın birleşimidir; her biri farklı bitleri kullanır, bu yüz
 | FAULTMASK | 0 | NMI dışında bütün istisnalar engellenir (HardFault dahil) | `cpsid f` / `cpsie f` |
 | BASEPRI | 7:4 | Önceliği bu değer veya daha düşük (sayı olarak büyük veya eşit) istisnalar engellenir; 0 = maske yok | `msr basepri, rN` |
 
-[Lab 5.4](06_keywords.md#613-uygulamalı-lab-ve-kodlama-soruları)'te kullandığın kritik bölge PRIMASK'tır. BASEPRI daha incelikli bir araçtır: Sadece belli bir öncelikten düşük kesmeleri kapatır, acil kesmeler (motor koruması, iletişim zaman aşımı) çalışmaya devam eder. FreeRTOS'un kritik bölgeleri Cortex-M3/M4'te BASEPRI ile yapılır ([Lab 10.4](#1114-uygulamalı-lab-ve-kodlama-soruları), Bölüm 32).
+Kritik bölgelerde (Bölüm 16) en sık kullanılan maske PRIMASK'tır. BASEPRI daha incelikli bir araçtır: Sadece belli bir öncelikten düşük kesmeleri kapatır, acil kesmeler (motor koruması, iletişim zaman aşımı) çalışmaya devam eder. FreeRTOS'un kritik bölgeleri Cortex-M3/M4'te BASEPRI ile yapılır ([Lab 10.4](#1114-uygulamalı-lab-ve-kodlama-soruları), Bölüm 32).
 
 ### CONTROL
 
@@ -679,7 +679,7 @@ static inline void crit_exit(uint32_t old)
 
 ![basepri.lst: mrs ile eski BASEPRI saklanıyor, 0x50 BASEPRI_MAX'a yazılıyor, işlemden sonra eski değer geri yükleniyor](../images/cortex/12_lab_basepri.png)
 
-STM32F4'te öncelik alanı 4 bittir ve bit 7:4'te durur; öncelik 5 → `5 << 4` = `0x50`. `BASEPRI_MAX`'a yazmak sadece maskeyi <b>sıkılaştırır</b>: mevcut BASEPRI zaten daha sıkıysa (ör. 0x30) dokunmaz. Böylece iç içe çağrılarda iç bölge dış bölgenin maskesini gevşetmez. Eski değeri saklayıp geri yüklemek, PRIMASK'taki "sakla-geri yükle" kuralının aynısıdır ([Lab 5.4](06_keywords.md#613-uygulamalı-lab-ve-kodlama-soruları)). Dikkat: BASEPRI'nin maskelediği bir kesme işleyicisi, bu kritik bölgeyle korunan veriye dokunabilir; korumayı sadece maskelenen kesmelere karşı sağlar.
+STM32F4'te öncelik alanı 4 bittir ve bit 7:4'te durur; öncelik 5 → `5 << 4` = `0x50`. `BASEPRI_MAX`'a yazmak sadece maskeyi <b>sıkılaştırır</b>: mevcut BASEPRI zaten daha sıkıysa (ör. 0x30) dokunmaz. Böylece iç içe çağrılarda iç bölge dış bölgenin maskesini gevşetmez. Eski değeri saklayıp geri yüklemek, PRIMASK'taki "sakla-geri yükle" kuralının aynısıdır (Bölüm 16). Dikkat: BASEPRI'nin maskelediği bir kesme işleyicisi, bu kritik bölgeyle korunan veriye dokunabilir; korumayı sadece maskelenen kesmelere karşı sağlar.
 
 <b>Lab 10.5 — Hata avı.</b> Bir öğrenci PSP'ye geçişi şöyle yazmış; program bazen çalışıyor, bazen `task()` yanlış değerlerle çalışıyor. Neden?
 

@@ -757,7 +757,7 @@ Tek bir isim (`name`) üç farklı yerde üç farklı rolde kullanılıyor: `off
 
 <b>S9. `volatile` bir register'ı okuyan bir makroyu iki kez kullanmak sorun olur mu? `#define STATUS (*(volatile uint32_t *)0x40004400)` için `if (STATUS & TXE && STATUS & TC)`?</b>
 
-<b>İdeal cevap:</b> Evet: makro her kullanımda yeni bir `volatile` okuma demektir; iki okuma arasında register değişebilir ve koşul, aynı anda var olmamış bir duruma göre değerlendirilir. Ayrıca bazı durum register'larında okuma bir bayrağı temizler (USART'ta `SR` okunduktan sonra `DR` okunursa bazı hata bayrakları temizlenir); gereksiz okumalar yan etki yaratır. Doğrusu bir kez okuyup yerel değişkenle çalışmak: `uint32_t sr = STATUS; if ((sr & TXE) && (sr & TC))`. Bu, [Lab 5.3](06_keywords.md#613-uygulamalı-lab-ve-kodlama-soruları)'teki `square()` hatasının register sürümüdür.
+<b>İdeal cevap:</b> Evet: makro her kullanımda yeni bir `volatile` okuma demektir; iki okuma arasında register değişebilir ve koşul, aynı anda var olmamış bir duruma göre değerlendirilir. Ayrıca bazı durum register'larında okuma bir bayrağı temizler (USART'ta `SR` okunduktan sonra `DR` okunursa bazı hata bayrakları temizlenir); gereksiz okumalar yan etki yaratır. Doğrusu bir kez okuyup yerel değişkenle çalışmak: `uint32_t sr = STATUS; if ((sr & TXE) && (sr & TC))`. Bu, [Lab 6.2](06_keywords.md#612-uygulamalı-lab-ve-kodlama-soruları)'teki `square()` hatasının register sürümüdür.
 
 ---
 

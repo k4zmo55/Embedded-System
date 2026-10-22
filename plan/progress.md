@@ -12,7 +12,7 @@ Son güncelleme: 2026-10-22
 | | 3 Datasheet okumak | Onaylandı | 402f66a |
 | II — Gömülü Sistemler için C | 4 Veri tipleri | Sadeleştirildi | f963db0 |
 | | 5 Bit işlemleri | Sadeleştirildi | (bkz. git log) |
-| | 6 `volatile`, `const`, `static`, `extern` | <b>Sadeleştirilecek</b> | 2f3f841 |
+| | 6 `volatile`, `const`, `static`, `extern` | Sadeleştirildi | (bkz. git log) |
 | | 7 İşaretçiler | <b>Sadeleştirilecek</b> | a5d22d5 |
 | | 8 Struct, union, register haritalama | <b>Sadeleştirilecek</b> | 5aa8841 |
 | | 9 Bellek yönetimi | <b>Sadeleştirilecek</b> | 72e7f0f |
@@ -28,7 +28,7 @@ Tam kitap: 11 bölüm + önsöz (`build/Embedded_System.pdf`). Bölüm 2 kontrol
 
 > <b>Kullanıcı talimatı (2026-10-22):</b> Bölüm 5–11'in hepsini onay beklemeden art arda sadeleştir. Her bölümden sonra commit at ve bu tabloyu güncelle. Oturum/token biterse bir sonraki oturumda tablodaki ilk "Sadeleştirilecek" bölümden devam et. Hepsi bitince kullanıcıya PDF listesini ver, sonra Bölüm 12'ye geç.
 >
-> Açık düzeltmeler (ilgili bölüm sadeleştirilirken yapılacak): Bölüm 6:588 "3.3" diyor (artık [4.3](04_data_types.md#43-sarma-wrap-around)); Bölüm 8:72 artık olmayan 4.5 AAPCS hizalama tablosuna atıf yapıyor.
+> Açık düzeltmeler (ilgili bölüm sadeleştirilirken yapılacak): Bölüm 8:72 artık olmayan 4.5 AAPCS hizalama tablosuna atıf yapıyor.
 
 
 1. Kullanıcının Bölüm 2 düzeltmelerini işle.

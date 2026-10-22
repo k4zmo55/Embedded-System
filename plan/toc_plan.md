@@ -157,14 +157,13 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ### Bölüm 6 — `volatile`, `const`, `static`, `extern`: Anahtar Kelimeler ve Bellek
 
-- 6.1 Bir değişken bellekte nerede yaşar? `.text`, `.rodata`, `.data`, `.bss`, stack, heap (Flash ve RAM karşılıkları)
-- 6.2 `volatile`: derleyici optimizasyonu, gerçek `-O2` assembly çıktısıyla `volatile`'lı ve `volatile`'sız karşılaştırma
-- 6.3 `volatile`'ın üç kullanım yeri: donanım register'ı, ISR ile paylaşılan değişken, çoklu görev; `volatile`'ın çözmediği şey (atomiklik)
-- 6.4 `const`: Flash'a yerleşen veri, `const` işaretçi türleri, `const volatile` (salt okunur durum register'ı)
-- 6.5 `static`: dosya kapsamı (iç bağlantı), fonksiyon içinde kalıcı değişken, `static` fonksiyonlar
-- 6.6 `extern` ve bağlantı (linkage): birden fazla kaynak dosyada değişken paylaşmak, header'da tanım yapmamak
-- 6.7 Kapsam (scope), ömür (lifetime) ve bağlantı (linkage) tablosu
-- 6.8 Kısaca: `register`, `restrict`, `inline`, `_Atomic`
+- 6.1 Değişkenin yeri: `nm` ile section'lar (temeller Bölüm 2'de)
+- 6.2 `volatile`: `-O2`'de silinen okuma ve yazmalar, gerçek Cortex-M4 kodu
+- 6.3 `volatile`'ın kullanım yerleri; register makrosunu okumak; atomiklik sağlamaz
+- 6.4 `const`: Flash'a yerleşim, parametrelerde `const`, `const volatile`
+- 6.5 `static`: üç anlam
+- 6.6 `extern`, tanım ve bildirim; "undefined reference", "multiple definition"
+- 6.7 Kapsam, ömür, bağlantı tablosu
 - <b>Mini proje:</b> Butona basılma sayısını ISR'da sayan, ana döngüde gösteren program; önce `volatile`'sız (çalışmaz), sonra `volatile`'lı
 - <b>Mülakat:</b> "`volatile` ne zaman kullanılır?"; "`const volatile` mümkün mü?"; "`static` değişken nerede saklanır?"; `volatile` işaretçi türlerini okumak (`volatile int *p` ile `int * volatile p`)
 
@@ -300,7 +299,7 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 - 16.4 Öncelik: STM32F4'te 4 bit, PRIGROUP, preemption ve subpriority
 - 16.5 Pending ve active durumları; bir kesmenin yaşam döngüsü
 - 16.6 Tail-chaining, late arrival, kesme gecikmesi (latency)
-- 16.7 Kesmeleri maskelemek: PRIMASK, BASEPRI, FAULTMASK; kritik bölge (critical section)
+- 16.7 Kesmeleri maskelemek: PRIMASK, BASEPRI, FAULTMASK; kritik bölge (critical section); 64 bitlik sayacı güvenli okumak (Bölüm 6'dan taşındı)
 - 16.8 İyi ISR yazmak: kısa tut, bayrak temizle, paylaşılan veride atomiklik
 - <b>Mini proje:</b> İki farklı öncelikli kesmeyle iç içe geçme (nesting) deneyi ve GDB ile active bitlerini izlemek
 - <b>Mülakat:</b> "ISR içinde `printf` neden kullanılmaz?"; ISR'dan değer döndürülebilir mi; öncelik tersine dönmesi (priority inversion) kavramına giriş; "Kesme gecikmesini nasıl ölçersin?"
@@ -452,7 +451,7 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 - 28.6 Bellekten çevre birimine: UART TX DMA
 - 28.7 Dairesel mod (circular), yarım/tam transfer kesmeleri, çift tampon (double buffer)
 - 28.8 UART RX DMA + IDLE hattı algılama ile değişken uzunluklu paket alma
-- 28.9 FIFO, burst ve CCM RAM kısıtı
+- 28.9 FIFO, burst ve CCM RAM kısıtı; `volatile`'ın sıralamayı garanti etmemesi ve bellek bariyerleri (`DMB`, `DSB`; Bölüm 6'dan taşındı)
 - <b>Mini proje:</b> DMA ile sürekli ADC örnekleme + UART'a blok halinde aktarma (veri kaydedici)
 - <b>Mülakat:</b> DMA ile cache tutarlılığı (Cortex-M7'ye bakış); "DMA transferi bitmeden tamponu değiştirirsen?"; ping-pong buffer
 
