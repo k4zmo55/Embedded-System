@@ -69,7 +69,7 @@ Sebep <b>hizalama</b>dır (alignment). İşlemci 4 byte'lık bir değeri 4'ün k
 
 ① Üyeler bildirildikleri sırayla, artan adreslere yerleşir; derleyici sırayı değiştiremez. ② Yapının içinde adsız dolgu olabilir, ama <b>başında</b> olamaz: yapının adresi ilk üyesinin adresidir. ③ Yapının <b>sonunda</b> da dolgu olabilir.
 
-Her tipin hizasının ne olduğunu ve yapının hizasının nasıl hesaplanacağını ise platformun çağrı standardı söyler. Cortex-M için bu Arm'ın AAPCS32 belgesidir; temel tiplerin hizaları [4.5](04_data_types.md#45-cnin-tamsayı-tipleri-ve-boyutları)'teki tablodaydı (`uint16_t` 2, `uint32_t` 4, `double` ve `uint64_t` 8). Bileşik tipler için:
+Her tipin hizasının ne olduğunu ve yapının hizasının nasıl hesaplanacağını ise platformun çağrı standardı söyler. Cortex-M için bu Arm'ın AAPCS32 belgesidir; temel tiplerin hizaları [4.5](04_data_types.md#45-tip-boyutları-ve-stdinth)'teki tablodaydı (`uint16_t` 2, `uint32_t` 4, `double` ve `uint64_t` 8). Bileşik tipler için:
 
 ![AAPCS32 5.3.1-5.3.2: bir yapının hizası en çok hizalanan üyesinin hizasıdır; boyutu bu hizanın üyeleri tutmaya yeten en küçük katıdır; birliğin boyutu da en büyük üyeyi tutan en küçük kattır](../images/structs/aapcs_aggregates.png)
 

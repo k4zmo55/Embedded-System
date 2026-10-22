@@ -65,7 +65,7 @@ make basics
 
 ### İşaretçinin boyutu
 
-Bir işaretçi, gösterdiği tip ne olursa olsun bir adres tutar; boyutu da adres genişliğidir. Cortex-M4 32 bitlik bir işlemcidir: `char *`, `uint32_t *`, `double *`, bir yapıya veya fonksiyona işaretçi, hepsi <b>4 byte</b>'tır (`__SIZEOF_POINTER__ = 4`, [4.5](04_data_types.md#45-cnin-tamsayı-tipleri-ve-boyutları)). Bilgisayardaki 64 bitlik programda 8 byte'tır; yukarıdaki çıktıda `sizeof(q) = 8` bu yüzden. Bir işaretçiyi tamsayı olarak saklamak gerekiyorsa `uint32_t` değil `uintptr_t` kullan: her platformda işaretçiye yetecek genişliktedir.
+Bir işaretçi, gösterdiği tip ne olursa olsun bir adres tutar; boyutu da adres genişliğidir. Cortex-M4 32 bitlik bir işlemcidir: `char *`, `uint32_t *`, `double *`, bir yapıya veya fonksiyona işaretçi, hepsi <b>4 byte</b>'tır (`__SIZEOF_POINTER__ = 4`, [4.5](04_data_types.md#45-tip-boyutları-ve-stdinth)). Bilgisayardaki 64 bitlik programda 8 byte'tır; yukarıdaki çıktıda `sizeof(q) = 8` bu yüzden. Bir işaretçiyi tamsayı olarak saklamak gerekiyorsa `uint32_t` değil `uintptr_t` kullan: her platformda işaretçiye yetecek genişliktedir.
 
 > [!NOTE]
 > Terminal görüntülerindeki host programları gerçekten derlenip çalıştırıldı. Görüntüdeki `sizeof(q) = 8` 64 bitlik bilgisayara aittir; aynı kod kartta 4 verir. Kitap boyunca platforma bağlı bir değer görürsen yanında ARM'daki karşılığı da yazılıdır.

@@ -14,7 +14,7 @@
 
 ## 5.1 Bit İşleçleri
 
-C'de bit düzeyinde çalışan altı işleç vardır. Hepsi işlenenlerini önce terfi ettirir ([4.7](04_data_types.md#47-tamsayı-terfisi-ve-olağan-aritmetik-dönüşümler)); bu yüzden register işlerinde <b>her zaman işaretsiz tiplerle</b> çalışılır.
+C'de bit düzeyinde çalışan altı işleç vardır. Hepsi işlenenlerini önce terfi ettirir ([4.6](04_data_types.md#46-tamsayı-terfisi-gizli-dönüşümler)); bu yüzden register işlerinde <b>her zaman işaretsiz tiplerle</b> çalışılır.
 
 | İşleç | Adı | Kural | `a = 0b1100`, `b = 0b1010` |
 |---|---|---|---|
@@ -253,7 +253,7 @@ Kaydırma işleçleri C'nin tanımsız davranış barındıran köşelerinden bi
 
 İki tuzak daha bu kurallardan doğar:
 
-<b>Küçük tipler önce `int`'e terfi eder.</b> `uint8_t b = 0x80;` iken `b << 24` ifadesinde b önce işaretli `int`'e çevrilir; `0x80 << 24` = `0x8000 0000` `int`'e sığmaz ve ② gereği tanımsızdır. Bir byte dizisinden 32 bitlik değer oluştururken bu yüzden önce işaretsiz geniş tipe çeviririz ([4.8](04_data_types.md#48-endianness-byte-sırası)'teki `load_be32`):
+<b>Küçük tipler önce `int`'e terfi eder.</b> `uint8_t b = 0x80;` iken `b << 24` ifadesinde b önce işaretli `int`'e çevrilir; `0x80 << 24` = `0x8000 0000` `int`'e sığmaz ve ② gereği tanımsızdır. Bir byte dizisinden 32 bitlik değer oluştururken bu yüzden önce işaretsiz geniş tipe çeviririz ([4.7](04_data_types.md#47-endianness-byte-sırası)'teki `load_be32`):
 
 ```c
 uint32_t v = (uint32_t)p[0] << 24;   /* doğru */
@@ -417,7 +417,7 @@ uint32_t reverse_bits(uint32_t x)
 }
 ```
 
-GCC bu döngüyü tanımaz; ama Cortex-M3/M4/M7'de bu işi yapan tek bir komut vardır: <b>`RBIT`</b> ([4.8](04_data_types.md#48-endianness-byte-sırası)'teki PM0214 alıntısının son satırı). Kitabın kodu ARM için derlendiğinde inline assembly ile bu komutu kullanır (CMSIS'te `__RBIT()`; inline assembly Bölüm 10'da):
+GCC bu döngüyü tanımaz; ama Cortex-M3/M4/M7'de bu işi yapan tek bir komut vardır: <b>`RBIT`</b> ([4.7](04_data_types.md#47-endianness-byte-sırası)'teki PM0214 alıntısının son satırı). Kitabın kodu ARM için derlendiğinde inline assembly ile bu komutu kullanır (CMSIS'te `__RBIT()`; inline assembly Bölüm 10'da):
 
 ```c
 #if defined(__arm__)

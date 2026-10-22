@@ -130,13 +130,15 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ### Bölüm 4 — Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim
 
-- 4.1 İkilik, onaltılık ve onluk sistemler arasında hızlı dönüşüm; bit, nibble, byte, word (Cortex-M'de word = 32 bit)
-- 4.2 İşaretsiz ve işaretli sayılar, ikiye tümleyen (two's complement), taşma (overflow) ve sarma (wrap-around)
-- 4.3 `int`'in boyutu neden belirsiz? `<stdint.h>` (`uint8_t`, `int32_t`, `uintptr_t`) ve `<stdbool.h>`
-- 4.4 Tamsayı terfisi (integer promotion) ve olağan aritmetik dönüşümler: `uint8_t` işlemlerinde gizli tuzaklar
-- 4.5 İşaretli/işaretsiz karşılaştırma tuzağı (`-1 > 1u`)
-- 4.6 Endianness: little-endian ve big-endian, Cortex-M'de bellek düzeni, ağ/sensör verisinde byte sırası çevirme
-- 4.7 Kayan nokta (`float`) ve donanım FPU; sabit noktalı (fixed-point, Q formatı) aritmetiğe giriş
+- 4.1 C'yi önce bilgisayarda denemek
+- 4.2 Bit, byte, onaltılık; register değerini hane hane okumak
+- 4.3 Sarma: işaretsiz sayılar
+- 4.4 İkiye tümleyen; işaretli taşmanın tanımsız olması
+- 4.5 Tip boyutları (Cortex-M4 ve bilgisayar), `char`'ın işareti, `stdint.h`, `u` soneki
+- 4.6 Tamsayı terfisi ve işaretli/işaretsiz karışımı: yedi tuzak
+- 4.7 Endianness, `load_be32`
+- 4.8 Sensör verisini birleştirmek, işaret genişletme, önce çarp sonra böl
+- 4.9 `float`: tam gösterilemeyen sayılar, FPU sadece `float`
 - <b>Mini proje:</b> Bellek dökümü (hex dump) fonksiyonu ve endianness dedektörü
 - <b>Mülakat:</b> "Sistemin little-endian mı big-endian mı olduğunu bulan kod yaz"; `char`'ın işaretli olup olmadığı; `sizeof` soruları
 
@@ -353,6 +355,7 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 - 21.4 Polling ile tek kanal okuma; potansiyometre
 - 21.5 Dahili sıcaklık sensörü ve VREFINT ile kalibrasyon
 - 21.6 Zamanlayıcı tetiklemeli örnekleme
+- 21.7 Veri hizalaması (RM0090 Figure 48) ve sabit noktalı aritmetik (Q15, Q16.16, doyma); basit dijital filtre (Bölüm 4'ten taşındı)
 - <b>Mini proje:</b> Potansiyometre ile LED parlaklığı (ADC → PWM)
 - <b>Mülakat:</b> Nyquist; ADC hatasının kaynakları; "12 bitlik ADC'de 1 LSB kaç mV?"
 
@@ -391,7 +394,7 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 - 24.4 NSS yönetimi: yazılım (SSM/SSI) ve donanım
 - 24.5 Gönder-al sırası, TXE/RXNE/BSY bayrakları ve doğru kapatma sırası
 - 24.6 Kart üzerindeki ivmeölçerle konuşmak: datasheet'ten okuma/yazma protokolünü çıkarmak, WHO_AM_I ile çip tespiti (kart revizyonuna göre LIS3DSH veya IIS2DLPC)
-- 24.7 İvme verisini okumak ve eğim göstergesi
+- 24.7 İvme verisini okumak: OUT_X_L/H, ikiye tümleyen, hassasiyet (mg/digit) datasheet alıntılarıyla (Bölüm 4'ten taşındı); eğim göstergesi
 - 24.8 Half-duplex (bidirectional) mod
 - <b>Mini proje:</b> Kartı eğdikçe ilgili yöndeki LED'in yandığı "su terazisi"
 - <b>Mülakat:</b> SPI ile I2C karşılaştırması; CPOL/CPHA soruları; "Birden fazla slave nasıl bağlanır? Daisy chain?"

@@ -333,7 +333,7 @@ Bu kurallar mülakatların sevdiği bir konudur ("Bir C fonksiyonu assembly'den 
 
 ## 11.9 FPU ve Tembel Stacking
 
-STM32F407'nin FPU'su (FPv4-SP) tek duyarlıklı (`float`) kayan nokta işlemlerini donanımda yapar: toplama, çarpma, çarpıp toplama (`vfma`), bölme, karekök. `double` işlemleri yine yazılımla yapılır ([4.10](04_data_types.md#410-kayan-nokta-ve-sabit-nokta-sayılar)).
+STM32F407'nin FPU'su (FPv4-SP) tek duyarlıklı (`float`) kayan nokta işlemlerini donanımda yapar: toplama, çarpma, çarpıp toplama (`vfma`), bölme, karekök. `double` işlemleri yine yazılımla yapılır ([4.9](04_data_types.md#49-kayan-nokta-float)).
 
 ### FPU'yu açmak
 
