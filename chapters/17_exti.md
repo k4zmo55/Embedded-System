@@ -319,7 +319,7 @@ Alternatifler:
 | Yöntem | Ne zaman? |
 |---|---|
 | Kesme + ana döngüde debounce (bu bölüm) | Az sayıda buton, düşük güç (işlemci uyuyabilir) |
-| Periyodik zamanlayıcıyla polling (Bölüm 18–19) | Çok sayıda buton, kesmeye gerek yok |
+| Periyodik zamanlayıcıyla polling ([Bölüm 18](18_systick.md)–19) | Çok sayıda buton, kesmeye gerek yok |
 | Donanımda RC filtre + Schmitt trigger | Gürültülü ortam, yazılım yükü istenmiyor |
 
 ---
@@ -438,7 +438,7 @@ int main(void)
 - `s_button_irq` callback (ISR) ile ana döngü arasında paylaşılıyor: `volatile`.
 - `while (!s_button_irq) __WFI();`: `WFI` kesme gelene kadar çekirdeği durdurur. Döngü şart: Başka bir kesme (ileride SysTick) de işlemciyi uyandırabilir; bayrak kurulmadıysa tekrar uyunur.
 - Butonun önceliği 12: kullanıcı arayüzü, milisaniyeler önemsiz ([16.5](16_nvic.md#165-öncelik-kim-kimi-keser)).
-- Zaman tabanı hâlâ kaba bir bekleme döngüsü; Bölüm 18'de SysTick ile değişecek.
+- Zaman tabanı hâlâ kaba bir bekleme döngüsü; [Bölüm 18](18_systick.md)'de SysTick ile değişecek.
 
 ### Test
 

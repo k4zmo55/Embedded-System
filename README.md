@@ -40,6 +40,7 @@ Gömülü yazılıma sıfırdan başlayanlar için adım adım bir rehber: göm�
 - [Bölüm 15 — GPIO Sürücüsü ve Sürücü Tasarımı](build/15_gpio.md)
 - [Bölüm 16 — İstisnalar, Kesmeler ve NVIC](build/16_nvic.md)
 - [Bölüm 17 — EXTI: Harici Kesmeler](build/17_exti.md)
+- [Bölüm 18 — SysTick ile Zaman Tabanı](build/18_systick.md)
 
 ## Bu Repo Nasıl Çalışır?
 

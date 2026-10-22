@@ -542,7 +542,7 @@ __attribute__((aligned(512))) static vector_t s_ram_vectors[VECTOR_COUNT];
 
 ![make vtor_ram.elf: text 664, bss 392; s_ram_vectors 0x20000000 b, vector_table 0x08000000 R](../images/linkstart/07_vtor.png)
 
-`s_ram_vectors` `0x2000 0000`'da: 512'nin katı. SysTick'in kendisi Bölüm 18'in konusu; burada sadece işleyicinin tablodan bulunduğunu görmek için kullanıyoruz. `startup.c`'deki `SysTick_Handler` hâlâ `Default_Handler`; tablo taşınmasaydı LED yanıp sönmez, program sonsuz döngüde takılırdı.
+`s_ram_vectors` `0x2000 0000`'da: 512'nin katı. SysTick'in kendisi [Bölüm 18](18_systick.md)'in konusu; burada sadece işleyicinin tablodan bulunduğunu görmek için kullanıyoruz. `startup.c`'deki `SysTick_Handler` hâlâ `Default_Handler`; tablo taşınmasaydı LED yanıp sönmez, program sonsuz döngüde takılırdı.
 
 <b>Lab 13.3 — Kendi SystemInit'in.</b> Startup'ı değiştirmeden `SystemInit`'in yerine kendi sürümünü koy: FPU'yu açsın ve `main`'e gelmeden mavi LED'i yaksın. `main` bir `float` çarpması yapsın. Linker'ın senin sürümünü seçtiğini `nm` ile doğrula.
 

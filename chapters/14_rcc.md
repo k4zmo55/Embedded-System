@@ -391,7 +391,7 @@ void rcc_mco2_sysclk(uint32_t div)
 
 {{docs.rm}}, MCO kaynağını osilatörler ve PLL açılmadan önce seçmeyi öneriyor: Çalışırken değiştirmek pinde bozuk darbeler (glitch) üretebilir. Ölçüm amaçlı kullanımda bu sorun değil.
 
-Osiloskobun yoksa ikinci yol: zaman ölçmek. Mini projede LED'in yanıp sönme hızıyla bunu kabaca yapacağız; Bölüm 18'de SysTick ile kesin olarak yapacağız.
+Osiloskobun yoksa ikinci yol: zaman ölçmek. Mini projede LED'in yanıp sönme hızıyla bunu kabaca yapacağız; [Bölüm 18](18_systick.md)'de SysTick ile kesin olarak yapacağız.
 
 ---
 

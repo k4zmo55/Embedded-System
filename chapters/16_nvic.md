@@ -57,7 +57,7 @@ Tablonun devamında SysTick (istisna 15, IRQ −1) ve çevre birimi kesmeleri (I
 | NMI | Kapatılamayan kesme: saat arızası (CSS) | [14.9](14_rcc.md#149-clock-security-system) |
 | HardFault, MemManage, BusFault, UsageFault | Hatalı bellek erişimi, geçersiz komut, sıfıra bölme | Bölüm 29 |
 | SVCall, PendSV | İşletim sistemi çağrısı ve görev değiştirme | Bölüm 31 |
-| SysTick | Çekirdeğin zamanlayıcısı | Bölüm 18 |
+| SysTick | Çekirdeğin zamanlayıcısı | [Bölüm 18](18_systick.md) |
 | IRQ 0–81 | Çevre birimleri: EXTI, TIM, USART, DMA... | [Bölüm 17](17_exti.md) ve sonrası |
 
 Bu numaralar kodda tek bir enum'da: `IRQn_t` ([`code/drivers/stm32f407xx.h`](../code/drivers/stm32f407xx.h)). 82 satırı elle yazmak yerine [`tools/gen_irqn.py`](../tools/gen_irqn.py) onları startup'taki vektör tablosundan üretiyor; iki liste her zaman aynı sırada kalıyor.

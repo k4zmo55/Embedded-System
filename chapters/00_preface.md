@@ -63,7 +63,7 @@ Kitap bu katmanları aşağıdan yukarıya kurar. Her katman bir öncekinin üze
 | | [15. GPIO Sürücüsü ve Sürücü Tasarımı](15_gpio.md) | Struct tabanlı genel sürücüler (RCC, GPIO), buton ve debounce |
 | | [16. İstisnalar, Kesmeler ve NVIC](16_nvic.md) | Öncelikler, pending/active, kritik bölge |
 | | [17. EXTI: Harici Kesmeler](17_exti.md) | Kesmeyle buton okuma |
-| | 18. SysTick ile Zaman Tabanı | `delay_ms`, `millis`, bloklamayan zamanlama |
+| | [18. SysTick ile Zaman Tabanı](18_systick.md) | `delay_ms`, `millis`, bloklamayan zamanlama |
 | | 19. Zamanlayıcılar (TIM): Sayma ve Periyodik Kesme | PSC/ARR hesabı, periyodik kesme |
 | | 20. PWM Üretimi ve Input Capture | LED parlaklığı, servo, frekans ölçümü |
 | | 21. ADC ile Analog Okuma | Potansiyometre, dahili sıcaklık sensörü |

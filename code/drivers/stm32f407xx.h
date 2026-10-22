@@ -410,6 +410,24 @@ _Static_assert(offsetof(SCB_TypeDef, CPACR) == 0x88u, "SCB CPACR");
 #define NVIC    ((NVIC_TypeDef *)NVIC_BASE)
 #define SCB     ((SCB_TypeDef *)SCB_BASE)
 
+/* SysTick (PM0214 4.5) — Bölüm 18 */
+#define SYSTICK_BASE      0xE000E010u
+
+typedef struct {
+    __IO uint32_t CTRL;        /* 0x00 aç, kesme, saat kaynağı, COUNTFLAG */
+    __IO uint32_t LOAD;        /* 0x04 yeniden yükleme değeri (24 bit) */
+    __IO uint32_t VAL;         /* 0x08 o anki değer; yazmak sıfırlar */
+    __I  uint32_t CALIB;       /* 0x0C kalibrasyon */
+} SysTick_TypeDef;
+
+#define SysTick ((SysTick_TypeDef *)SYSTICK_BASE)
+
+#define SysTick_CTRL_ENABLE_Msk     (1u << 0)
+#define SysTick_CTRL_TICKINT_Msk    (1u << 1)
+#define SysTick_CTRL_CLKSOURCE_Msk  (1u << 2)   /* 1: HCLK, 0: HCLK / 8 */
+#define SysTick_CTRL_COUNTFLAG_Msk  (1u << 16)
+#define SysTick_LOAD_RELOAD_Msk     0x00FFFFFFu
+
 #define SCB_AIRCR_VECTKEY         (0x05FAu << 16)   /* AIRCR'ye her yazmada gerekli anahtar */
 #define SCB_AIRCR_PRIGROUP_Pos    8u
 #define SCB_AIRCR_PRIGROUP_Msk    (0x7u << SCB_AIRCR_PRIGROUP_Pos)

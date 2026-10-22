@@ -28,7 +28,7 @@ chapters = ["11_cortex_m4.md", "12_build_process.md", "13_linker_startup.md"]
 
 [[book.parts]]
 title = "Temel Çevre Birimleri"
-chapters = ["14_rcc.md", "15_gpio.md", "16_nvic.md", "17_exti.md"]
+chapters = ["14_rcc.md", "15_gpio.md", "16_nvic.md", "17_exti.md", "18_systick.md"]
 
 # ---------------------------------------------------------------------------
 

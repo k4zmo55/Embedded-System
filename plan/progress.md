@@ -23,15 +23,16 @@ Son güncelleme: 2026-10-22
 | IV — Temel Çevre Birimleri | 14 RCC: saat ağacı ve çevre birimi saatleri | Onaylandı | bd757af |
 | | 15 GPIO sürücüsü ve sürücü tasarımı | Onaylandı | 348f0ba |
 | | 16 İstisnalar, kesmeler ve NVIC | Onaylandı | 3c10282 |
-| | 17 EXTI: harici kesmeler | <b>Kontrol bekliyor</b> | (bkz. git log) |
-| | 18 SysTick ile zaman tabanı | <b>Sıradaki</b> | — |
+| | 17 EXTI: harici kesmeler | Onaylandı | bf5c8bb |
+| | 18 SysTick ile zaman tabanı | <b>Kontrol bekliyor</b> | (bkz. git log) |
+| | 19 Zamanlayıcılar (TIM) | <b>Sıradaki</b> | — |
 
-Tam kitap: 17 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş bölümlerin kontrol PDF'leri: `build/review/Embedded_System_Bolum_04.pdf` … `_11.pdf`. Bölüm 4–11 toplamı 60 229 kelimeden 29 575'e indi (~%51).
+Tam kitap: 18 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş bölümlerin kontrol PDF'leri: `build/review/Embedded_System_Bolum_04.pdf` … `_11.pdf`. Bölüm 4–11 toplamı 60 229 kelimeden 29 575'e indi (~%51).
 
 ## Sıradaki adımlar
 
-1. Kullanıcının Bölüm 17 düzeltmelerini işle (`build/review/Embedded_System_Bolum_17.pdf`).
-2. Bölüm 18'e (SysTick) başla: "Temel Çevre Birimleri" kısmına ekle. Sürücü: `code/drivers/systick.{h,c}` (struct/enum, `systick_init(&cfg)`, `millis()`, `delay_ms()`), 32 bit ms sayacının taşması ve güvenli zaman karşılaştırması. Bölüm 15 ve 17 mini projelerindeki kaba `delay_ms` döngüsü burada SysTick ile değiştirilir (metinde söz verildi). DWT_CYCCNT ile çevrim ölçümü (Bölüm 16 S5'te anıldı).
+1. Kullanıcının Bölüm 18 düzeltmelerini işle (`build/review/Embedded_System_Bolum_18.pdf`).
+2. Bölüm 19'a (TIM: sayma ve periyodik kesme) başla: "Temel Çevre Birimleri" kısmına ekle. Sürücü `code/drivers/tim.{h,c}` (struct/enum, handle: `tim_t` ile TIMx + IRQ + callback); ×2 kuralı (Bölüm 14.4) PSC/ARR hesabında; PSC/ARR hesabı saf fonksiyon (host testi). SysTick ile fark (18.12 S2) anıldı.
 3. Sonraki bölümleri yazarken `plan/toc_plan.md`'deki "(Bölüm N'den taşındı)" notlarına bak: Bölüm 4–11'den çıkarılan konular orada (ADC 21, SPI 24, UART 23, kritik bölge 16, DMA 28, fault 29, RTOS 31).
 4. GitHub: `github.com/k4zmo55/Embedded_System` deposu henüz yok. Kullanıcı boş depoyu açınca `git push -u origin main`.
 
@@ -53,6 +54,8 @@ Tam kitap: 17 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş
 5. Önsöz haritasını ve `plan/toc_plan.md`'yi elle güncelle; `python tools/book.py build`.
 
 ## Biriken notlar
+
+- Bölüm 18: `code/drivers/systick.{h,c}` (ms arayüzü, tick_hz 1000'i bölmeli, `systick_reload_for` saf), `sched.{h,c}` (zaman parametre, host testli). `stm32f407xx.h`'e SysTick_TypeDef. Görseller: `tools/systick_shots.py`, `tools/systick_doc_shots.py`. SysTick_Handler'ı systick.c tanımlıyor: systick.c'yi bağlayan proje kendi SysTick_Handler'ını yazamaz (on_tick kullanılır).
 
 - Bölüm 17: `code/drivers/exti.{h,c}` (işleyiciler sürücüde, callback + ctx, dispatch), `gpio_port_index()` gpio.h'ye açıldı, `stm32f407xx.h`'e SYSCFG_TypeDef ve EXTI_TypeDef. Görseller: `tools/exti_shots.py`, `tools/exti_doc_shots.py`. EXTI işleyicilerini sürücü tanımladığı için exti.c'yi bağlayan projeler EXTI0..15 işleyicisi yazamaz (Bölüm 16 mini projesi exti.c'yi bağlamıyor).
 

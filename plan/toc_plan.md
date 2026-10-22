@@ -323,13 +323,15 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ### Bölüm 18 — SysTick ile Zaman Tabanı
 
-- 18.1 SysTick zamanlayıcısı: CTRL, LOAD, VAL, CALIB register'ları
-- 18.2 Yeniden yükleme değeri hesabı: 1 ms tick
-- 18.3 Bloklayan `delay_ms()` ve sorunları
-- 18.4 `millis()` ile bloklamayan zamanlama, sayaç taşmasına dayanıklı karşılaştırma
-- 18.5 Basit bir işbirlikçi (cooperative) görev zamanlayıcısı
-- <b>Mini proje:</b> Farklı periyotlarda çalışan üç görevli süper döngü
-- <b>Mülakat:</b> "`if (now - start >= timeout)` neden taşmaya dayanıklıdır?"; SysTick ile genel amaçlı timer farkı
+- 18.1 SysTick zamanlayıcısı (PM0214 4.5 alıntısı; CTRL Bölüm 6'dan), saat kaynağı HCLK veya HCLK/8
+- 18.2 RELOAD hesabı, 24 bit sınırı, başlatma sırası (PM0214 4.5.5 alıntısı), RELOAD tablosu (host)
+- 18.3 SysTick sürücüsü: `systick_config_t` (tick_hz 1000'i bölmeli), `systick_reload_for`, `on_tick`; objdump
+- 18.4 Bloklayan `systick_delay_ms` (bir tick fazla, WFI), ISR'da çağırma tuzağı
+- 18.5 Bloklamayan zamanlama, 49,7 günlük taşma (host testi), Windows 95 örneği
+- 18.6 Basit bir görev zamanlayıcısı (`code/drivers/sched.{h,c}`): `next += period`, aşırı yükte atlama; host testi
+- <b>Mini proje:</b> üç görevli süper döngü (led 250 ms, button 10 ms, status 1000 ms), WFI
+- <b>Lab:</b> RELOAD tablosu, taşma testi, zamanlayıcı testi (hepsi host), Bölüm 17 projesini SysTick'e geçirmek
+- <b>Mülakat:</b> taşmaya dayanıklı karşılaştırma; SysTick vs TIM; ISR'da delay; süper döngü vs RTOS; next += period; düşük güç ve tick
 
 ### Bölüm 19 — Zamanlayıcılar (TIM): Sayma ve Periyodik Kesme
 

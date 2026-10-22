@@ -548,7 +548,7 @@ typedef enum {
 } led_mode_t;
 ```
 
-Ana döngü her 1 ms'de bir döner: butonu debounce'tan geçirir, 250 ms'de bir animasyonu bir adım ilerletir. Zaman tabanı şimdilik kaba bir bekleme döngüsü; Bölüm 18'de SysTick ile kesinleşecek.
+Ana döngü her 1 ms'de bir döner: butonu debounce'tan geçirir, 250 ms'de bir animasyonu bir adım ilerletir. Zaman tabanı şimdilik kaba bir bekleme döngüsü; [Bölüm 18](18_systick.md)'de SysTick ile kesinleşecek.
 
 ### Kod
 

@@ -117,7 +117,7 @@ uint8_t  c = 255;  c++;        /* c = 0           */
 uint32_t t = 0u - 1u;          /* t = 0xFFFFFFFF  */
 ```
 
-Gömülü sistemde sarma her yerdedir: 16 bitlik bir zamanlayıcı sayacı 65 535'ten 0'a döner; 32 bitlik milisaniye sayacı yaklaşık 49,7 günde bir başa döner. Bölüm 18'de `now - start >= timeout` karşılaştırmasının, sayaç sarsa bile tam bu sayede doğru çalıştığını göreceksin.
+Gömülü sistemde sarma her yerdedir: 16 bitlik bir zamanlayıcı sayacı 65 535'ten 0'a döner; 32 bitlik milisaniye sayacı yaklaşık 49,7 günde bir başa döner. [Bölüm 18](18_systick.md)'de `now - start >= timeout` karşılaştırmasının, sayaç sarsa bile tam bu sayede doğru çalıştığını göreceksin.
 
 > [!WARNING]
 > İşaretsiz çıkarma <b>asla negatif olmaz</b>: 5 − 10 sonucu −5 değil 4 294 967 291'dir. `if (now - start < 0)` koşulu her zaman yanlıştır.
