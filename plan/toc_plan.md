@@ -194,13 +194,13 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ### Bölüm 9 — Bellek Yönetimi: Stack, Heap ve Statik Bellek
 
-- 9.1 Bir programın bellek düzeni ve Cortex-M'deki karşılığı
-- 9.2 Stack: fonksiyon çağrısı, stack frame, yerel değişkenler, özyineleme (recursion) maliyeti
-- 9.3 Stack taşması (stack overflow): belirtileri, stack boyutunu ölçmek (stack painting / watermark)
-- 9.4 Heap: `malloc`/`free` nasıl çalışır, parçalanma (fragmentation), bellek sızıntısı (memory leak)
-- 9.5 Gömülü sistemde neden dinamik bellekten kaçınılır? (MISRA C, güvenlik kritik standartlar)
-- 9.6 Alternatifler: statik ayırma, sabit boyutlu blok havuzu (memory pool), arena ayırıcı
-- 9.7 "Segmentation fault" MCU'da neye karşılık gelir? Geçersiz adres, HardFault ve MPU
+- 9.1 RAM'in paylaşımı: SRAM ve CCM, heap ve stack alanları
+- 9.2 Stack çerçevesi, `-fstack-usage`, özyinelemenin ve kesmelerin bedeli
+- 9.3 Stack taşması: belirtiler, `-Wstack-usage`, stack boyama
+- 9.4 Heap: `_sbrk`, parçalanma, sızıntı
+- 9.5 Gömülüde neden dinamik bellekten kaçınılır?
+- 9.6 Alternatifler: statik ayırma, blok havuzu, arena
+- 9.7 MCU'da "segmentation fault"
 - <b>Mini proje:</b> Sabit boyutlu blok havuzu (memory pool) ayırıcısı ve birim testleri
 - <b>Mülakat:</b> Stack ve heap farkı; "Bir fonksiyondan yerel dizinin adresini döndürmek"; canlı kodlama: basit `malloc`/`free` ya da memory pool
 

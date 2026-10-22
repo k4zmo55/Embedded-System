@@ -15,7 +15,7 @@ Son güncelleme: 2026-10-22
 | | 6 `volatile`, `const`, `static`, `extern` | Sadeleştirildi | (bkz. git log) |
 | | 7 İşaretçiler | Sadeleştirildi | (bkz. git log) |
 | | 8 Struct, union, register haritalama | Sadeleştirildi | (bkz. git log) |
-| | 9 Bellek yönetimi | <b>Sadeleştirilecek</b> | 72e7f0f |
+| | 9 Bellek yönetimi | Sadeleştirildi | (bkz. git log) |
 | | 10 Önişlemci ve makrolar | <b>Sadeleştirilecek</b> | 11f874d |
 | III — Mimari, Derleme ve Açılış | 11 ARM Cortex-M4 mimarisi | <b>Sadeleştirilecek</b> | b29505f |
 | | 12 Derleme süreci ve bellek haritası | Bekliyor | — |
@@ -28,7 +28,7 @@ Tam kitap: 11 bölüm + önsöz (`build/Embedded_System.pdf`). Bölüm 2 kontrol
 
 > <b>Kullanıcı talimatı (2026-10-22):</b> Bölüm 5–11'in hepsini onay beklemeden art arda sadeleştir. Her bölümden sonra commit at ve bu tabloyu güncelle. Oturum/token biterse bir sonraki oturumda tablodaki ilk "Sadeleştirilecek" bölümden devam et. Hepsi bitince kullanıcıya PDF listesini ver, sonra Bölüm 12'ye geç.
 >
-> Açık düzeltmeler (ilgili bölüm sadeleştirilirken yapılacak): 
+> Taşınan konular `plan/toc_plan.md`'de "(Bölüm N'den taşındı)" notuyla işaretli; o bölümler yazılırken bu notlara bak.
 
 
 1. Kullanıcının Bölüm 2 düzeltmelerini işle.
