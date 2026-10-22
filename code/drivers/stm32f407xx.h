@@ -190,6 +190,10 @@ _Static_assert(offsetof(RCC_TypeDef, PLLI2SCFGR) == 0x84u, "RCC PLLI2SCFGR");
 #define RCC_CFGR_PPRE1_Msk        (0x7u << RCC_CFGR_PPRE1_Pos)
 #define RCC_CFGR_PPRE2_Pos        13u
 #define RCC_CFGR_PPRE2_Msk        (0x7u << RCC_CFGR_PPRE2_Pos)
+#define RCC_CFGR_MCO1_Pos         21u       /* 00: HSI, 01: LSE, 10: HSE, 11: PLL — Bölüm 15 */
+#define RCC_CFGR_MCO1_Msk         (0x3u << RCC_CFGR_MCO1_Pos)
+#define RCC_CFGR_MCO1PRE_Pos      24u       /* 0xx: /1, 100: /2 ... 111: /5 */
+#define RCC_CFGR_MCO1PRE_Msk      (0x7u << RCC_CFGR_MCO1PRE_Pos)
 #define RCC_CFGR_MCO2PRE_Pos      27u       /* 0xx: /1, 100: /2 ... 111: /5 */
 #define RCC_CFGR_MCO2PRE_Msk      (0x7u << RCC_CFGR_MCO2PRE_Pos)
 #define RCC_CFGR_MCO2_Pos         30u       /* 00: SYSCLK, 01: PLLI2S, 10: HSE, 11: PLL */

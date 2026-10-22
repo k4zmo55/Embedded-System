@@ -18,7 +18,9 @@ Bu bölümden itibaren kart projeleri iki ortak klasör kullanır:
 | Klasör | İçinde |
 |---|---|
 | [`code/platform/`](../code/platform/) | [Bölüm 13](13_linker_startup.md)'teki `startup.c`, `linker.ld`, `syscalls.c` |
-| [`code/drivers/`](../code/drivers/) | `stm32f407xx.h` ve sürücüler; bu bölümde `rcc.h`, `rcc.c`, `rcc_calc.c` eklenir |
+| [`code/drivers/`](../code/drivers/) | `stm32f407xx.h` ve sürücüler |
+
+Bu bölümün saat sürücüsü [`code/14_rcc/rcc_v1/`](../code/14_rcc/rcc_v1/)'de: `rcc.h`, `rcc.c`, `rcc_calc.c`. [Bölüm 15](15_gpio.md)'te onu yapılandırma struct'ıyla genelleştirip `code/drivers/`'a taşıyacağız.
 
 ## 14.1 Saat Ağacı
 
@@ -177,7 +179,7 @@ Son parça `RCC_CR`: kaynakları açan ve hazır olduklarını söyleyen registe
 
 "ON" bitini yazmak bir istektir; donanım hazır olunca "RDY" bitini kurar. Kristalin oturması milisaniyeler sürebilir. Bu yüzden her adımda bekleriz.
 
-Altı adımlık sıra ([`code/drivers/rcc.c`](../code/drivers/rcc.c)):
+Altı adımlık sıra ([`code/14_rcc/rcc_v1/rcc.c`](../code/14_rcc/rcc_v1/rcc.c)):
 
 ```text
 1. HSEON = 1        -> HSERDY'yi bekle
@@ -288,7 +290,7 @@ Bu bölümün mini projesi saat değişimini gözle görmek için `rcc_init_168m
 
 ### Şu anki saat kaç?
 
-Bir sürücü (UART, SysTick) çalışırken saat frekansını bilmelidir. Sabit yazmak yerine register'lardan hesaplamak daha güvenlidir: Saat ayarı başarısız olup HSI'da kalınırsa bile doğru değer bulunur. [`rcc_calc.c`](../code/drivers/rcc_calc.c):
+Bir sürücü (UART, SysTick) çalışırken saat frekansını bilmelidir. Sabit yazmak yerine register'lardan hesaplamak daha güvenlidir: Saat ayarı başarısız olup HSI'da kalınırsa bile doğru değer bulunur. [`rcc_calc.c`](../code/14_rcc/rcc_v1/rcc_calc.c):
 
 ```c
 void rcc_clocks_from_regs(uint32_t cfgr, uint32_t pllcfgr, rcc_clocks_t *clk)
@@ -366,7 +368,7 @@ Saatin gerçekten 168 MHz olduğunu nasıl bilirsin? En doğrudan yol, saati bir
 | MCO1 (PA8) | HSI, LSE, HSE, PLL | 1–5 |
 | MCO2 (PC9) | SYSCLK, PLLI2S, HSE, PLL | 1–5 |
 
-Pin en çok 100 MHz verebilir; 168 MHz'i doğrudan veremeyiz. `SYSCLK / 4 = 42 MHz` seçersek osiloskopta 42 MHz görmeliyiz. Ayar `RCC_CFGR`'nin ⑤ numaralı alanlarında; pinin de "alternate function" moduna alınması gerekir (ayrıntılar Bölüm 15):
+Pin en çok 100 MHz verebilir; 168 MHz'i doğrudan veremeyiz. `SYSCLK / 4 = 42 MHz` seçersek osiloskopta 42 MHz görmeliyiz. Ayar `RCC_CFGR`'nin ⑤ numaralı alanlarında; pinin de "alternate function" moduna alınması gerekir (ayrıntılar [Bölüm 15](15_gpio.md)):
 
 ```c
 void rcc_mco2_sysclk(uint32_t div)
@@ -483,14 +485,15 @@ int main(void)
 }
 ```
 
-Makefile iki ortak klasörü kullanıyor:
+Makefile iki ortak klasörü ve bu bölümün sürücüsünü kullanıyor:
 
 ```make
 PLATFORM = ../../platform
 DRIVERS  = ../../drivers
-CFLAGS   = $(CPU) -O2 -g -std=c11 -Wall -Wextra -ffreestanding -ffunction-sections -I$(DRIVERS)
+RCCV1    = ../rcc_v1
+CFLAGS   = $(CPU) -O2 -g -std=c11 -Wall -Wextra -ffreestanding -ffunction-sections -I$(RCCV1) -I$(DRIVERS)
 LDFLAGS  = $(CPU) -nostdlib -T $(PLATFORM)/linker.ld -Wl,--gc-sections
-SRCS     = main.c $(DRIVERS)/rcc.c $(DRIVERS)/rcc_calc.c $(PLATFORM)/startup.c
+SRCS     = main.c $(RCCV1)/rcc.c $(RCCV1)/rcc_calc.c $(PLATFORM)/startup.c
 ```
 
 ### Test

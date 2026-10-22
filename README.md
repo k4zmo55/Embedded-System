@@ -37,6 +37,7 @@ Gömülü yazılıma sıfırdan başlayanlar için adım adım bir rehber: göm�
 **Kısım IV — Temel Çevre Birimleri**
 
 - [Bölüm 14 — RCC: Saat Ağacı ve Çevre Birimi Saatleri](build/14_rcc.md)
+- [Bölüm 15 — GPIO Sürücüsü ve Sürücü Tasarımı](build/15_gpio.md)
 
 ## Bu Repo Nasıl Çalışır?
 

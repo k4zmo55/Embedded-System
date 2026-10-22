@@ -26,8 +26,9 @@ static int port_index(const GPIO_TypeDef *port)
 gpio_status_t gpio_init(gpio_pin_t p, const gpio_config_t *cfg)
 {
     int idx = port_index(p.port);
-    if (idx < 0 || p.pin > 15u || cfg->mode > GPIO_MODE_ANALOG || cfg->otype > GPIO_OTYPE_OPENDRAIN ||
-        cfg->speed > GPIO_SPEED_VERYHIGH || cfg->pull > GPIO_PULL_DOWN || cfg->af > 15u) {
+    if (idx < 0 || p.pin > 15u || cfg->af > 15u ||
+        cfg->mode > GPIO_MODE_ANALOG || cfg->otype > GPIO_OTYPE_OPENDRAIN ||
+        cfg->speed > GPIO_SPEED_VERYHIGH || cfg->pull > GPIO_PULL_DOWN) {
         return GPIO_ERR_PARAM;
     }
 

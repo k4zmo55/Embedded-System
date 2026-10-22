@@ -279,18 +279,20 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 - <b>Mülakat:</b> "Çevre birimi neden çalışmıyor?"; PLL hesabı; Flash latency; güç ve saat; sonsuz bekleme; ×2 kuralı
 - Kod düzeni: Kısım IV'ten itibaren `code/platform/` (startup, linker, syscalls) + `code/drivers/` (başlık ve sürücüler).
 
-### Bölüm 15 — GPIO Sürücüsü
+### Bölüm 15 — GPIO Sürücüsü ve Sürücü Tasarımı
 
-- 15.1 Bir GPIO pininin iç yapısı (RM0090 I/O port bit yapısı alıntısı)
-- 15.2 Register'lar: MODER, OTYPER, OSPEEDR, PUPDR, IDR, ODR, BSRR, LCKR, AFRL/AFRH
-- 15.3 Push-pull ve open-drain; pull-up/pull-down; hız ayarı ve EMI
-- 15.4 ODR ile BSRR farkı: atomik set/reset
-- 15.5 Alternate function: DS8626 AF tablosundan pin seçmek
-- 15.6 Sürücü tasarımı: `gpio_init()`, `gpio_write()`, `gpio_read()`, `gpio_toggle()` API'si ve yapılandırma struct'ı
-- 15.7 Buton okumak ve yazılımsal debounce
-- 15.8 Elektriksel sınırlar: pin başına akım, LED direnci hesabı, 5 V toleransı
-- <b>Mini proje:</b> Butonla LED modları arasında geçiş yapan durum makinesi
-- <b>Mülakat:</b> Open-drain ne zaman kullanılır (I2C, seviye çevirme); "Bir pini atomik olarak nasıl değiştirirsin?"; debounce algoritması yaz (canlı kodlama)
+- 15.1 GPIO'yu hatırla (Bölüm 3'teki alıntılara link)
+- 15.2 Yapılandırma register'ları (MODER, OTYPER, OSPEEDR, PUPDR alıntısı); push-pull/open-drain, pull-up/down, hız
+- 15.3 Okumak ve yazmak: IDR, ODR, BSRR
+- 15.4 Genel kapsamlı sürücü tasarımı: katmanlar, sekiz kural, designated initializer
+- 15.5 RCC sürücüsünü genelleştirmek: `rcc_config_t`, `rcc_init`, `rcc_config_check`, `rcc_periph_t` + `rcc_enable`
+- 15.6 GPIO sürücüsü: `gpio_pin_t`, `gpio_config_t`, `gpio_init`, inline `gpio_write`/`gpio_read`, `board.h`
+- 15.7 Buton ve debounce (`code/drivers/debounce.c`, host testli)
+- 15.8 Elektriksel sınırlar (Bölüm 3.3'e link), LED direnci
+- <b>Mini proje:</b> butonla LED modları (durum makinesi)
+- <b>Lab:</b> MCO1 pinini gpio_init ile; debounce testi (host); rcc_config_check testi (host)
+- <b>Mülakat:</b> open-drain; atomik pin; debounce (canlı kodlama); config struct vs parametre; donanımsız test; boşta giriş
+- Kural (kullanıcı isteği): bundan sonraki her sürücü aynı tasarımla (config struct + enum + durum kodu + handle) yazılır ve "Sürücü tasarımı" alt başlığıyla anlatılır.
 
 ### Bölüm 16 — İstisnalar, Kesmeler ve NVIC
 

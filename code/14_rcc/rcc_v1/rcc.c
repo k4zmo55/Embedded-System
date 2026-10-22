@@ -1,6 +1,8 @@
 /*
  * rcc.c — Saat sürücüsü (Bölüm 14): HSE + PLL ile 168 MHz.
  *
+ * Bölüm 14'teki sürüm (dondurulmuş). Bölüm 15'te genelleştirilmiş hali: code/drivers/
+ *
  *   HSE 8 MHz --/M=4--> 2 MHz --xN=168--> VCO 336 MHz --/P=2--> SYSCLK 168 MHz
  *                                                      --/Q=7--> 48 MHz (USB, SDIO, RNG)
  *   HCLK  = SYSCLK / 1 = 168 MHz   (en çok 168)

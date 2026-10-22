@@ -845,7 +845,7 @@ Konuşarak yaz: "Önce saati açıyorum, çünkü STM32'de çevre birimleri saat
 - `volatile`'ı unutmak.
 - `1 << 31` gibi işaretli kaydırma (tanımsız davranış; `1u` kullan, [Bölüm 5](05_bitwise_operations.md)).
 
-<b>Ek puan:</b> "ODR yerine BSRR kullanırsam yazma atomik olur, kesme araya girse bile başka pinleri bozmam" demek (Bölüm 15).
+<b>Ek puan:</b> "ODR yerine BSRR kullanırsam yazma atomik olur, kesme araya girse bile başka pinleri bozmam" demek ([Bölüm 15](15_gpio.md)).
 
 ---
 

@@ -1,6 +1,8 @@
 /*
  * rcc.h — Saat sürücüsü (Bölüm 14).
  *
+ * Bölüm 14'teki sürüm (dondurulmuş). Bölüm 15'te genelleştirilmiş hali: code/drivers/
+ *
  *   rcc_init_168mhz()       HSE 8 MHz + PLL ile SYSCLK = HCLK = 168 MHz,
  *                           PCLK1 = 42 MHz, PCLK2 = 84 MHz, USB için 48 MHz
  *   rcc_get_clocks()        register'lardan o anki saatleri hesaplar

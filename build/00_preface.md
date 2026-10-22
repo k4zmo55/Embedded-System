@@ -61,7 +61,7 @@ Kitap bu katmanları aşağıdan yukarıya kurar. Her katman bir öncekinin üze
 | | [12. Derleme Süreci ve Bellek Haritası](12_build_process.md) | `-E`, `-S`, `-c`, link; ELF, `objcopy`, GCC bayrakları; adres uzayı, bus matrisi |
 | | [13. Linker Script ve Startup: İleri Konular](13_linker_startup.md) | Map dosyası, CCM ve `.noinit`, bütün kesmeleriyle vektör tablosu, C kütüphanesi |
 | <b>IV — Temel Çevre Birimleri</b> | [14. RCC: Saat Ağacı ve Çevre Birimi Saatleri](14_rcc.md) | HSE + PLL ile 168 MHz, Flash bekleme durumları |
-| | 15. GPIO Sürücüsü | İlk sürücü API'n, buton ve debounce |
+| | [15. GPIO Sürücüsü ve Sürücü Tasarımı](15_gpio.md) | Struct tabanlı genel sürücüler (RCC, GPIO), buton ve debounce |
 | | 16. İstisnalar, Kesmeler ve NVIC | Öncelikler, pending/active, kritik bölge |
 | | 17. EXTI: Harici Kesmeler | Kesmeyle buton okuma |
 | | 18. SysTick ile Zaman Tabanı | `delay_ms`, `millis`, bloklamayan zamanlama |
@@ -174,7 +174,7 @@ Kitabı baştan sona okumaya vaktin yoksa şu sırayı izle:
 |---|---|
 | 1. hafta | [Bölüm 4](04_data_types.md)–10: gömülü C. Bütün mülakat sorularını kâğıtta çöz. |
 | 2. hafta | [Bölüm 2](02_build_system.md), 11, 13, 16 ve 17: proje dosyaları, mimari, açılış ve kesmeler. "Reset'ten `main`'e" sorusunu ezbere değil anlayarak anlatabil. |
-| 3. hafta | Bölüm 15, 19 ve 22–25: GPIO, zamanlayıcı, UART (ring buffer!), SPI, I2C. Hesap sorularını tekrar et. |
+| 3. hafta | [Bölüm 15](15_gpio.md), 19 ve 22–25: GPIO, zamanlayıcı, UART (ring buffer!), SPI, I2C. Hesap sorularını tekrar et. |
 | 4. hafta | Bölüm 28–33 ve 36: DMA, fault, RTOS ve soru bankası. Canlı kodlama kalıplarını süre tutarak yaz. |
 
 ### Konulara göre mülakat yol haritası

@@ -1,6 +1,8 @@
 /*
  * rcc_calc.c — Register değerlerinden saat frekanslarını hesaplar (Bölüm 14).
  *
+ * Bölüm 14'teki sürüm (dondurulmuş). Bölüm 15'te genelleştirilmiş hali: code/drivers/
+ *
  * Donanıma dokunmaz: aynı kod kartta rcc_get_clocks() içinde, host'ta da birim
  * testinde (code/14_rcc/lab/clock_test.c) çalışır.
  */

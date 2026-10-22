@@ -54,7 +54,7 @@ render("01_pll_search.png", TITLE, lines)
 
 # 2) Saat hesabının birim testi
 lines = [host("make clock_test", P),
-         t("gcc -O2 -std=c11 -Wall -Wextra -I../../drivers clock_test.c ../../drivers/rcc_calc.c -o clock_test", DIM),
+         t("gcc -O2 -std=c11 -Wall -Wextra -I../rcc_v1 -I../../drivers clock_test.c ../rcc_v1/rcc_calc.c -o clock_test", DIM),
          host("./clock_test", P)]
 for ln in run([str(LB / "clock_test")], LB):
     lines.append(t(ln, GREEN if ln.endswith(("OK", "geçti.")) else FG))
@@ -64,7 +64,7 @@ render("02_clock_test.png", TITLE, lines)
 MI = WORK / "mini"
 P2 = f"{BASE}/mini"
 out = run([MAKE], MI)
-lines = [host("make", P2), t("arm-none-eabi-gcc ... main.c ../../drivers/rcc.c ../../drivers/rcc_calc.c "
+lines = [host("make", P2), t("arm-none-eabi-gcc ... main.c ../rcc_v1/rcc.c ../rcc_v1/rcc_calc.c "
                              "../../platform/startup.c -o rcc_demo.elf", DIM)]
 for ln in out:
     if ln.startswith("arm-none-eabi-"):
