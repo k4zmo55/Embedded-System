@@ -8,37 +8,27 @@ Son güncelleme: 2026-10-22
 |---|---|---|---|
 | — | Önsöz | Onaylandı (harita 2026-10-22'de yeni sıraya göre güncellendi) | 533200e |
 | I — Başlarken | 1 Giriş ve geliştirme ortamı | Onaylandı (1.9 tablosu ve Bölüm 2'ye bağlantılar güncellendi) | 533200e |
-| | 2 Proje dosyaları: make, CMake, linker, startup | <b>Kontrol bekliyor</b> (yeni) | (bu commit) |
+| | 2 Proje dosyaları: make, CMake, linker, startup | Onaylandı | d4fffac |
 | | 3 Datasheet okumak | Onaylandı | 402f66a |
-| II — Gömülü Sistemler için C | 4 Veri tipleri | Sadeleştirildi | f963db0 |
-| | 5 Bit işlemleri | Sadeleştirildi | (bkz. git log) |
-| | 6 `volatile`, `const`, `static`, `extern` | Sadeleştirildi | (bkz. git log) |
-| | 7 İşaretçiler | Sadeleştirildi | (bkz. git log) |
-| | 8 Struct, union, register haritalama | Sadeleştirildi | (bkz. git log) |
-| | 9 Bellek yönetimi | Sadeleştirildi | (bkz. git log) |
-| | 10 Önişlemci ve makrolar | Sadeleştirildi | (bkz. git log) |
-| III — Mimari, Derleme ve Açılış | 11 ARM Cortex-M4 mimarisi | Sadeleştirildi | (bkz. git log) |
-| | 12 Derleme süreci ve bellek haritası | Bekliyor | — |
+| II — Gömülü Sistemler için C | 4 Veri tipleri | Sadeleştirildi, <b>kontrol bekliyor</b> | f963db0 |
+| | 5 Bit işlemleri | Sadeleştirildi, <b>kontrol bekliyor</b> | (bkz. git log) |
+| | 6 `volatile`, `const`, `static`, `extern` | Sadeleştirildi, <b>kontrol bekliyor</b> | (bkz. git log) |
+| | 7 İşaretçiler | Sadeleştirildi, <b>kontrol bekliyor</b> | (bkz. git log) |
+| | 8 Struct, union, register haritalama | Sadeleştirildi, <b>kontrol bekliyor</b> | (bkz. git log) |
+| | 9 Bellek yönetimi | Sadeleştirildi, <b>kontrol bekliyor</b> | (bkz. git log) |
+| | 10 Önişlemci ve makrolar | Sadeleştirildi, <b>kontrol bekliyor</b> | (bkz. git log) |
+| III — Mimari, Derleme ve Açılış | 11 ARM Cortex-M4 mimarisi | Sadeleştirildi, <b>kontrol bekliyor</b> | (bkz. git log) |
+| | 12 Derleme süreci ve bellek haritası | <b>Sıradaki</b> | — |
 | | 13 Linker script ve startup: ileri konular | Bekliyor | — |
 | IV — Temel Çevre Birimleri | 14 RCC (ilk sürücü bölümü) | Bekliyor | — |
 
-Tam kitap: 11 bölüm + önsöz (`build/Embedded_System.pdf`). Bölüm 2 kontrol PDF'i: `build/review/Embedded_System_Bolum_02.pdf`.
+Tam kitap: 11 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş bölümlerin kontrol PDF'leri: `build/review/Embedded_System_Bolum_04.pdf` … `_11.pdf`. Bölüm 4–11 toplamı 60 229 kelimeden 29 575'e indi (~%51).
 
 ## Sıradaki adımlar
 
-> <b>Kullanıcı talimatı (2026-10-22):</b> Bölüm 5–11'in hepsini onay beklemeden art arda sadeleştir. Her bölümden sonra commit at ve bu tabloyu güncelle. Oturum/token biterse bir sonraki oturumda tablodaki ilk "Sadeleştirilecek" bölümden devam et. Hepsi bitince kullanıcıya PDF listesini ver, sonra Bölüm 12'ye geç.
->
-> Taşınan konular `plan/toc_plan.md`'de "(Bölüm N'den taşındı)" notuyla işaretli; o bölümler yazılırken bu notlara bak.
-
-
-1. Kullanıcının Bölüm 2 düzeltmelerini işle.
-2. <b>Sadeleştirme</b> (kullanıcı kararı, 2026-10-22: "Kısalt ve taşı"). Kullanıcı Bölüm 4–11'de kavramlar arasında boğulduğunu söyledi. Her bölümde:
-   - Ana anlatım sadece o an gereken temel kavramları anlatsın; ileri konular ihtiyaç duyulan sonraki bölüme taşınsın veya çıkarılsın. Hedef ~%40 kısalma.
-   - Bölüm 2'nin artık anlattıklarını tekrar etme (section'lar, `.data`/`.bss`, startup, Makefile): kısa hatırlatma + link.
-   - Bölüm sonu yedi kısım kalır ama her biri 3–5 madde; mülakat kısmı en önemli soruları tutar.
-   - Taşınan konuları `plan/toc_plan.md`'de hedef bölüme not et.
-   - Sıra: 4 → 5 → 6, sonra 7–10, sonra 11. Her bölümden sonra `python tools/book.py pdf N` ve kullanıcı onayı.
-3. Sadeleştirme bitince Bölüm 12'ye başla (derleme süreci + GCC bayrakları + bellek haritası). `book.toml`'de Kısım III var; `python tools/link_chapter.py 12 12_... "Mimari, Derleme ve Açılış"`.
+1. Kullanıcının sadeleştirilmiş Bölüm 4–11 için düzeltmelerini işle.
+2. Bölüm 12'ye başla (derleme süreci + GCC bayrakları + bellek haritası + bit-banding). `book.toml`'de Kısım III var; `python tools/link_chapter.py 12 12_... "Mimari, Derleme ve Açılış"`. Yeni bölümler de sade tarzda yazılır: bir kavram ilk kullanıldığı yerde, kullanıldığı kadar; bölüm sonu kısımları 3–6 madde.
+3. Sonraki bölümleri yazarken `plan/toc_plan.md`'deki "(Bölüm N'den taşındı)" notlarına bak: Bölüm 4–11'den çıkarılan konular orada (ADC 21, SPI 24, UART 23, kritik bölge 16, DMA 28, fault 29, RTOS 31).
 4. GitHub: `github.com/k4zmo55/Embedded_System` deposu henüz yok. Kullanıcı boş depoyu açınca `git push -u origin main`.
 
 ## Bölüm başına iş akışı
