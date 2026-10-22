@@ -1,5 +1,5 @@
 /*
- * asm_test.c — Lab 10.3: asm_sum'u C'den çağırmak.
+ * asm_test.c — Bölüm 11 mini proje: asm_sum'u C'den çağırmak.
  *
  *   make asm_test.elf     C ve assembly birlikte derlenip bağlanır
  * Kartta: GDB ile "print g_sum" -> 150 olmalı.

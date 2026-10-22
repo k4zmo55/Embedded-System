@@ -1,5 +1,5 @@
 /*
- * basepri.c — Lab 10.4: BASEPRI ile seçici kritik bölge.
+ * basepri.c — Bölüm 16 (kritik bölge), eski Lab 10.4: BASEPRI ile seçici kritik bölge.
  *
  * PRIMASK bütün kesmeleri kapatır. BASEPRI ise sadece önceliği belli bir değerden
  * düşük (sayı olarak büyük veya eşit) olanları maskeler; acil kesmeler çalışmaya devam eder.

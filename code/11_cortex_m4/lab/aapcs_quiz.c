@@ -1,5 +1,5 @@
 /*
- * aapcs_quiz.c — Lab 10.2: Her argüman hangi register'da veya stack'in neresinde?
+ * aapcs_quiz.c — Lab 11.2: Her argüman hangi register'da veya stack'in neresinde?
  *
  * Önce tahmin et, sonra çağıranın koduna bak:
  *   make aapcs_quiz.lst         (-mfloat-abi=soft)

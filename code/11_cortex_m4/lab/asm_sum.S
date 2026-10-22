@@ -1,5 +1,5 @@
 /*
- * asm_sum.S — Lab 10.3: AAPCS'e uyan, elle yazılmış bir assembly fonksiyonu.
+ * asm_sum.S — Bölüm 11 mini proje: AAPCS'e uyan, elle yazılmış bir assembly fonksiyonu.
  *
  *   int32_t asm_sum(const int32_t *a, uint32_t n);
  *     R0 = a (dizi adresi), R1 = n (eleman sayısı), dönüş R0'da.

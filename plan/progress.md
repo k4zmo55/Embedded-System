@@ -17,7 +17,7 @@ Son güncelleme: 2026-10-22
 | | 8 Struct, union, register haritalama | Sadeleştirildi | (bkz. git log) |
 | | 9 Bellek yönetimi | Sadeleştirildi | (bkz. git log) |
 | | 10 Önişlemci ve makrolar | Sadeleştirildi | (bkz. git log) |
-| III — Mimari, Derleme ve Açılış | 11 ARM Cortex-M4 mimarisi | <b>Sadeleştirilecek</b> | b29505f |
+| III — Mimari, Derleme ve Açılış | 11 ARM Cortex-M4 mimarisi | Sadeleştirildi | (bkz. git log) |
 | | 12 Derleme süreci ve bellek haritası | Bekliyor | — |
 | | 13 Linker script ve startup: ileri konular | Bekliyor | — |
 | IV — Temel Çevre Birimleri | 14 RCC (ilk sürücü bölümü) | Bekliyor | — |

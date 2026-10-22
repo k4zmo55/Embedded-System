@@ -223,17 +223,17 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ### Bölüm 11 — ARM Cortex-M4 Mimarisi
 
-- 11.1 Cortex-M4'ün blok şeması: çekirdek, NVIC, MPU, FPU, debug birimleri, bus arayüzleri
-- 11.2 Çekirdek register'ları: R0–R12, SP (R13), LR (R14), PC (R15)
-- 11.3 Özel register'lar: xPSR (APSR, IPSR, EPSR), PRIMASK, FAULTMASK, BASEPRI, CONTROL
-- 11.4 İki stack işaretçisi: MSP ve PSP; ne zaman hangisi kullanılır?
-- 11.5 Çalışma modları ve yetki seviyeleri: Thread/Handler, privileged/unprivileged
-- 11.6 İstisna girişinde stack çerçevesi (stacking), 8 byte hizalama, EXC_RETURN değerleri
-- 11.7 Thumb-2 komut setine kısa bakış: `LDR`, `STR`, `MOV`, `ADD`, `B`, `BL`, `BX LR`, `PUSH`, `POP`
-- 11.8 AAPCS çağrı kuralı: parametreler R0–R3'te, dönüş R0'da, korunan register'lar
-- 11.9 FPU ve tembel stacking (lazy stacking)
-- <b>Mini proje:</b> Inline assembly ile CONTROL ve xPSR'ı okuyup yazdıran program; MSP'den PSP'ye geçiş
-- <b>Mülakat:</b> MSP/PSP farkı; istisna girişinde donanımın stack'e ne koyduğu; "LR'de 0xFFFFFFF9 görürsen ne anlarsın?"
+- 11.1 Cortex-M4'ün blok şeması
+- 11.2 Çekirdek register'ları: R0–R12, SP, LR, PC
+- 11.3 Özel register'lar: xPSR (IPSR), PRIMASK, CONTROL; `MRS`/`MSR` ile erişim
+- 11.4 MSP ve PSP (ayrıntı Bölüm 31'de)
+- 11.5 Thread ve Handler modları; yetki (ayrıntı Bölüm 31'de)
+- 11.6 Kesme girişinde stack çerçevesi ve EXC_RETURN
+- 11.7 Thumb-2 komutlarını okumak
+- 11.8 AAPCS çağrı kuralı
+- 11.9 FPU'yu açmak (CPACR), `-mfloat-abi`
+- <b>Mini proje:</b> AAPCS'e uyan, C'den çağrılan bir assembly fonksiyonu (`asm_sum`)
+- <b>Mülakat:</b> MSP/PSP farkı; kesme girişinde donanımın stack'e ne koyduğu; "LR'de 0xFFFFFFF9 görürsen ne anlarsın?"; kritik bölge; AAPCS
 
 ### Bölüm 12 — Derleme Süreci ve Bellek Haritası
 
@@ -297,7 +297,7 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 - 16.4 Öncelik: STM32F4'te 4 bit, PRIGROUP, preemption ve subpriority
 - 16.5 Pending ve active durumları; bir kesmenin yaşam döngüsü
 - 16.6 Tail-chaining, late arrival, kesme gecikmesi (latency)
-- 16.7 Kesmeleri maskelemek: PRIMASK, BASEPRI, FAULTMASK; kritik bölge (critical section); 64 bitlik sayacı güvenli okumak (Bölüm 6'dan taşındı)
+- 16.7 Kesmeleri maskelemek: PRIMASK, BASEPRI, FAULTMASK; kritik bölge (critical section); 64 bitlik sayacı güvenli okumak (Bölüm 6'dan taşındı); BASEPRI_MAX ile iç içe çağrılabilen seçici kritik bölge (`code/11_cortex_m4/lab/basepri.c`, Bölüm 11'den taşındı)
 - 16.8 İyi ISR yazmak: kısa tut, bayrak temizle, paylaşılan veride atomiklik
 - <b>Mini proje:</b> İki farklı öncelikli kesmeyle iç içe geçme (nesting) deneyi ve GDB ile active bitlerini izlemek
 - <b>Mülakat:</b> "ISR içinde `printf` neden kullanılmaz?"; ISR'dan değer döndürülebilir mi; öncelik tersine dönmesi (priority inversion) kavramına giriş; "Kesme gecikmesini nasıl ölçersin?"
@@ -462,6 +462,7 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 - 29.5 Bağımsız watchdog (IWDG) ve pencere watchdog'u (WWDG)
 - 29.6 Reset sebebini bulmak (RCC_CSR) ve kaydetmek
 - 29.7 Brown-out reset (BOR), assert stratejisi, savunmacı programlama
+- 29.8 FPU ve tembel stacking (FPCCR, LSPACT); belgelerin kendi içinde çelişmesi: PM0214 FPCCR örneği (Bölüm 11'den taşındı)
 - <b>Mini proje:</b> Fault anında register'ları `.noinit` alana yazıp reset sonrası UART'tan rapor eden "kara kutu"
 - <b>Mülakat:</b> "Sahada cihaz kilitleniyor, nasıl debug edersin?"; watchdog'u nerede beslersin (ve nerede beslemezsin); HardFault analizi
 
@@ -483,6 +484,7 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 - 31.3 Görev kontrol bloğu (TCB) ve her görevin kendi stack'i
 - 31.4 Cortex-M'de bağlam değiştirme: SysTick, PendSV, SVC ve PSP
 - 31.5 Kendi mini zamanlayıcımızı yazmak (round-robin, 3 görev)
+- 31.6 MSP'den PSP'ye geçiş (`naked` fonksiyon), SVC ile sistem çağrısı, yetkisiz mod, EXC_RETURN ile çerçeveyi bulmak (`code/11_cortex_m4/modes/` projesi, Bölüm 11'den taşındı)
 - <b>Mini proje:</b> 150 satırlık preemptive zamanlayıcı
 - <b>Mülakat:</b> Bağlam değiştirme adım adım; PendSV neden en düşük öncelikte? Görev ile kesme farkı
 
