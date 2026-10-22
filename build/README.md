@@ -34,3 +34,4 @@
 
 - [Bölüm 14 — RCC: Saat Ağacı ve Çevre Birimi Saatleri](14_rcc.md)
 - [Bölüm 15 — GPIO Sürücüsü ve Sürücü Tasarımı](15_gpio.md)
+- [Bölüm 16 — İstisnalar, Kesmeler ve NVIC](16_nvic.md)

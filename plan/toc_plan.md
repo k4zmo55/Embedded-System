@@ -296,16 +296,18 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ### Bölüm 16 — İstisnalar, Kesmeler ve NVIC
 
-- 16.1 Polling ve kesme (interrupt) karşılaştırması
-- 16.2 Cortex-M istisna modeli: Reset, NMI, HardFault, MemManage, BusFault, UsageFault, SVCall, PendSV, SysTick, IRQ'lar
-- 16.3 NVIC register'ları: ISER, ICER, ISPR, ICPR, IABR, IPR (PM0214 alıntıları)
-- 16.4 Öncelik: STM32F4'te 4 bit, PRIGROUP, preemption ve subpriority
-- 16.5 Pending ve active durumları; bir kesmenin yaşam döngüsü
-- 16.6 Tail-chaining, late arrival, kesme gecikmesi (latency)
-- 16.7 Kesmeleri maskelemek: PRIMASK, BASEPRI, FAULTMASK; kritik bölge (critical section); 64 bitlik sayacı güvenli okumak (Bölüm 6'dan taşındı); BASEPRI_MAX ile iç içe çağrılabilen seçici kritik bölge (`code/11_cortex_m4/lab/basepri.c`, Bölüm 11'den taşındı)
-- 16.8 İyi ISR yazmak: kısa tut, bayrak temizle, paylaşılan veride atomiklik
-- <b>Mini proje:</b> İki farklı öncelikli kesmeyle iç içe geçme (nesting) deneyi ve GDB ile active bitlerini izlemek
-- <b>Mülakat:</b> "ISR içinde `printf` neden kullanılmaz?"; ISR'dan değer döndürülebilir mi; öncelik tersine dönmesi (priority inversion) kavramına giriş; "Kesme gecikmesini nasıl ölçersin?"
+- 16.1 Polling ve kesme
+- 16.2 İstisna modeli (PM0214 Table 17); istisna numarası ve IRQ numarası; `IRQn_t` (`tools/gen_irqn.py`)
+- 16.3 Kesmenin yaşam döngüsü (PM0214 2.3.1): pending, active, bayrak temizleme
+- 16.4 NVIC register'ları (Table 45), "1 yaz" register'ları, öncelik bit 7:4 (Table 47)
+- 16.5 Öncelik ve iç içe geçme; PRIGROUP (Table 51), varsayılan 16 grup; öncelik seçimi tablosu
+- 16.6 Tail-chaining, late-arriving (2.3.7), kesme gecikmesi
+- 16.7 NVIC sürücüsü: `nvic_irq_config_t`, `nvic_irq_init`, `nvic_set_priority` (SHP dahil), DSB/ISB
+- 16.8 Kritik bölge: PRIMASK/BASEPRI/FAULTMASK, `crit_enter`/`crit_exit` (`code/drivers/cm4.h`), BASEPRI_MAX
+- 16.9 ISR yazma kuralları; bayrak + ana döngü deseni
+- <b>Mini proje:</b> yazılımla tetiklenen EXTI1/EXTI2 ile iç içe geçme ve tail-chaining deneyi (olay kaydı, LED ile sonuç)
+- <b>Lab:</b> NVIC adres hesabı (kağıt); 64 bit sayaç (M4 ve M0 listeleri); BASEPRI ile seçici kritik bölge
+- <b>Mülakat:</b> ISR'da printf; ISR dönüş değeri; öncelik seçimi; priority inversion; gecikme ölçümü; volatile yeterli mi
 
 ### Bölüm 17 — EXTI: Harici Kesmeler
 

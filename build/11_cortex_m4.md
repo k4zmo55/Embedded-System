@@ -21,7 +21,7 @@ STM32F407 iki katmandan oluşur: Arm'ın tasarladığı <b>Cortex-M4 işlemcisi<
 
 <sub>Kaynak: PM0214 Rev 10, Bölüm 1.3, Figure 1 "STM32 Cortex-M4 implementation", s. 13</sub>
 
-- ① <b>NVIC</b>: Kesmeleri önceliklendirip işlemciye iletir. Çekirdeğin bir parçası olduğu için kesme gecikmesi kısadır (12 çevrim). Bölüm 16'da.
+- ① <b>NVIC</b>: Kesmeleri önceliklendirip işlemciye iletir. Çekirdeğin bir parçası olduğu için kesme gecikmesi kısadır (12 çevrim). [Bölüm 16](16_nvic.md)'da.
 - ② <b>İşlemci çekirdeği ve FPU</b>: Komutları çalıştıran kısım; FPU `float` işlemlerini donanımda yapar ([11.9](#119-fpuyu-açmak)).
 - ③ <b>MPU</b>: Belleği bölgelere ayırıp erişim hakkı verir (Bölüm 29).
 - ④ <b>Bus matrisi</b>: İşlemci Flash'tan komut çekerken aynı anda RAM'den veri okuyabilir ([Bölüm 12](12_build_process.md)).
@@ -58,7 +58,7 @@ Reset anında SP ve PC'nin nereden yüklendiğini [2.7](02_build_system.md#27-st
 - <b>IPSR</b>: Şu an çalışan istisnanın numarası. 0 ise normal kod çalışıyordur; 15 SysTick, 16 ve üstü çevre birimi kesmeleri. Bir kodun kesme içinde çalışıp çalışmadığını anlamanın yolu IPSR'a bakmaktır.
 - <b>EPSR</b>: T biti; işlemcinin Thumb durumunda olduğunu gösterir, Cortex-M'de hep 1'dir.
 
-<b>PRIMASK.</b> 1 yapılınca NMI ve HardFault dışında bütün kesmeler engellenir. Kısa bir kod parçası kesilmeden çalışsın diye (kritik bölge, Bölüm 16) kullanılır: `cpsid i` kesmeleri kapatır, `cpsie i` açar. Daha seçici iki kardeşi vardır: FAULTMASK ve BASEPRI (belli bir öncelikten düşük kesmeleri kapatır).
+<b>PRIMASK.</b> 1 yapılınca NMI ve HardFault dışında bütün kesmeler engellenir. Kısa bir kod parçası kesilmeden çalışsın diye (kritik bölge, [Bölüm 16](16_nvic.md)) kullanılır: `cpsid i` kesmeleri kapatır, `cpsie i` açar. Daha seçici iki kardeşi vardır: FAULTMASK ve BASEPRI (belli bir öncelikten düşük kesmeleri kapatır).
 
 <b>CONTROL.</b> İki biti önemlidir: <b>SPSEL</b> (normal kod MSP mi PSP mi kullansın) ve <b>nPRIV</b> (normal kod yetkili mi yetkisiz mi). İkisinin anlamı aşağıda.
 
@@ -411,7 +411,7 @@ void counter_add_atomic(volatile uint32_t *counter, uint32_t n)
 }
 ```
 
-"Kapat, sonra aç" yerine "sakla, sonra geri yükle": Kesmeler zaten kapalıyken çağrılırsa geri yükleme onları kapalı bırakır. Kritik bölgeyi olabildiğince kısa tut; kesme gecikmesi bu süre kadar uzar. Ayrıntısı Bölüm 16'da.
+"Kapat, sonra aç" yerine "sakla, sonra geri yükle": Kesmeler zaten kapalıyken çağrılırsa geri yükleme onları kapalı bırakır. Kritik bölgeyi olabildiğince kısa tut; kesme gecikmesi bu süre kadar uzar. Ayrıntısı [Bölüm 16](16_nvic.md)'da.
 
 ---
 

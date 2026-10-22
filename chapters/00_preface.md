@@ -61,7 +61,7 @@ Kitap bu katmanları aşağıdan yukarıya kurar. Her katman bir öncekinin üze
 | | [13. Linker Script ve Startup: İleri Konular](13_linker_startup.md) | Map dosyası, CCM ve `.noinit`, bütün kesmeleriyle vektör tablosu, C kütüphanesi |
 | <b>IV — Temel Çevre Birimleri</b> | [14. RCC: Saat Ağacı ve Çevre Birimi Saatleri](14_rcc.md) | HSE + PLL ile 168 MHz, Flash bekleme durumları |
 | | [15. GPIO Sürücüsü ve Sürücü Tasarımı](15_gpio.md) | Struct tabanlı genel sürücüler (RCC, GPIO), buton ve debounce |
-| | 16. İstisnalar, Kesmeler ve NVIC | Öncelikler, pending/active, kritik bölge |
+| | [16. İstisnalar, Kesmeler ve NVIC](16_nvic.md) | Öncelikler, pending/active, kritik bölge |
 | | 17. EXTI: Harici Kesmeler | Kesmeyle buton okuma |
 | | 18. SysTick ile Zaman Tabanı | `delay_ms`, `millis`, bloklamayan zamanlama |
 | | 19. Zamanlayıcılar (TIM): Sayma ve Periyodik Kesme | PSC/ARR hesabı, periyodik kesme |

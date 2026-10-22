@@ -21,15 +21,16 @@ Son güncelleme: 2026-10-22
 | | 12 Derleme süreci ve bellek haritası | Onaylandı | dbbdab4 |
 | | 13 Linker script ve startup: ileri konular | Onaylandı | 31a3250 |
 | IV — Temel Çevre Birimleri | 14 RCC: saat ağacı ve çevre birimi saatleri | Onaylandı | bd757af |
-| | 15 GPIO sürücüsü ve sürücü tasarımı | <b>Kontrol bekliyor</b> | (bkz. git log) |
-| | 16 İstisnalar, kesmeler ve NVIC | <b>Sıradaki</b> | — |
+| | 15 GPIO sürücüsü ve sürücü tasarımı | Onaylandı | 348f0ba |
+| | 16 İstisnalar, kesmeler ve NVIC | <b>Kontrol bekliyor</b> | (bkz. git log) |
+| | 17 EXTI: harici kesmeler | <b>Sıradaki</b> | — |
 
-Tam kitap: 15 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş bölümlerin kontrol PDF'leri: `build/review/Embedded_System_Bolum_04.pdf` … `_11.pdf`. Bölüm 4–11 toplamı 60 229 kelimeden 29 575'e indi (~%51).
+Tam kitap: 16 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş bölümlerin kontrol PDF'leri: `build/review/Embedded_System_Bolum_04.pdf` … `_11.pdf`. Bölüm 4–11 toplamı 60 229 kelimeden 29 575'e indi (~%51).
 
 ## Sıradaki adımlar
 
-1. Kullanıcının Bölüm 15 düzeltmelerini işle (`build/review/Embedded_System_Bolum_15.pdf`).
-2. Bölüm 16'ya (istisnalar, kesmeler, NVIC) başla: "Temel Çevre Birimleri" kısmına ekle. Taşınan konular: kritik bölge, 64 bit sayaç, BASEPRI (`code/11_cortex_m4/lab/basepri.c`). NVIC sürücüsü de struct/enum tasarımıyla (`code/drivers/nvic.{h,c}`); `rcc_periph_t` gibi IRQ numaraları enum (`IRQn_t`).
+1. Kullanıcının Bölüm 16 düzeltmelerini işle (`build/review/Embedded_System_Bolum_16.pdf`).
+2. Bölüm 17'ye (EXTI) başla: "Temel Çevre Birimleri" kısmına ekle. Sürücü: `code/drivers/exti.{h,c}` (struct/enum: hat, kenar, callback?), SYSCFG_EXTICR; buton kesmesi + Bölüm 15'teki debounce. Bölüm 16'daki `nvic` ve `cm4.h` kullanılır.
 3. Sonraki bölümleri yazarken `plan/toc_plan.md`'deki "(Bölüm N'den taşındı)" notlarına bak: Bölüm 4–11'den çıkarılan konular orada (ADC 21, SPI 24, UART 23, kritik bölge 16, DMA 28, fault 29, RTOS 31).
 4. GitHub: `github.com/k4zmo55/Embedded_System` deposu henüz yok. Kullanıcı boş depoyu açınca `git push -u origin main`.
 
@@ -51,6 +52,8 @@ Tam kitap: 15 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş
 5. Önsöz haritasını ve `plan/toc_plan.md`'yi elle güncelle; `python tools/book.py build`.
 
 ## Biriken notlar
+
+- Bölüm 16: `code/drivers/nvic.{h,c}`, `cm4.h` (intrinsics + crit_enter/exit, crit_enter_prio); `stm32f407xx.h`'e NVIC_TypeDef, SCB_TypeDef ve `IRQn_t` (tools/gen_irqn.py startup.c'den üretir, IRQ_BEGIN/IRQ_END işaretleri arası). Görseller: `tools/nvic_shots.py`, `tools/nvic_doc_shots.py`. Not: GCC M4'te uint64 okumasını tek LDRD yapıyor; Lab 16.2 bu yüzden M0 listesi ve += ile anlatıldı.
 
 - Bölüm 15 (kullanıcı isteği): sürücüler struct tabanlı ve genel kapsamlı yazılır ve öğretilir (memory: feedback_driver_design). `code/drivers/`: `rcc.{h,c}` (rcc_config_t, rcc_init, rcc_enable(rcc_periph_t)), `rcc_calc.c` (host'ta: rcc_config_check, rcc_flash_latency, rcc_clocks_from_regs), `gpio.{h,c}`, `debounce.{h,c}`; `code/platform/board.h` (LED_GREEN... BUTTON_USER). Bölüm 14'ün sürücüsü `code/14_rcc/rcc_v1/`'de donduruldu (Bölüm 14 görüntüleri ona dayanıyor). Görseller: `tools/gpio_shots.py`, `tools/gpio_doc_shots.py`.
 

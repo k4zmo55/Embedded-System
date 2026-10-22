@@ -224,7 +224,7 @@ ST bu sorunu GPIO için donanımda çözmüştür:
 | ODR oku-değiştir-yaz | <code>GPIOD_ODR &#124;= (1u &lt;&lt; 12);</code> | `LDR` + `ORR` + `STR` | Hayır |
 | BSRR | `GPIOD_BSRR = (1u << 12);` | `STR` | Evet |
 
-Her register'ın BSRR gibi bir karşılığı yoktur. O durumlarda kesmeler kısa süre kapatılır (kritik bölge, Bölüm 16) veya register'a sadece tek bir yerden yazılacak şekilde tasarım yapılır.
+Her register'ın BSRR gibi bir karşılığı yoktur. O durumlarda kesmeler kısa süre kapatılır (kritik bölge, [Bölüm 16](16_nvic.md)) veya register'a sadece tek bir yerden yazılacak şekilde tasarım yapılır.
 
 > [!IMPORTANT]
 > `volatile` bu sorunu <b>çözmez</b> ([Bölüm 6](06_keywords.md)): Oku-değiştir-yaz yine üç ayrı komuttur. Mülakatlarda "volatile atomikliği garanti eder mi?" sorusunun cevabı <b>hayır</b>dır.

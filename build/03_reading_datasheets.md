@@ -462,7 +462,7 @@ Reference manual'da NVIC, SysTick ve SCB (System Control Block) register'ların�
 | Çekirdek çevre birimi | Adres | Kitapta |
 |---|---|---|
 | SysTick zamanlayıcısı | `0xE000 E010` | Bölüm 18 |
-| NVIC (kesme denetleyicisi) | `0xE000 E100` | Bölüm 16 |
+| NVIC (kesme denetleyicisi) | `0xE000 E100` | [Bölüm 16](16_nvic.md) |
 | SCB (sistem kontrol bloğu: VTOR, fault register'ları...) | `0xE000 ED00` | [Bölüm 13](13_linker_startup.md), 16 ve 29 |
 | MPU, FPU | `0xE000 ED90`, `0xE000 EF30` | [Bölüm 11](11_cortex_m4.md) ve 28 |
 

@@ -290,7 +290,7 @@ make flash
 ODR yolu üç komut (oku, değiştir, yaz); BSRR ve bit-band yolları tek yazma. Kartta yeşil LED bit-band adresi üzerinden yanıp söner.
 
 > [!NOTE]
-> Bit-banding sadece Cortex-M3 ve M4'te vardır; Cortex-M0, M7 ve M33'te yoktur. Taşınabilir kodda kritik bölge (Bölüm 16) daha yaygın bir çözümdür. GPIO için BSRR her zaman en basit yoldur.
+> Bit-banding sadece Cortex-M3 ve M4'te vardır; Cortex-M0, M7 ve M33'te yoktur. Taşınabilir kodda kritik bölge ([Bölüm 16](16_nvic.md)) daha yaygın bir çözümdür. GPIO için BSRR her zaman en basit yoldur.
 
 ---
 

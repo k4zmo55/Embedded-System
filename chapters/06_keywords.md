@@ -134,7 +134,7 @@ void TIM2_IRQHandler(void) { g_counter++; }   /* kesme */
 void main_loop(void)       { g_counter++; }   /* ana kod: oku-artır-yaz, kesilebilir */
 ```
 
-Ana kod değeri okuduktan sonra kesme gelip artırırsa, ana kod eski değerin bir fazlasını yazar; kesmenin artırması kaybolur. Çözümler: kesmeleri kısa süre kapatmak (kritik bölge, Bölüm 16) veya her değişkene sadece tek bir yerin yazmasını sağlamak.
+Ana kod değeri okuduktan sonra kesme gelip artırırsa, ana kod eski değerin bir fazlasını yazar; kesmenin artırması kaybolur. Çözümler: kesmeleri kısa süre kapatmak (kritik bölge, [Bölüm 16](16_nvic.md)) veya her değişkene sadece tek bir yerin yazmasını sağlamak.
 
 > [!IMPORTANT]
 > Mülakat cümlesi: <b>"`volatile` her erişimin yapılmasını sağlar; atomiklik sağlamaz."</b> Derleyiciye "bu değişkeni önbelleğe alma" der, eşzamanlı erişimi güvenli hale getirmez.

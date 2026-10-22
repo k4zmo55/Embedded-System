@@ -223,4 +223,165 @@ _Static_assert(offsetof(FLASH_TypeDef, OPTCR) == 0x14u, "FLASH OPTCR");
 #define FLASH_ACR_ICEN_Msk        (1u << 9) /* komut önbelleği */
 #define FLASH_ACR_DCEN_Msk        (1u << 10)/* veri önbelleği */
 
+/* IRQ_BEGIN */
+/* ------------------------------------------------------------------ */
+/* IRQ numaraları (PM0214 Table 17, RM0090 Table 62) — Bölüm 16       */
+/* tools/gen_irqn.py ile startup.c'deki vektör tablosundan üretilir.   */
+/* ------------------------------------------------------------------ */
+typedef enum {
+    /* Cortex-M istisnaları: negatif */
+    NonMaskableInt_IRQn           = -14,
+    HardFault_IRQn                = -13,
+    MemoryManagement_IRQn         = -12,
+    BusFault_IRQn                 = -11,
+    UsageFault_IRQn               = -10,
+    SVCall_IRQn                   = -5,
+    DebugMonitor_IRQn             = -4,
+    PendSV_IRQn                   = -2,
+    SysTick_IRQn                  = -1,
+    /* STM32F407 çevre birimi kesmeleri */
+    WWDG_IRQn                     = 0,
+    PVD_IRQn                      = 1,
+    TAMP_STAMP_IRQn               = 2,
+    RTC_WKUP_IRQn                 = 3,
+    FLASH_IRQn                    = 4,
+    RCC_IRQn                      = 5,
+    EXTI0_IRQn                    = 6,
+    EXTI1_IRQn                    = 7,
+    EXTI2_IRQn                    = 8,
+    EXTI3_IRQn                    = 9,
+    EXTI4_IRQn                    = 10,
+    DMA1_Stream0_IRQn             = 11,
+    DMA1_Stream1_IRQn             = 12,
+    DMA1_Stream2_IRQn             = 13,
+    DMA1_Stream3_IRQn             = 14,
+    DMA1_Stream4_IRQn             = 15,
+    DMA1_Stream5_IRQn             = 16,
+    DMA1_Stream6_IRQn             = 17,
+    ADC_IRQn                      = 18,
+    CAN1_TX_IRQn                  = 19,
+    CAN1_RX0_IRQn                 = 20,
+    CAN1_RX1_IRQn                 = 21,
+    CAN1_SCE_IRQn                 = 22,
+    EXTI9_5_IRQn                  = 23,
+    TIM1_BRK_TIM9_IRQn            = 24,
+    TIM1_UP_TIM10_IRQn            = 25,
+    TIM1_TRG_COM_TIM11_IRQn       = 26,
+    TIM1_CC_IRQn                  = 27,
+    TIM2_IRQn                     = 28,
+    TIM3_IRQn                     = 29,
+    TIM4_IRQn                     = 30,
+    I2C1_EV_IRQn                  = 31,
+    I2C1_ER_IRQn                  = 32,
+    I2C2_EV_IRQn                  = 33,
+    I2C2_ER_IRQn                  = 34,
+    SPI1_IRQn                     = 35,
+    SPI2_IRQn                     = 36,
+    USART1_IRQn                   = 37,
+    USART2_IRQn                   = 38,
+    USART3_IRQn                   = 39,
+    EXTI15_10_IRQn                = 40,
+    RTC_Alarm_IRQn                = 41,
+    OTG_FS_WKUP_IRQn              = 42,
+    TIM8_BRK_TIM12_IRQn           = 43,
+    TIM8_UP_TIM13_IRQn            = 44,
+    TIM8_TRG_COM_TIM14_IRQn       = 45,
+    TIM8_CC_IRQn                  = 46,
+    DMA1_Stream7_IRQn             = 47,
+    FSMC_IRQn                     = 48,
+    SDIO_IRQn                     = 49,
+    TIM5_IRQn                     = 50,
+    SPI3_IRQn                     = 51,
+    UART4_IRQn                    = 52,
+    UART5_IRQn                    = 53,
+    TIM6_DAC_IRQn                 = 54,
+    TIM7_IRQn                     = 55,
+    DMA2_Stream0_IRQn             = 56,
+    DMA2_Stream1_IRQn             = 57,
+    DMA2_Stream2_IRQn             = 58,
+    DMA2_Stream3_IRQn             = 59,
+    DMA2_Stream4_IRQn             = 60,
+    ETH_IRQn                      = 61,
+    ETH_WKUP_IRQn                 = 62,
+    CAN2_TX_IRQn                  = 63,
+    CAN2_RX0_IRQn                 = 64,
+    CAN2_RX1_IRQn                 = 65,
+    CAN2_SCE_IRQn                 = 66,
+    OTG_FS_IRQn                   = 67,
+    DMA2_Stream5_IRQn             = 68,
+    DMA2_Stream6_IRQn             = 69,
+    DMA2_Stream7_IRQn             = 70,
+    USART6_IRQn                   = 71,
+    I2C3_EV_IRQn                  = 72,
+    I2C3_ER_IRQn                  = 73,
+    OTG_HS_EP1_OUT_IRQn           = 74,
+    OTG_HS_EP1_IN_IRQn            = 75,
+    OTG_HS_WKUP_IRQn              = 76,
+    OTG_HS_IRQn                   = 77,
+    DCMI_IRQn                     = 78,
+    CRYP_IRQn                     = 79,
+    HASH_RNG_IRQn                 = 80,
+    FPU_IRQn                      = 81
+} IRQn_t;
+/* IRQ_END */
+
+/* ------------------------------------------------------------------ */
+/* Cortex-M4 çekirdek birimleri: NVIC ve SCB (PM0214 4.3, 4.4) — Bölüm 16 */
+/* ------------------------------------------------------------------ */
+#define NVIC_BASE         0xE000E100u
+#define SCB_BASE          0xE000ED00u
+#define NVIC_PRIO_BITS    4u        /* STM32F4: öncelik alanının sadece bit 7:4'ü var */
+
+typedef struct {
+    __IO uint32_t ISER[8];     /* 0x000 kesmeyi aç (1 yaz)             */
+         uint32_t RESERVED0[24];
+    __IO uint32_t ICER[8];     /* 0x080 kesmeyi kapat (1 yaz)          */
+         uint32_t RESERVED1[24];
+    __IO uint32_t ISPR[8];     /* 0x100 bekliyor yap (1 yaz)           */
+         uint32_t RESERVED2[24];
+    __IO uint32_t ICPR[8];     /* 0x180 bekleyeni temizle (1 yaz)      */
+         uint32_t RESERVED3[24];
+    __I  uint32_t IABR[8];     /* 0x200 aktif mi? (salt okunur)        */
+         uint32_t RESERVED4[56];
+    __IO uint8_t  IP[240];     /* 0x300 IRQ başına 1 byte öncelik      */
+         uint32_t RESERVED5[644];
+    __O  uint32_t STIR;        /* 0xE00 yazılımla kesme tetikle        */
+} NVIC_TypeDef;
+
+_Static_assert(offsetof(NVIC_TypeDef, ICER) == 0x080u, "NVIC ICER");
+_Static_assert(offsetof(NVIC_TypeDef, IABR) == 0x200u, "NVIC IABR");
+_Static_assert(offsetof(NVIC_TypeDef, IP)   == 0x300u, "NVIC IP");
+_Static_assert(offsetof(NVIC_TypeDef, STIR) == 0xE00u, "NVIC STIR");
+
+typedef struct {
+    __I  uint32_t CPUID;       /* 0x00 çekirdek kimliği                */
+    __IO uint32_t ICSR;        /* 0x04 kesme kontrol ve durum          */
+    __IO uint32_t VTOR;        /* 0x08 vektör tablosu adresi (13.4)    */
+    __IO uint32_t AIRCR;       /* 0x0C PRIGROUP, sistem reset          */
+    __IO uint32_t SCR;         /* 0x10 uyku ayarları                   */
+    __IO uint32_t CCR;         /* 0x14 yapılandırma                    */
+    __IO uint8_t  SHP[12];     /* 0x18 sistem istisnalarının öncelikleri (4..15) */
+    __IO uint32_t SHCSR;       /* 0x24 sistem istisnası aç/durum       */
+    __IO uint32_t CFSR;        /* 0x28 fault durumu (Bölüm 29)         */
+    __IO uint32_t HFSR;        /* 0x2C                                 */
+    __IO uint32_t DFSR;        /* 0x30                                 */
+    __IO uint32_t MMFAR;       /* 0x34                                 */
+    __IO uint32_t BFAR;        /* 0x38                                 */
+    __IO uint32_t AFSR;        /* 0x3C                                 */
+         uint32_t RESERVED0[18];
+    __IO uint32_t CPACR;       /* 0x88 FPU erişimi (11.9)              */
+} SCB_TypeDef;
+
+_Static_assert(offsetof(SCB_TypeDef, SHP)   == 0x18u, "SCB SHP");
+_Static_assert(offsetof(SCB_TypeDef, CFSR)  == 0x28u, "SCB CFSR");
+_Static_assert(offsetof(SCB_TypeDef, CPACR) == 0x88u, "SCB CPACR");
+
+#define NVIC    ((NVIC_TypeDef *)NVIC_BASE)
+#define SCB     ((SCB_TypeDef *)SCB_BASE)
+
+#define SCB_AIRCR_VECTKEY         (0x05FAu << 16)   /* AIRCR'ye her yazmada gerekli anahtar */
+#define SCB_AIRCR_PRIGROUP_Pos    8u
+#define SCB_AIRCR_PRIGROUP_Msk    (0x7u << SCB_AIRCR_PRIGROUP_Pos)
+#define SCB_ICSR_VECTACTIVE_Msk   0x1FFu            /* şu an çalışan istisnanın numarası */
+
 #endif /* STM32F407XX_H */

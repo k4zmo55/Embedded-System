@@ -38,6 +38,7 @@ Gömülü yazılıma sıfırdan başlayanlar için adım adım bir rehber: göm�
 
 - [Bölüm 14 — RCC: Saat Ağacı ve Çevre Birimi Saatleri](build/14_rcc.md)
 - [Bölüm 15 — GPIO Sürücüsü ve Sürücü Tasarımı](build/15_gpio.md)
+- [Bölüm 16 — İstisnalar, Kesmeler ve NVIC](build/16_nvic.md)
 
 ## Bu Repo Nasıl Çalışır?
 

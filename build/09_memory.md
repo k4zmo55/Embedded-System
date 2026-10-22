@@ -384,7 +384,7 @@ cd ~/Embedded_System/code/09_memory/mempool
 make && ./test_pool
 ```
 
-Kart için derlenen sürümde (`make pool_arm.lst`) bütün havuz 212 byte; `pool_alloc` döngüsüz 10 komut, süresi blok sayısından bağımsız. Kesme ile ana kod aynı havuzu kullanacaksa çağrılar kısa bir kritik bölgeye alınır (Bölüm 16).
+Kart için derlenen sürümde (`make pool_arm.lst`) bütün havuz 212 byte; `pool_alloc` döngüsüz 10 komut, süresi blok sayısından bağımsız. Kesme ile ana kod aynı havuzu kullanacaksa çağrılar kısa bir kritik bölgeye alınır ([Bölüm 16](16_nvic.md)).
 
 ---
 

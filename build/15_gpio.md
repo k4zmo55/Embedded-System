@@ -789,4 +789,4 @@ Her çağrı O(1) zaman, buton başına 3 byte bellek. Kenar durumları: Başlan
 
 ---
 
-[← Bölüm 14: RCC: Saat Ağacı ve Çevre Birimi Saatleri](14_rcc.md) · [İçindekiler](README.md)
+[← Bölüm 14: RCC: Saat Ağacı ve Çevre Birimi Saatleri](14_rcc.md) · [İçindekiler](README.md) · [Bölüm 16: İstisnalar, Kesmeler ve NVIC →](16_nvic.md)

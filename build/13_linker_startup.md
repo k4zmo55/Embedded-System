@@ -191,7 +191,7 @@ make clean; make HEAP=125K
 
 - ① <b>Reset</b>, adres `0x0000 0004`: tablonun ikinci kelimesi. İlk kelime (`0x0000 0000`) başlangıç SP değeri.
 - ② <b>SysTick</b>, `0x0000 003C`: Cortex-M istisnalarının sonuncusu (16. giriş). "Position" sütunu boş: bunlar çekirdeğin istisnaları.
-- ③ <b>WWDG</b>, position 0, `0x0000 0040`: ilk çevre birimi kesmesi. "Position" IRQ numarasıdır; NVIC register'larında bu numara kullanılır (Bölüm 16). Adresi `0x40 + 4 × position`.
+- ③ <b>WWDG</b>, position 0, `0x0000 0040`: ilk çevre birimi kesmesi. "Position" IRQ numarasıdır; NVIC register'larında bu numara kullanılır ([Bölüm 16](16_nvic.md)). Adresi `0x40 + 4 × position`.
 
 Tablo 82 IRQ ile biter (son giriş position 81, FPU). 16 + 82 = 98 giriş, 392 byte; `size -Ax` çıktısındaki `.isr_vector 0x188` bu. Bu kadar satırı elle yazmak hata davetiyesi; [`tools/gen_startup.py`](../tools/gen_startup.py) listeyi RM0090'nin metninden okuyup `startup.c`'ye yazıyor:
 

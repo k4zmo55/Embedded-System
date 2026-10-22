@@ -401,7 +401,7 @@ HSE'nin kristali çalışırken bozulursa (titreşim, lehim kopması) sistem saa
 
 - `RCC_CR`'de `CSSON = 1` ile açılır.
 - HSE durursa donanım sistem saatini <b>kendiliğinden HSI'a</b> geçirir, HSE'yi ve PLL'i kapatır.
-- Bir <b>NMI</b> üretir (kapatılamayan kesme, Bölüm 16). NMI işleyicisi `RCC_CIR`'deki `CSSC` bitine 1 yazıp bayrağı temizlemelidir; yoksa NMI sürekli tekrar gelir.
+- Bir <b>NMI</b> üretir (kapatılamayan kesme, [Bölüm 16](16_nvic.md)). NMI işleyicisi `RCC_CIR`'deki `CSSC` bitine 1 yazıp bayrağı temizlemelidir; yoksa NMI sürekli tekrar gelir.
 
 Program 16 MHz'de çalışmaya devam eder ama bütün hesaplar (baud rate, süreler) yanlış olur. NMI işleyicisinde güvenli bir duruma geçmek (motorları durdurmak, hatayı kaydetmek) uygulamanın işidir. Kartla deneme yaparken CSS'e ihtiyacın yok; ürünlerde açık olmalıdır.
 
