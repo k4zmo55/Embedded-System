@@ -7968,7 +7968,7 @@ grep -A9 '^main:' main.s
 
 ---
 
-## <a name="c12-122-nesne-dosyası-ve-linkerın-i̇şi"></a>12.2 Nesne Dosyası ve Linker'ın İşi
+## <a name="c12-122-nesne-dosyası-ve-bağlama"></a>12.2 Nesne Dosyası ve Bağlama
 
 Bir nesne dosyasının içinde makine kodundan fazlası vardır: section'lar, bir sembol tablosu ve linker'a bırakılmış "notlar". Üç araçla bakalım:
 
@@ -8135,7 +8135,7 @@ Bu ayrım iki yerde karşına çıkar:
 | Saati açmak | Her çevre biriminin saati bağlı olduğu bus'ın register'ında açılır: GPIOD AHB1'de → `RCC_AHB1ENR`; USART2 APB1'de → `RCC_APB1ENR` (Bölüm 14) |
 | Saat hızı | APB1 en çok 42 MHz, APB2 84 MHz, AHB 168 MHz; baud rate ve zamanlayıcı hesapları buna göre yapılır (Bölüm 14, 19, 22) |
 
-Hangi çevre biriminin hangi bus'ta olduğunu RM0090'deki register sınır adresleri tablosu (Table 1) söyler; [1.7](01_introduction.md#17-ilk-program-üç-register-ile-led-yakmak)'de GPIOD'nin satırında AHB1 yazdığını görmüştük.
+Hangi çevre biriminin hangi bus'ta olduğunu RM0090'deki register sınır adresleri tablosu (Table 1) söyler; 1.7'de GPIOD'nin satırında AHB1 yazdığını görmüştük.
 
 ---
 
@@ -8327,7 +8327,7 @@ Dosyalar: [`code/12_build_process/lab/`](../code/12_build_process/lab/).
 - (b) `0x4200 0000 + 0x2 3830 × 32 + 3 × 4` = `0x4200 0000 + 0x47 0600 + 0xC` = `0x4247 060C`
 - (c) `0x2200 0000 + 0x4 × 32 + 7 × 4` = `0x2200 0000 + 0x80 + 0x1C` = `0x2200 009C`
 
-<b>Lab 12.2 — Sembol nerede?</b> [12.2](#122-nesne-dosyası-ve-linkerın-işi)'deki `nm -n prog.elf` çıktısına bakarak her sembol için şunu söyle: Flash'ta mı RAM'de mi? Hangi section'da? Açılışta değeri ne olur?
+<b>Lab 12.2 — Sembol nerede?</b> [12.2](#c12-122-nesne-dosyası-ve-bağlama)'deki `nm -n prog.elf` çıktısına bakarak her sembol için şunu söyle: Flash'ta mı RAM'de mi? Hangi section'da? Açılışta değeri ne olur?
 
 ```text
 08000040 T main
