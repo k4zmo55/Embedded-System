@@ -144,13 +144,13 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ### Bölüm 5 — Bit Düzeyinde İşlemler
 
-- 5.1 Operatörler: `&`, `|`, `^`, `~`, `<<`, `>>`; mantıksal operatörlerle (`&&`, `||`, `!`) farkı
-- 5.2 Maske kavramı ve dört temel işlem: SET, CLEAR, TOGGLE, CHECK
-- 5.3 Çok bitli alanlar: alanı temizle, sonra yaz (read-modify-write); `MODER` gibi 2 bitlik alanlar
-- 5.4 Bit işlemi makroları ve inline fonksiyonları: `BIT(n)`, `FIELD_PREP`, `FIELD_GET` tarzı yardımcılar
-- 5.5 Kaydırma tuzakları: `1 << 31` tanımsız davranışı, işaretli sağa kaydırma, tip genişliğinden fazla kaydırma
-- 5.6 Read-modify-write'ın atomik olmaması ve donanım çözümleri: `BSRR`, bit-banding
-- 5.7 Klasik bit bulmacaları: bit sayma (popcount), 2'nin kuvveti mi, en düşük 1 biti bulma, bitleri ters çevirme, nibble takası, XOR ile takas
+- 5.1 Bit işleçleri; `&` ile `&&`; öncelik tuzağı
+- 5.2 Maske ve dört temel işlem: SET, CLEAR, TOGGLE, CHECK
+- 5.3 Çok bitli alanlar: temizle-yaz; ayrılmış bitleri korumak (`RCC_PLLCFGR` alıntısı)
+- 5.4 `_Pos`/`_Msk` adlandırması ve küçük makrolar
+- 5.5 Kaydırma tuzakları: `x << 32`, `1 << 31`, terfi
+- 5.6 Oku-değiştir-yaz atomik değildir; BSRR (bit-banding Bölüm 12'ye taşındı)
+- 5.7 Bit bulmacaları: popcount, 2'nin kuvveti, bit ters çevirme
 - <b>Mini proje:</b> Register değerini alan alan çözen "register decoder" komut satırı aracı
 - <b>Lab:</b> Hatalı maskeleme kodlarını düzelt; verilen register açıklamasından maske makroları yaz
 - <b>Mülakat:</b> Canlı kodlama: `count_set_bits`, `reverse_bits`, `is_power_of_two`; "n. biti değiştirmeden diğerlerini temizle"

@@ -10,8 +10,8 @@ Son güncelleme: 2026-10-22
 | I — Başlarken | 1 Giriş ve geliştirme ortamı | Onaylandı (1.9 tablosu ve Bölüm 2'ye bağlantılar güncellendi) | 533200e |
 | | 2 Proje dosyaları: make, CMake, linker, startup | <b>Kontrol bekliyor</b> (yeni) | (bu commit) |
 | | 3 Datasheet okumak | Onaylandı | 402f66a |
-| II — Gömülü Sistemler için C | 4 Veri tipleri | <b>Sadeleştirilecek</b> | 6e3be22 |
-| | 5 Bit işlemleri | <b>Sadeleştirilecek</b> | 673c470 |
+| II — Gömülü Sistemler için C | 4 Veri tipleri | Sadeleştirildi | f963db0 |
+| | 5 Bit işlemleri | Sadeleştirildi | (bkz. git log) |
 | | 6 `volatile`, `const`, `static`, `extern` | <b>Sadeleştirilecek</b> | 2f3f841 |
 | | 7 İşaretçiler | <b>Sadeleştirilecek</b> | a5d22d5 |
 | | 8 Struct, union, register haritalama | <b>Sadeleştirilecek</b> | 5aa8841 |
@@ -25,6 +25,11 @@ Son güncelleme: 2026-10-22
 Tam kitap: 11 bölüm + önsöz (`build/Embedded_System.pdf`). Bölüm 2 kontrol PDF'i: `build/review/Embedded_System_Bolum_02.pdf`.
 
 ## Sıradaki adımlar
+
+> <b>Kullanıcı talimatı (2026-10-22):</b> Bölüm 5–11'in hepsini onay beklemeden art arda sadeleştir. Her bölümden sonra commit at ve bu tabloyu güncelle. Oturum/token biterse bir sonraki oturumda tablodaki ilk "Sadeleştirilecek" bölümden devam et. Hepsi bitince kullanıcıya PDF listesini ver, sonra Bölüm 12'ye geç.
+>
+> Açık düzeltmeler (ilgili bölüm sadeleştirilirken yapılacak): Bölüm 6:588 "3.3" diyor (artık [4.3](04_data_types.md#43-sarma-wrap-around)); Bölüm 8:72 artık olmayan 4.5 AAPCS hizalama tablosuna atıf yapıyor.
+
 
 1. Kullanıcının Bölüm 2 düzeltmelerini işle.
 2. <b>Sadeleştirme</b> (kullanıcı kararı, 2026-10-22: "Kısalt ve taşı"). Kullanıcı Bölüm 4–11'de kavramlar arasında boğulduğunu söyledi. Her bölümde:
