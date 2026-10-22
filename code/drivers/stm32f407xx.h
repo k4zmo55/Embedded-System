@@ -223,6 +223,37 @@ _Static_assert(offsetof(FLASH_TypeDef, OPTCR) == 0x14u, "FLASH OPTCR");
 #define FLASH_ACR_ICEN_Msk        (1u << 9) /* komut önbelleği */
 #define FLASH_ACR_DCEN_Msk        (1u << 10)/* veri önbelleği */
 
+/* ------------------------------------------------------------------ */
+/* SYSCFG (RM0090 9.2) ve EXTI (RM0090 12.3) — Bölüm 17                */
+/* ------------------------------------------------------------------ */
+#define SYSCFG_BASE       (APB2PERIPH_BASE + 0x3800u)
+#define EXTI_BASE         (APB2PERIPH_BASE + 0x3C00u)
+
+typedef struct {
+    __IO uint32_t MEMRMP;      /* 0x00 bellek eşleme                   */
+    __IO uint32_t PMC;         /* 0x04                                 */
+    __IO uint32_t EXTICR[4];   /* 0x08 hat başına 4 bit port seçimi    */
+         uint32_t RESERVED[2]; /* 0x18                                 */
+    __IO uint32_t CMPCR;       /* 0x20                                 */
+} SYSCFG_TypeDef;
+
+_Static_assert(offsetof(SYSCFG_TypeDef, EXTICR) == 0x08u, "SYSCFG EXTICR");
+_Static_assert(offsetof(SYSCFG_TypeDef, CMPCR)  == 0x20u, "SYSCFG CMPCR");
+
+typedef struct {
+    __IO uint32_t IMR;         /* 0x00 kesme maskesi (1: açık)          */
+    __IO uint32_t EMR;         /* 0x04 olay maskesi                     */
+    __IO uint32_t RTSR;        /* 0x08 yükselen kenar                   */
+    __IO uint32_t FTSR;        /* 0x0C düşen kenar                      */
+    __IO uint32_t SWIER;       /* 0x10 yazılımla tetikleme              */
+    __IO uint32_t PR;          /* 0x14 bekleyen istek (1 yazarak temizlenir) */
+} EXTI_TypeDef;
+
+_Static_assert(offsetof(EXTI_TypeDef, PR) == 0x14u, "EXTI PR");
+
+#define SYSCFG  ((SYSCFG_TypeDef *)SYSCFG_BASE)
+#define EXTI    ((EXTI_TypeDef *)EXTI_BASE)
+
 /* IRQ_BEGIN */
 /* ------------------------------------------------------------------ */
 /* IRQ numaraları (PM0214 Table 17, RM0090 Table 62) — Bölüm 16       */

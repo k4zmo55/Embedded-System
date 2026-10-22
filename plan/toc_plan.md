@@ -311,13 +311,15 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ### Bölüm 17 — EXTI: Harici Kesmeler
 
-- 17.1 EXTI denetleyicisi: 23 hat, olay (event) ve kesme farkı
-- 17.2 SYSCFG_EXTICR ile pin seçimi (her hatta tek port)
-- 17.3 IMR, EMR, RTSR, FTSR, SWIER, PR register'ları; PR bitinin `rc_w1` ile temizlenmesi
-- 17.4 EXTI0–4, EXTI9_5 ve EXTI15_10 kesme vektörleri
-- 17.5 Kesmeyle buton okuma ve kesme içinde debounce
-- <b>Mini proje:</b> Kesme tabanlı buton ile LED sayacı ve basılı tutma algılama
-- <b>Mülakat:</b> "PA0 ve PB0'ı aynı anda EXTI ile kullanabilir miyim?"; pending bitini temizlemezsen ne olur?
+- 17.1 EXTI denetleyicisi (RM0090 Figure 41): 23 hat, kesme ve olay
+- 17.2 SYSCFG_EXTICR ile pin seçimi (Figure 42, EXTICR1 alıntısı); her hatta tek port
+- 17.3 IMR, EMR, RTSR, FTSR, SWIER, PR; PR'nin `rc_w1` ile temizlenmesi (alıntı), `|=` tuzağı
+- 17.4 EXTI0–4, EXTI9_5, EXTI15_10 vektörleri; hat hesabının host testi
+- 17.5 EXTI sürücüsü: işleyiciler sürücüde, callback + `void *ctx`, `EXTI_ERR_BUSY`, dispatch (PR önce temizlenir), mask/unmask kritik bölgeyle
+- 17.6 Kesmeyle buton ve debounce: callback'te maskele, ana döngüde debounce
+- <b>Mini proje:</b> WFI ile uyuyan, kesmeyle uyanan basış sayacı; uzun basış sıfırlar
+- <b>Lab:</b> pin planlama (kağıt); hat hesabı testi (host); SWIER ile butonsuz test
+- <b>Mülakat:</b> PA0 ve PB0; PR temizlenmezse; rc_w1 ve |=; callback tasarımı; buton sıçraması; event modu
 
 ### Bölüm 18 — SysTick ile Zaman Tabanı
 

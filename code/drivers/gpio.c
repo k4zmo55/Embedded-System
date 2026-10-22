@@ -13,7 +13,7 @@
 #define PORT_COUNT    9u                /* A..I */
 
 /* GPIOx -> 0..8; geçersiz adres için -1 */
-static int port_index(const GPIO_TypeDef *port)
+int gpio_port_index(const GPIO_TypeDef *port)
 {
     uint32_t addr = (uint32_t)(uintptr_t)port;
     if (addr < GPIOA_BASE || (addr - GPIOA_BASE) % PORT_STRIDE != 0u) {
@@ -25,7 +25,7 @@ static int port_index(const GPIO_TypeDef *port)
 
 gpio_status_t gpio_init(gpio_pin_t p, const gpio_config_t *cfg)
 {
-    int idx = port_index(p.port);
+    int idx = gpio_port_index(p.port);
     if (idx < 0 || p.pin > 15u || cfg->af > 15u ||
         cfg->mode > GPIO_MODE_ANALOG || cfg->otype > GPIO_OTYPE_OPENDRAIN ||
         cfg->speed > GPIO_SPEED_VERYHIGH || cfg->pull > GPIO_PULL_DOWN) {

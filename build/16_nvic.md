@@ -59,7 +59,7 @@ Tablonun devamında SysTick (istisna 15, IRQ −1) ve çevre birimi kesmeleri (I
 | HardFault, MemManage, BusFault, UsageFault | Hatalı bellek erişimi, geçersiz komut, sıfıra bölme | Bölüm 29 |
 | SVCall, PendSV | İşletim sistemi çağrısı ve görev değiştirme | Bölüm 31 |
 | SysTick | Çekirdeğin zamanlayıcısı | Bölüm 18 |
-| IRQ 0–81 | Çevre birimleri: EXTI, TIM, USART, DMA... | Bölüm 17 ve sonrası |
+| IRQ 0–81 | Çevre birimleri: EXTI, TIM, USART, DMA... | [Bölüm 17](17_exti.md) ve sonrası |
 
 Bu numaralar kodda tek bir enum'da: `IRQn_t` ([`code/drivers/stm32f407xx.h`](../code/drivers/stm32f407xx.h)). 82 satırı elle yazmak yerine [`tools/gen_irqn.py`](../tools/gen_irqn.py) onları startup'taki vektör tablosundan üretiyor; iki liste her zaman aynı sırada kalıyor.
 
@@ -163,7 +163,7 @@ NVIC->ISER[28 / 32] = 1u << (28 % 32);     /* TIM2'yi aç: |= değil, = */
 
 ---
 
-## 16.5 Öncelik ve İç İçe Geçme
+## 16.5 Öncelik: Kim Kimi Keser?
 
 Kural basit: <b>Bir kesme, sadece kendinden daha öncelikli (sayısı küçük) bir kesme tarafından kesilebilir.</b> Eşit öncelikli kesmeler birbirini kesemez; sırayla çalışırlar. Aynı anda pending olan iki kesmeden önce önceliği yüksek olan, öncelikler eşitse IRQ numarası küçük olan çalışır.
 
@@ -702,4 +702,4 @@ make basepri.lst
 
 ---
 
-[← Bölüm 15: GPIO Sürücüsü ve Sürücü Tasarımı](15_gpio.md) · [İçindekiler](README.md)
+[← Bölüm 15: GPIO Sürücüsü ve Sürücü Tasarımı](15_gpio.md) · [İçindekiler](README.md) · [Bölüm 17: EXTI: Harici Kesmeler →](17_exti.md)

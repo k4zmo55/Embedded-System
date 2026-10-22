@@ -65,6 +65,7 @@ typedef enum {
 
 gpio_status_t gpio_init(gpio_pin_t p, const gpio_config_t *cfg);
 void gpio_toggle(gpio_pin_t p);
+int gpio_port_index(const GPIO_TypeDef *port);    /* GPIOA -> 0 ... GPIOI -> 8, geçersiz -> -1 */
 
 static inline void gpio_write(gpio_pin_t p, int value)
 {
