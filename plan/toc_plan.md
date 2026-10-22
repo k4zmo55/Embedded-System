@@ -170,14 +170,14 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 ### Bölüm 7 — İşaretçiler ve Fonksiyon İşaretçileri
 
 - 7.1 Adres, işaretçi, `*` ve `&`; işaretçinin boyutu
-- 7.2 İşaretçi aritmetiği: tip boyutuna göre ilerleme, diziler ve işaretçilerin ilişkisi
-- 7.3 Dizgiler (string) ve `char *`; kendi `strlen`, `strcpy`, `memcpy`, `memset` uygulamalarımız
-- 7.4 `const` ile işaretçi: dört kombinasyon ve sağdan sola okuma kuralı
-- 7.5 İşaretçinin işaretçisi, işaretçi dizileri, çok boyutlu diziler
-- 7.6 `void *` ve genel (generic) fonksiyonlar
-- 7.7 Bir tamsayıyı adrese çevirmek: register'a işaretçiyle erişim (`*(volatile uint32_t *)0x40020C14`)
-- 7.8 Fonksiyon işaretçileri: söz dizimi, `typedef`, callback'ler, atlama tabloları (jump table), durum makinesi
-- 7.9 Tehlikeli işaretçiler: NULL, sarkan (dangling), başıboş (wild) işaretçi, hizasız erişim
+- 7.2 Adres aritmetiği, diziler, parametrede dizinin işaretçiye dönüşmesi
+- 7.3 Dizgiler; `strlen`, `strcpy`, `memcpy`, `memset`, `memmove`
+- 7.4 `const` ile işaretçiler: dört kombinasyon
+- 7.5 İşaretçinin işaretçisi
+- 7.6 `void *` ve genel fonksiyonlar
+- 7.7 Register'a işaretçiyle erişim; ofseti işaretçiye ekleme hatası
+- 7.8 Fonksiyon işaretçileri: callback, atlama tablosu; vektör tablosu
+- 7.9 NULL (STM32F4'te 0 adresi), sarkan işaretçi, hizasız erişim ve `memcpy`
 - <b>Mini proje:</b> Fonksiyon işaretçisi tablosuyla komut yorumlayıcı ("led on", "led off", "blink 3")
 - <b>Mülakat:</b> Canlı kodlama: `memcpy` (çakışan bölgeler için `memmove`), bağlı liste ters çevirme; `int (*fp[4])(int)` gibi bildirimleri okumak; "Adres 0x20000000'e 0xAA55 yaz"
 

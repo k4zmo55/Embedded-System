@@ -89,7 +89,7 @@ make macro_traps && ./macro_traps
 ```c
 #define SQUARE(x)    ((x) * (x))
 #define DOUBLE(x)    ((x) + (x))
-#define GPIOA_IDR    (*(volatile uint32_t *)(0x40020000u + 0x10u))   /* Lab 6.6 */
+#define GPIOA_IDR    (*(volatile uint32_t *)(0x40020000u + 0x10u))   /* Lab 7.4 */
 ```
 
 <b>2. Çift değerlendirme.</b> `MIN(a, b)` makrosu doğru parantezlense bile kazanan argümanı <b>iki kez</b> yazar: `((read_sensor()) < (25) ? (read_sensor()) : (25))`. Sensör iki kez okunur; ilk okuma 10, ikincisi 20 döndürdüğü için sonuç 10 değil 20. Bir register okuması, bir FIFO'dan veri çekme veya bir sayaç artırma da aynı şekilde iki kez yapılır.

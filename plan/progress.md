@@ -13,7 +13,7 @@ Son güncelleme: 2026-10-22
 | II — Gömülü Sistemler için C | 4 Veri tipleri | Sadeleştirildi | f963db0 |
 | | 5 Bit işlemleri | Sadeleştirildi | (bkz. git log) |
 | | 6 `volatile`, `const`, `static`, `extern` | Sadeleştirildi | (bkz. git log) |
-| | 7 İşaretçiler | <b>Sadeleştirilecek</b> | a5d22d5 |
+| | 7 İşaretçiler | Sadeleştirildi | (bkz. git log) |
 | | 8 Struct, union, register haritalama | <b>Sadeleştirilecek</b> | 5aa8841 |
 | | 9 Bellek yönetimi | <b>Sadeleştirilecek</b> | 72e7f0f |
 | | 10 Önişlemci ve makrolar | <b>Sadeleştirilecek</b> | 11f874d |
