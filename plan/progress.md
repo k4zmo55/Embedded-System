@@ -19,15 +19,16 @@ Son güncelleme: 2026-10-22
 | | 10 Önişlemci ve makrolar | Sadeleştirildi, onaylandı | (bkz. git log) |
 | III — Mimari, Derleme ve Açılış | 11 ARM Cortex-M4 mimarisi | Sadeleştirildi, onaylandı | (bkz. git log) |
 | | 12 Derleme süreci ve bellek haritası | Onaylandı | dbbdab4 |
-| | 13 Linker script ve startup: ileri konular | <b>Kontrol bekliyor</b> | (bkz. git log) |
-| IV — Temel Çevre Birimleri | 14 RCC (ilk sürücü bölümü) | <b>Sıradaki</b> | — |
+| | 13 Linker script ve startup: ileri konular | Onaylandı | 31a3250 |
+| IV — Temel Çevre Birimleri | 14 RCC: saat ağacı ve çevre birimi saatleri | <b>Kontrol bekliyor</b> | (bkz. git log) |
+| | 15 GPIO sürücüsü | <b>Sıradaki</b> | — |
 
-Tam kitap: 13 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş bölümlerin kontrol PDF'leri: `build/review/Embedded_System_Bolum_04.pdf` … `_11.pdf`. Bölüm 4–11 toplamı 60 229 kelimeden 29 575'e indi (~%51).
+Tam kitap: 14 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş bölümlerin kontrol PDF'leri: `build/review/Embedded_System_Bolum_04.pdf` … `_11.pdf`. Bölüm 4–11 toplamı 60 229 kelimeden 29 575'e indi (~%51).
 
 ## Sıradaki adımlar
 
-1. Kullanıcının Bölüm 13 düzeltmelerini işle (`build/review/Embedded_System_Bolum_13.pdf`).
-2. Bölüm 14'e (RCC) başla: Kısım IV'ün ilk bölümü; `python tools/link_chapter.py 14 14_... "Temel Çevre Birimleri"` (yeni kısım: book.toml'e `[[book.parts]]` elle eklenebilir). Bölüm 14, `code/13_linker_startup/common/` linker.ld ve startup.c'yi temel alabilir; kendi `SystemInit`'i (168 MHz) yazılacak (13.3'te söz verildi).
+1. Kullanıcının Bölüm 14 düzeltmelerini işle (`build/review/Embedded_System_Bolum_14.pdf`).
+2. Bölüm 15'e (GPIO sürücüsü) başla: `book.toml`'de "Temel Çevre Birimleri" kısmına ekle (`python tools/link_chapter.py 15 15_gpio.md "Temel Çevre Birimleri"`). Projeler `code/platform/` ve `code/drivers/` kullanır; `gpio.c/gpio.h` sürücüsü `code/drivers/`'a. `rcc_mco2_sysclk()` içindeki elle GPIO ayarı Bölüm 15'teki sürücüyle değiştirilebilir.
 3. Sonraki bölümleri yazarken `plan/toc_plan.md`'deki "(Bölüm N'den taşındı)" notlarına bak: Bölüm 4–11'den çıkarılan konular orada (ADC 21, SPI 24, UART 23, kritik bölge 16, DMA 28, fault 29, RTOS 31).
 4. GitHub: `github.com/k4zmo55/Embedded_System` deposu henüz yok. Kullanıcı boş depoyu açınca `git push -u origin main`.
 
@@ -49,6 +50,8 @@ Tam kitap: 13 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş
 5. Önsöz haritasını ve `plan/toc_plan.md`'yi elle güncelle; `python tools/book.py build`.
 
 ## Biriken notlar
+
+- Bölüm 14: `code/platform/` (Bölüm 13 common'ın kopyası) ve `code/drivers/rcc.{h,c}`, `rcc_calc.c` (host'ta da derlenir). `stm32f407xx.h`'e RCC_CR/PLLCFGR/CFGR bitleri ve FLASH_TypeDef eklendi. Görseller: `tools/rcc_shots.py`, `tools/rcc_doc_shots.py`. Bölüm 3'teki 'VOS'u ayarlamak gerekir' cümlesi düzeltildi (reset değeri zaten Scale 1).
 
 - Bölüm 13: `code/13_linker_startup/common/` (tam vektör tablosu, SystemInit, .ramfunc/.noinit/.ccmram/heap, syscalls.c) sonraki bölümlerin temeli olabilir. Görseller: `tools/linkstart_shots.py`, `tools/linkstart_doc_shots.py`; startup üretici `tools/gen_startup.py`. `-ffreestanding` olmadan `-O2 -nostdlib` Reset_Handler'daki döngüleri memcpy/memset'e çevirip bağlamayı bozuyor.
 

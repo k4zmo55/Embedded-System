@@ -34,6 +34,10 @@ Gömülü yazılıma sıfırdan başlayanlar için adım adım bir rehber: göm�
 - [Bölüm 12 — Derleme Süreci ve Bellek Haritası](build/12_build_process.md)
 - [Bölüm 13 — Linker Script ve Startup: İleri Konular](build/13_linker_startup.md)
 
+**Kısım IV — Temel Çevre Birimleri**
+
+- [Bölüm 14 — RCC: Saat Ağacı ve Çevre Birimi Saatleri](build/14_rcc.md)
+
 ## Bu Repo Nasıl Çalışır?
 
 | Yer | Ne var? |

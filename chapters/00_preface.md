@@ -59,7 +59,7 @@ Kitap bu katmanları aşağıdan yukarıya kurar. Her katman bir öncekinin üze
 | <b>III — Mimari, Derleme ve Açılış</b> | [11. ARM Cortex-M4 Mimarisi](11_cortex_m4.md) | Register'lar, MSP/PSP, modlar, istisna stack çerçevesi |
 | | [12. Derleme Süreci ve Bellek Haritası](12_build_process.md) | `-E`, `-S`, `-c`, link; ELF, `objcopy`, GCC bayrakları; adres uzayı, bus matrisi |
 | | [13. Linker Script ve Startup: İleri Konular](13_linker_startup.md) | Map dosyası, CCM ve `.noinit`, bütün kesmeleriyle vektör tablosu, C kütüphanesi |
-| <b>IV — Temel Çevre Birimleri</b> | 14. RCC: Saat Ağacı ve Çevre Birimi Saatleri | HSE + PLL ile 168 MHz, Flash bekleme durumları |
+| <b>IV — Temel Çevre Birimleri</b> | [14. RCC: Saat Ağacı ve Çevre Birimi Saatleri](14_rcc.md) | HSE + PLL ile 168 MHz, Flash bekleme durumları |
 | | 15. GPIO Sürücüsü | İlk sürücü API'n, buton ve debounce |
 | | 16. İstisnalar, Kesmeler ve NVIC | Öncelikler, pending/active, kritik bölge |
 | | 17. EXTI: Harici Kesmeler | Kesmeyle buton okuma |

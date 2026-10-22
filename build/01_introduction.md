@@ -182,7 +182,7 @@ Kitapta en çok kullanacağın parçalar (kılavuzun 7.5 ve 7.6 bölümlerinden)
 | LD1 (COM), LD2 (PWR) | ST-LINK'e bağlı | Programlama sırasında LD1 kırmızı-yeşil yanıp söner |
 | 3 eksenli ivmeölçer | SPI1 (PA5, PA6, PA7), CS = PE3 | Bölüm 24'te |
 | Ses DAC'ı | I2C1 (PB6, PB9) + I2S3 | Bölüm 25'te kimliğini okuyacağız |
-| X2 kristali | PH0, PH1 | 8 MHz HSE saat kaynağı (Bölüm 14) |
+| X2 kristali | PH0, PH1 | 8 MHz HSE saat kaynağı ([Bölüm 14](14_rcc.md)) |
 | P1, P2 başlıkları | Bütün pinler | Breadboard'a bağlantı için |
 
 ### Blok şeması

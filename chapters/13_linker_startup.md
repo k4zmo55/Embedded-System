@@ -233,7 +233,7 @@ __attribute__((weak)) void SystemInit(void)
 ```
 
 - <b>Neden main'den önce?</b> Bazı ayarlar programın geri kalanından önce yapılmalı. FPU kapalıyken tek bir `float` komutu UsageFault üretir ([11.9](11_cortex_m4.md#119-fpuyu-açmak)); derleyici `-mfloat-abi=hard` ile `main`'in ilk satırlarında bile FPU komutu kullanabilir.
-- <b>Neden weak?</b> Varsayılan sürüm sadece FPU'yu açıyor. Bölüm 14'te saati 168 MHz'e çıkaran kendi `SystemInit`'imizi yazacağız; aynı adla yazılan normal fonksiyon weak olanın yerini alır, startup'a dokunmak gerekmez (Lab 13.3).
+- <b>Neden weak?</b> Varsayılan sürüm sadece FPU'yu açıyor. [Bölüm 14](14_rcc.md)'te saati 168 MHz'e çıkaran kendi `SystemInit`'imizi yazacağız; aynı adla yazılan normal fonksiyon weak olanın yerini alır, startup'a dokunmak gerekmez (Lab 13.3).
 - `main` dönerse: Reset_Handler'ın sonundaki sonsuz döngüye düşer. Gömülü programda `main` dönmemeli; dönerse bunun bir hata olduğunu bil.
 
 > [!NOTE]

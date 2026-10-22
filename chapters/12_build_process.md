@@ -232,8 +232,8 @@ Bu ayrım iki yerde karşına çıkar:
 
 | Nerede? | Ne demek? |
 |---|---|
-| Saati açmak | Her çevre biriminin saati bağlı olduğu bus'ın register'ında açılır: GPIOD AHB1'de → `RCC_AHB1ENR`; USART2 APB1'de → `RCC_APB1ENR` (Bölüm 14) |
-| Saat hızı | APB1 en çok 42 MHz, APB2 84 MHz, AHB 168 MHz; baud rate ve zamanlayıcı hesapları buna göre yapılır (Bölüm 14, 19, 22) |
+| Saati açmak | Her çevre biriminin saati bağlı olduğu bus'ın register'ında açılır: GPIOD AHB1'de → `RCC_AHB1ENR`; USART2 APB1'de → `RCC_APB1ENR` ([Bölüm 14](14_rcc.md)) |
+| Saat hızı | APB1 en çok 42 MHz, APB2 84 MHz, AHB 168 MHz; baud rate ve zamanlayıcı hesapları buna göre yapılır ([Bölüm 14](14_rcc.md), 19, 22) |
 
 Hangi çevre biriminin hangi bus'ta olduğunu {{docs.rm}}'deki register sınır adresleri tablosu (Table 1) söyler; 1.7'de GPIOD'nin satırında AHB1 yazdığını görmüştük.
 

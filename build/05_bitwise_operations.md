@@ -398,7 +398,7 @@ make
 
 - `0xA800 0000` (`GPIOA_MODER`'in reset değeri): PA13, PA14, PA15 alternate function (hata ayıklama pinleri), diğerleri giriş.
 - `USART_SR` reset değeri `0xC0`: TXE ve TC 1, yani gönderme tamponu boş.
-- `RCC_PLLCFGR` alanlarının anlamını saat bölümünde (Bölüm 14) göreceksin.
+- `RCC_PLLCFGR` alanlarının anlamını saat bölümünde ([Bölüm 14](14_rcc.md)) göreceksin.
 
 <b>Genişletme:</b> `GPIOx_AFRL` register'ını tabloya ekle.
 

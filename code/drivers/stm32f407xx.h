@@ -6,6 +6,7 @@
  *   - Taban adresleri: Tablo 1 "STM32F4xx register boundary addresses" (s. 64-65)
  *   - RCC: Bölüm 7.3, Tablo 35 "RCC register map and reset values" (s. 266)
  *   - GPIO: Bölüm 8.4, Tablo 40 "GPIO register map and reset values" (s. 289)
+ *   - FLASH_ACR: Bölüm 3.9.1 (s. 98)
  *
  * Kurallar:
  *   - Her çevre birimi bir struct; alanlar RM0090'daki sırayla, ofsetler _Static_assert ile
@@ -149,7 +150,73 @@ _Static_assert(offsetof(RCC_TypeDef, PLLI2SCFGR) == 0x84u, "RCC PLLI2SCFGR");
 /* RCC_AHB1ENR: GPIO saatleri (bit 0..8 = GPIOA..GPIOI) */
 #define RCC_AHB1ENR_GPIOAEN_Pos   0u
 #define RCC_AHB1ENR_GPIOAEN_Msk   (1u << RCC_AHB1ENR_GPIOAEN_Pos)
+#define RCC_AHB1ENR_GPIOCEN_Pos   2u
+#define RCC_AHB1ENR_GPIOCEN_Msk   (1u << RCC_AHB1ENR_GPIOCEN_Pos)
 #define RCC_AHB1ENR_GPIODEN_Pos   3u
 #define RCC_AHB1ENR_GPIODEN_Msk   (1u << RCC_AHB1ENR_GPIODEN_Pos)
+
+/* RCC_CR (RM0090 7.3.1) — Bölüm 14 */
+#define RCC_CR_HSION_Msk          (1u << 0)
+#define RCC_CR_HSIRDY_Msk         (1u << 1)
+#define RCC_CR_HSEON_Msk          (1u << 16)
+#define RCC_CR_HSERDY_Msk         (1u << 17)
+#define RCC_CR_HSEBYP_Msk         (1u << 18)
+#define RCC_CR_CSSON_Msk          (1u << 19)
+#define RCC_CR_PLLON_Msk          (1u << 24)
+#define RCC_CR_PLLRDY_Msk         (1u << 25)
+
+/* RCC_PLLCFGR (RM0090 7.3.2) */
+#define RCC_PLLCFGR_PLLM_Pos      0u        /* 6 bit, 2..63   */
+#define RCC_PLLCFGR_PLLM_Msk      (0x3Fu << RCC_PLLCFGR_PLLM_Pos)
+#define RCC_PLLCFGR_PLLN_Pos      6u        /* 9 bit, 50..432 */
+#define RCC_PLLCFGR_PLLN_Msk      (0x1FFu << RCC_PLLCFGR_PLLN_Pos)
+#define RCC_PLLCFGR_PLLP_Pos      16u       /* 2 bit: 00=/2, 01=/4, 10=/6, 11=/8 */
+#define RCC_PLLCFGR_PLLP_Msk      (0x3u << RCC_PLLCFGR_PLLP_Pos)
+#define RCC_PLLCFGR_PLLSRC_Msk    (1u << 22) /* 0: HSI, 1: HSE */
+#define RCC_PLLCFGR_PLLQ_Pos      24u       /* 4 bit, 2..15   */
+#define RCC_PLLCFGR_PLLQ_Msk      (0xFu << RCC_PLLCFGR_PLLQ_Pos)
+
+/* RCC_CFGR (RM0090 7.3.3) */
+#define RCC_CFGR_SW_Pos           0u        /* 00: HSI, 01: HSE, 10: PLL */
+#define RCC_CFGR_SW_Msk           (0x3u << RCC_CFGR_SW_Pos)
+#define RCC_CFGR_SWS_Pos          2u        /* SW ile aynı kodlar, durum */
+#define RCC_CFGR_SWS_Msk          (0x3u << RCC_CFGR_SWS_Pos)
+#define RCC_CFGR_SW_HSI           0u
+#define RCC_CFGR_SW_HSE           1u
+#define RCC_CFGR_SW_PLL           2u
+#define RCC_CFGR_HPRE_Pos         4u        /* 0xxx: /1, 1000: /2 ... 1111: /512 */
+#define RCC_CFGR_HPRE_Msk         (0xFu << RCC_CFGR_HPRE_Pos)
+#define RCC_CFGR_PPRE1_Pos        10u       /* 0xx: /1, 100: /2, 101: /4, 110: /8, 111: /16 */
+#define RCC_CFGR_PPRE1_Msk        (0x7u << RCC_CFGR_PPRE1_Pos)
+#define RCC_CFGR_PPRE2_Pos        13u
+#define RCC_CFGR_PPRE2_Msk        (0x7u << RCC_CFGR_PPRE2_Pos)
+#define RCC_CFGR_MCO2PRE_Pos      27u       /* 0xx: /1, 100: /2 ... 111: /5 */
+#define RCC_CFGR_MCO2PRE_Msk      (0x7u << RCC_CFGR_MCO2PRE_Pos)
+#define RCC_CFGR_MCO2_Pos         30u       /* 00: SYSCLK, 01: PLLI2S, 10: HSE, 11: PLL */
+#define RCC_CFGR_MCO2_Msk         (0x3u << RCC_CFGR_MCO2_Pos)
+
+/* ------------------------------------------------------------------ */
+/* FLASH arayüzü (RM0090 3.9) — Bölüm 14                               */
+/* ------------------------------------------------------------------ */
+#define FLASH_R_BASE      (AHB1PERIPH_BASE + 0x3C00u)
+
+typedef struct {
+    __IO uint32_t ACR;         /* 0x00 erişim kontrol: bekleme, önbellek */
+    __IO uint32_t KEYR;        /* 0x04                                */
+    __IO uint32_t OPTKEYR;     /* 0x08                                */
+    __IO uint32_t SR;          /* 0x0C                                */
+    __IO uint32_t CR;          /* 0x10                                */
+    __IO uint32_t OPTCR;       /* 0x14                                */
+} FLASH_TypeDef;
+
+_Static_assert(offsetof(FLASH_TypeDef, OPTCR) == 0x14u, "FLASH OPTCR");
+
+#define FLASH   ((FLASH_TypeDef *)FLASH_R_BASE)
+
+#define FLASH_ACR_LATENCY_Pos     0u        /* bekleme durumu sayısı, 0..7 */
+#define FLASH_ACR_LATENCY_Msk     (0x7u << FLASH_ACR_LATENCY_Pos)
+#define FLASH_ACR_PRFTEN_Msk      (1u << 8) /* önden okuma */
+#define FLASH_ACR_ICEN_Msk        (1u << 9) /* komut önbelleği */
+#define FLASH_ACR_DCEN_Msk        (1u << 10)/* veri önbelleği */
 
 #endif /* STM32F407XX_H */

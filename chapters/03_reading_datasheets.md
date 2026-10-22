@@ -182,7 +182,7 @@ Datasheet'teki değerler üç gruptadır:
 
 <sub>Kaynak: {{docs.ds}} {{docs.ds_rev}}, Bölüm 6.3.1, Table 14 "General operating conditions", s. 81</sub>
 
-- ① AHB saati (HCLK) en çok <b>168 MHz</b>, ama sadece `PWR_CR` register'ındaki VOS biti 1 iken; 0 iken sınır 144 MHz. 168 MHz'e çıkmak için saatten önce gerilim ölçeğini ayarlamak gerekir (Bölüm 14).
+- ① AHB saati (HCLK) en çok <b>168 MHz</b>, ama sadece `PWR_CR` register'ındaki VOS biti 1 iken; 0 iken sınır 144 MHz. VOS'un reset değeri 1'dir; [Bölüm 14](14_rcc.md)'te 168 MHz'e çıkarken buna dokunmayacağız.
 - ② APB1 en çok <b>42 MHz</b>, ③ APB2 en çok <b>84 MHz</b>. 168 MHz'lik sistem saatini APB1'e 4'e, APB2'ye 2'ye bölerek vermek zorundasın.
 - ④ Besleme gerilimi V<sub>DD</sub> <b>1,8 – 3,6 V</b>.
 
@@ -542,7 +542,7 @@ Yonganın sembolü bir kutudur; her bacak kutunun kenarında adı (PD12) ve numa
 - <b>SB13, SB14</b> üzerindeki kırmızı çarpı: Bu lehim köprüleri açık; yani PH0/PH1 kristale ayrılmış, başlıklara çıkmıyor.
 - <b>MCO</b> etiketi: Alternatif olarak ST-LINK'in ürettiği 8 MHz saatin buraya verilebileceğini gösterir ({{docs.um}} 7.11.1); varsayılan durumda takılı değil.
 
-Bölüm 14'te 168 MHz'e çıkarken kullanacağımız {{board.hse}}'lik HSE'nin kaynağı bu kristaldir.
+[Bölüm 14](14_rcc.md)'te 168 MHz'e çıkarken kullanacağımız {{board.hse}}'lik HSE'nin kaynağı bu kristaldir.
 
 ---
 

@@ -265,17 +265,19 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ### Bölüm 14 — RCC: Saat Ağacı ve Çevre Birimi Saatleri
 
-- 14.1 Saat neden gerekli? Saat ağacının (clock tree) okunması (RM0090 Figure 21 alıntısı)
-- 14.2 Saat kaynakları: HSI (16 MHz RC), HSE (8 MHz kristal), LSI, LSE
-- 14.3 PLL: M, N, P, Q bölücüleri, VCO aralığı, 168 MHz ve USB için 48 MHz hesabı
-- 14.4 AHB, APB1, APB2 ön bölücüleri; zamanlayıcı saatinin ×2 kuralı
-- 14.5 Flash bekleme durumları (latency) ve gerilim aralığı tablosu
-- 14.6 Adım adım 168 MHz'e çıkmak: HSE'yi aç → PLL'i ayarla → Flash latency → saat kaynağını değiştir
-- 14.7 Çevre birimi saatini açmak/kapatmak ve çevre birimini resetlemek (`AHB1ENR`, `AHB1RSTR`...)
-- 14.8 MCO pini ile saati osiloskop/lojik analizörle ölçmek
-- 14.9 Clock Security System (CSS) ve HSE arızası
-- <b>Mini proje:</b> Saat yapılandırma sürücüsü + LED yanıp sönme hızıyla saat değişimini gözlemlemek
-- <b>Mülakat:</b> "Çevre birimi neden çalışmıyor?" (saat açılmamış); PLL hesabı; Flash latency neden gerekir; güç tüketimi ile saat ilişkisi
+- 14.1 Saat ağacı (RM0090 Figure 21 alıntısı)
+- 14.2 Saat kaynakları: HSI, HSE (kartta 8 MHz, UM1472 7.11), LSI, LSE
+- 14.3 PLL hesabı: `RCC_PLLCFGR` alıntısı, sınırlar, 8 MHz → 168 MHz (M=4, N=168, P=2, Q=7)
+- 14.4 Bus bölücüleri (`RCC_CFGR` alıntısı), zamanlayıcı saatinin ×2 kuralı
+- 14.5 Flash bekleme durumları (Table 11), `FLASH_ACR`; VOS reset değeri yeterli
+- 14.6 Adım adım 168 MHz (`RCC_CR` alıntısı): `code/drivers/rcc.c`, zaman aşımlı bekleme, objdump ile doğrulama, `SystemInit`, `rcc_clocks_from_regs()`
+- 14.7 Çevre birimi saati ve reset register'ları; errata ES0182 2.2.13
+- 14.8 MCO ile saati ölçmek
+- 14.9 Clock Security System
+- <b>Mini proje:</b> aynı döngüyle LED'in 16 MHz ve 168 MHz'deki hızı
+- <b>Lab:</b> MCO2 ile SYSCLK/4, PLL ayar arayıcı (host), saat hesabının birim testi (host)
+- <b>Mülakat:</b> "Çevre birimi neden çalışmıyor?"; PLL hesabı; Flash latency; güç ve saat; sonsuz bekleme; ×2 kuralı
+- Kod düzeni: Kısım IV'ten itibaren `code/platform/` (startup, linker, syscalls) + `code/drivers/` (başlık ve sürücüler).
 
 ### Bölüm 15 — GPIO Sürücüsü
 
