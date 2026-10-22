@@ -268,7 +268,7 @@ Derleme bayraklarının anlamı:
 | `-ffreestanding` | İşletim sistemi ve standart kütüphane yok; derleyici `main` hakkında varsayım yapmasın |
 | `-Wl,-Map=build/blink.map` | `-Wl,` ile başlayan bayrak linker'a gider. Map dosyası neyin hangi adrese konduğunu listeler. |
 
-`-mcpu`, `-O` seviyeleri ve diğer bayraklar Bölüm 12'de ayrıntılı ele alınacak. Şimdilik bu Makefile'ı her projede kullanabilirsin.
+`-mcpu`, `-O` seviyeleri ve diğer bayraklar [Bölüm 12](12_build_process.md)'de ayrıntılı ele alınacak. Şimdilik bu Makefile'ı her projede kullanabilirsin.
 
 ---
 

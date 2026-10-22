@@ -24,7 +24,7 @@ chapters = ["04_data_types.md", "05_bitwise_operations.md", "06_keywords.md", "0
 
 [[book.parts]]
 title = "Mimari, Derleme ve Açılış"
-chapters = ["11_cortex_m4.md"]
+chapters = ["11_cortex_m4.md", "12_build_process.md"]
 
 # ---------------------------------------------------------------------------
 

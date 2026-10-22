@@ -76,7 +76,7 @@ Blok şeması yonganın haritasıdır. Bir çevre biriminin hangi bus'a bağlı 
 
 <sub>Kaynak: {{docs.ds}} {{docs.ds_rev}}, Figure 5 "STM32F40xxx block diagram", s. 20</sub>
 
-- ① <b>Cortex-M4 çekirdeği</b> (168 MHz, FPU, MPU, NVIC, debug birimleri). Sağındaki dikey blok, çekirdeği ve DMA'ları belleklere ve çevre birimlerine bağlayan <b>bus matrisidir</b> (Bölüm 12).
+- ① <b>Cortex-M4 çekirdeği</b> (168 MHz, FPU, MPU, NVIC, debug birimleri). Sağındaki dikey blok, çekirdeği ve DMA'ları belleklere ve çevre birimlerine bağlayan <b>bus matrisidir</b> ([Bölüm 12](12_build_process.md)).
 - ② <b>AHB1, 168 MHz</b>: Hızlı çevre birimlerinin bus'ı. GPIO portları, DMA'lar ve RCC buradadır.
 - ③ <b>APB2, en çok 84 MHz</b>: Daha yavaş bir çevre birimi bus'ı; USART1/6, SPI1, ADC'ler, TIM1/8/9/10/11, SYSCFG, EXTI.
 - ④ <b>APB1, en çok 42 MHz</b>: En yavaş bus; USART2/3, UART4/5, I2C'ler, SPI2/3, CAN'ler, TIM2–7/12–14.

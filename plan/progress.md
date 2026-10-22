@@ -10,24 +10,24 @@ Son güncelleme: 2026-10-22
 | I — Başlarken | 1 Giriş ve geliştirme ortamı | Onaylandı (1.9 tablosu ve Bölüm 2'ye bağlantılar güncellendi) | 533200e |
 | | 2 Proje dosyaları: make, CMake, linker, startup | Onaylandı | d4fffac |
 | | 3 Datasheet okumak | Onaylandı | 402f66a |
-| II — Gömülü Sistemler için C | 4 Veri tipleri | Sadeleştirildi, <b>kontrol bekliyor</b> | f963db0 |
-| | 5 Bit işlemleri | Sadeleştirildi, <b>kontrol bekliyor</b> | (bkz. git log) |
-| | 6 `volatile`, `const`, `static`, `extern` | Sadeleştirildi, <b>kontrol bekliyor</b> | (bkz. git log) |
-| | 7 İşaretçiler | Sadeleştirildi, <b>kontrol bekliyor</b> | (bkz. git log) |
-| | 8 Struct, union, register haritalama | Sadeleştirildi, <b>kontrol bekliyor</b> | (bkz. git log) |
-| | 9 Bellek yönetimi | Sadeleştirildi, <b>kontrol bekliyor</b> | (bkz. git log) |
-| | 10 Önişlemci ve makrolar | Sadeleştirildi, <b>kontrol bekliyor</b> | (bkz. git log) |
-| III — Mimari, Derleme ve Açılış | 11 ARM Cortex-M4 mimarisi | Sadeleştirildi, <b>kontrol bekliyor</b> | (bkz. git log) |
-| | 12 Derleme süreci ve bellek haritası | <b>Sıradaki</b> | — |
-| | 13 Linker script ve startup: ileri konular | Bekliyor | — |
+| II — Gömülü Sistemler için C | 4 Veri tipleri | Sadeleştirildi, onaylandı | f963db0 |
+| | 5 Bit işlemleri | Sadeleştirildi, onaylandı | (bkz. git log) |
+| | 6 `volatile`, `const`, `static`, `extern` | Sadeleştirildi, onaylandı | (bkz. git log) |
+| | 7 İşaretçiler | Sadeleştirildi, onaylandı | (bkz. git log) |
+| | 8 Struct, union, register haritalama | Sadeleştirildi, onaylandı | (bkz. git log) |
+| | 9 Bellek yönetimi | Sadeleştirildi, onaylandı | (bkz. git log) |
+| | 10 Önişlemci ve makrolar | Sadeleştirildi, onaylandı | (bkz. git log) |
+| III — Mimari, Derleme ve Açılış | 11 ARM Cortex-M4 mimarisi | Sadeleştirildi, onaylandı | (bkz. git log) |
+| | 12 Derleme süreci ve bellek haritası | <b>Kontrol bekliyor</b> | (bkz. git log) |
+| | 13 Linker script ve startup: ileri konular | <b>Sıradaki</b> | — |
 | IV — Temel Çevre Birimleri | 14 RCC (ilk sürücü bölümü) | Bekliyor | — |
 
-Tam kitap: 11 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş bölümlerin kontrol PDF'leri: `build/review/Embedded_System_Bolum_04.pdf` … `_11.pdf`. Bölüm 4–11 toplamı 60 229 kelimeden 29 575'e indi (~%51).
+Tam kitap: 12 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş bölümlerin kontrol PDF'leri: `build/review/Embedded_System_Bolum_04.pdf` … `_11.pdf`. Bölüm 4–11 toplamı 60 229 kelimeden 29 575'e indi (~%51).
 
 ## Sıradaki adımlar
 
-1. Kullanıcının sadeleştirilmiş Bölüm 4–11 için düzeltmelerini işle.
-2. Bölüm 12'ye başla (derleme süreci + GCC bayrakları + bellek haritası + bit-banding). `book.toml`'de Kısım III var; `python tools/link_chapter.py 12 12_... "Mimari, Derleme ve Açılış"`. Yeni bölümler de sade tarzda yazılır: bir kavram ilk kullanıldığı yerde, kullanıldığı kadar; bölüm sonu kısımları 3–6 madde.
+1. Kullanıcının Bölüm 12 düzeltmelerini işle (`build/review/Embedded_System_Bolum_12.pdf`).
+2. Bölüm 13'e başla (linker script ve startup: ileri konular; plandaki 13.x maddeleri). `python tools/link_chapter.py 13 13_... "Mimari, Derleme ve Açılış"`; araç CRLF yüzünden book.toml'ü güncellemeyebilir, `grep` ile kontrol et. Yeni bölümler de sade tarzda yazılır: bir kavram ilk kullanıldığı yerde, kullanıldığı kadar; bölüm sonu kısımları 3–6 madde.
 3. Sonraki bölümleri yazarken `plan/toc_plan.md`'deki "(Bölüm N'den taşındı)" notlarına bak: Bölüm 4–11'den çıkarılan konular orada (ADC 21, SPI 24, UART 23, kritik bölge 16, DMA 28, fault 29, RTOS 31).
 4. GitHub: `github.com/k4zmo55/Embedded_System` deposu henüz yok. Kullanıcı boş depoyu açınca `git push -u origin main`.
 

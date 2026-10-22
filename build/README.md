@@ -27,3 +27,4 @@
 **Kısım III — Mimari, Derleme ve Açılış**
 
 - [Bölüm 11 — ARM Cortex-M4 Mimarisi](11_cortex_m4.md)
+- [Bölüm 12 — Derleme Süreci ve Bellek Haritası](12_build_process.md)

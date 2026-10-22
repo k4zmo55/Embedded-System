@@ -23,7 +23,7 @@ STM32F407 iki katmandan oluşur: Arm'ın tasarladığı <b>Cortex-M4 işlemcisi<
 - ① <b>NVIC</b>: Kesmeleri önceliklendirip işlemciye iletir. Çekirdeğin bir parçası olduğu için kesme gecikmesi kısadır (12 çevrim). Bölüm 16'da.
 - ② <b>İşlemci çekirdeği ve FPU</b>: Komutları çalıştıran kısım; FPU `float` işlemlerini donanımda yapar ([11.9](#119-fpuyu-açmak)).
 - ③ <b>MPU</b>: Belleği bölgelere ayırıp erişim hakkı verir (Bölüm 29).
-- ④ <b>Bus matrisi</b>: İşlemci Flash'tan komut çekerken aynı anda RAM'den veri okuyabilir (Bölüm 12).
+- ④ <b>Bus matrisi</b>: İşlemci Flash'tan komut çekerken aynı anda RAM'den veri okuyabilir ([Bölüm 12](12_build_process.md)).
 
 Debug birimleri, [Bölüm 1](01_introduction.md)'de kullandığın SWD bağlantısının arkasındaki donanımdır; GDB'nin breakpoint'leri bunları kullanır.
 
