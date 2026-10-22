@@ -1,0 +1,55 @@
+# Lab 2.2 çözümü: steps/Makefile'a size, disasm ve rebuild hedefleri eklendi.
+# steps/ klasörüne kopyalayıp dene:
+#   make -f Makefile.extra size
+#   make -f Makefile.extra disasm      -> build/blink.lst
+#   make -f Makefile.extra rebuild
+
+PROG     = blink
+SRCS     = main.c led.c startup.c
+LDSCRIPT = linker.ld
+BUILD    = build
+
+CC      = arm-none-eabi-gcc
+OBJCOPY = arm-none-eabi-objcopy
+OBJDUMP = arm-none-eabi-objdump
+SIZE    = arm-none-eabi-size
+
+CPU     = -mcpu=cortex-m4 -mthumb
+CFLAGS  = $(CPU) -O0 -g -Wall -Wextra -ffreestanding -MMD -MP
+LDFLAGS = $(CPU) -nostdlib -T $(LDSCRIPT) -Wl,-Map=$(BUILD)/$(PROG).map
+
+OBJS = $(SRCS:%.c=$(BUILD)/%.o)
+DEPS = $(OBJS:.o=.d)
+
+all: $(BUILD)/$(PROG).bin
+
+$(BUILD)/$(PROG).elf: $(OBJS) $(LDSCRIPT)
+	$(CC) $(LDFLAGS) $(OBJS) -o $@
+	$(SIZE) $@
+
+$(BUILD)/$(PROG).bin: $(BUILD)/$(PROG).elf
+	$(OBJCOPY) -O binary $< $@
+
+$(BUILD)/%.o: %.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# ---- Lab 2.2: yeni hedefler ---------------------------------------------------
+size: $(BUILD)/$(PROG).elf
+	$(SIZE) -Ax $<
+
+disasm: $(BUILD)/$(PROG).elf
+	$(OBJDUMP) -d -S $< > $(BUILD)/$(PROG).lst
+
+rebuild: clean all
+# -------------------------------------------------------------------------------
+
+flash: $(BUILD)/$(PROG).elf
+	openocd -f board/stm32f4discovery.cfg -c "program $< verify reset exit"
+
+clean:
+	rm -rf $(BUILD)
+
+-include $(DEPS)
+
+.PHONY: all size disasm rebuild flash clean

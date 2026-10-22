@@ -1,4 +1,4 @@
-"""Bölüm 2 için terminal görüntüleri.
+"""Bölüm 3 için terminal görüntüleri.
 
 pdfgrep çıktısı, belgelerin gerçek metninden (sources/text/) üretilir; metin yoksa
 görüntü atlanır. GDB oturumu temsilidir; adresler ve alan adları RM0090'dan.
@@ -45,8 +45,8 @@ else:
     print("  atlandı (sources/text yok): 01_pdfgrep.png")
 
 # 2) GDB ile kimlik register'larını okumak (temsili; satır ve adres gerçek ELF'ten)
-PATH = "~/Embedded_System/code/02_reading_datasheets/chip_id"
-CHIP = ROOT / "code" / "02_reading_datasheets" / "chip_id"
+PATH = "~/Embedded_System/code/03_reading_datasheets/chip_id"
+CHIP = ROOT / "code" / "03_reading_datasheets" / "chip_id"
 src = (CHIP / "main.c").read_text(encoding="utf-8").splitlines()
 LINE = next(i + 1 for i, ln in enumerate(src) if "RCC_AHB1ENR |= (1u << 3);" in ln)
 dis = run(["arm-none-eabi-objdump", "-dl", "chip_id.elf"], cwd=CHIP)

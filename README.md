@@ -15,17 +15,22 @@ Gömülü yazılıma sıfırdan başlayanlar için adım adım bir rehber: göm�
 **Kısım I — Başlarken**
 
 - [Bölüm 1 — Gömülü Sistemlere Giriş ve Geliştirme Ortamı](build/01_introduction.md)
-- [Bölüm 2 — Datasheet ve Reference Manual Okumak](build/02_reading_datasheets.md)
+- [Bölüm 2 — Proje Dosyaları: make, CMake, Linker Script ve Startup](build/02_build_system.md)
+- [Bölüm 3 — Datasheet ve Reference Manual Okumak](build/03_reading_datasheets.md)
 
 **Kısım II — Gömülü Sistemler için C**
 
-- [Bölüm 3 — Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](build/03_data_types.md)
-- [Bölüm 4 — Bit Düzeyinde İşlemler](build/04_bitwise_operations.md)
-- [Bölüm 5 — `volatile`, `const`, `static`, `extern`: Anahtar Kelimeler ve Bellek](build/05_keywords.md)
-- [Bölüm 6 — İşaretçiler ve Fonksiyon İşaretçileri](build/06_pointers.md)
-- [Bölüm 7 — Struct, Union, Bit-field ve Register Haritalama](build/07_structs.md)
-- [Bölüm 8 — Bellek Yönetimi: Stack, Heap ve Statik Bellek](build/08_memory.md)
-- [Bölüm 9 — Önişlemci, Makrolar ve Inline Fonksiyonlar](build/09_preprocessor.md)
+- [Bölüm 4 — Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](build/04_data_types.md)
+- [Bölüm 5 — Bit Düzeyinde İşlemler](build/05_bitwise_operations.md)
+- [Bölüm 6 — `volatile`, `const`, `static`, `extern`: Anahtar Kelimeler ve Bellek](build/06_keywords.md)
+- [Bölüm 7 — İşaretçiler ve Fonksiyon İşaretçileri](build/07_pointers.md)
+- [Bölüm 8 — Struct, Union, Bit-field ve Register Haritalama](build/08_structs.md)
+- [Bölüm 9 — Bellek Yönetimi: Stack, Heap ve Statik Bellek](build/09_memory.md)
+- [Bölüm 10 — Önişlemci, Makrolar ve Inline Fonksiyonlar](build/10_preprocessor.md)
+
+**Kısım III — Mimari, Derleme ve Açılış**
+
+- [Bölüm 11 — ARM Cortex-M4 Mimarisi](build/11_cortex_m4.md)
 
 ## Bu Repo Nasıl Çalışır?
 

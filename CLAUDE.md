@@ -34,7 +34,7 @@ Bu repo, ARM Cortex-M4 (STM32F407, STM32F4DISCOVERY kartı) üzerinde register s
 
 ## Kod kuralları
 
-- Hedef: STM32F407VGT6, HAL ve CubeMX yok. Register erişimi önce elle adresle (ilk bölümler), [Bölüm 7]'den sonra kendi `code/drivers/stm32f407xx.h` başlığımızla.
+- Hedef: STM32F407VGT6, HAL ve CubeMX yok. Register erişimi önce elle adresle (ilk bölümler), [Bölüm 8]'den sonra kendi `code/drivers/stm32f407xx.h` başlığımızla.
 - Kitaptaki her kod `code/` altında derlenebilir olmalı: `arm-none-eabi-gcc -Wall -Wextra` uyarısız derlenir. Host'ta çalışan C örnekleri (Kısım II) `gcc` ile derlenip çalıştırılır ve gerçek çıktısı görüntüye konur.
 - Terminal görüntülerinde mümkünse gerçek çıktı kullanılır (`term_shots.run()`): `size`, `objdump`, `nm`, host programlarının çıktısı. Kartta çalışan şeylerin çıktısı (OpenOCD, GDB, UART) temsilidir.
 - Yorumlar Türkçe, dosya başında ne yaptığını ve nasıl derlendiğini anlatan blok yorum. Register adları ve bit adları RM0090'daki gibi (`RCC_AHB1ENR`, `GPIODEN`).

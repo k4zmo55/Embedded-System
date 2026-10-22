@@ -1,4 +1,4 @@
-"""Bölüm 9 (önişlemci) için belge alıntıları: C11 __VA_ARGS__, # ve ## operatörleri,
+"""Bölüm 10 (önişlemci) için belge alıntıları: C11 __VA_ARGS__, # ve ## operatörleri,
 hazır makrolar (__FILE__, __LINE__), inline'ın metin değiştirme olmadığı.
 
 Kullanım: python tools/preproc_doc_shots.py [çıktı klasörü]

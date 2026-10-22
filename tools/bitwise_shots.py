@@ -1,4 +1,4 @@
-"""Bölüm 4 için terminal görüntüleri.
+"""Bölüm 5 için terminal görüntüleri.
 
 Bütün çıktılar gerçektir: host programları gcc ile derlenip çalıştırılır, Cortex-M4
 kodu arm-none-eabi-gcc ve objdump çıktısından alınır.
@@ -14,8 +14,8 @@ from book import ROOT
 
 set_default_out("images/bitwise")
 
-CODE = ROOT / "code" / "04_bitwise"
-PATH = "~/Embedded_System/code/04_bitwise"
+CODE = ROOT / "code" / "05_bitwise"
+PATH = "~/Embedded_System/code/05_bitwise"
 TITLE = f"mehmet@ubuntu: {PATH}"
 MAKE = shutil.which("make") or "mingw32-make"
 

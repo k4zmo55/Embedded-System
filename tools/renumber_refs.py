@@ -15,16 +15,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# 2026-10-21: Kısım III kısaltıldı. Eski 11+12 -> 11, eski 13+14 -> 12, 15.. -> 13..
-MAP = {n: n for n in range(1, 11)}
-MAP.update({11: 11, 12: 11, 13: 12, 14: 12})
-MAP.update({n: n - 2 for n in range(15, 39)})
+# 2026-10-22: Bölüm 2 (proje dosyaları: make, CMake, linker, startup) eklendi; eski 2..32 bir
+# kaydı. Eski 33 (Make/CMake) kaldırıldı: GCC bayrakları yeni 12'ye (derleme süreci) taşındı.
+# (Önceki eşleme, 2026-10-21: eski 11+12 -> 11, eski 13+14 -> 12, 15.. -> 13..)
+MAP = {1: 1}
+MAP.update({n: n + 1 for n in range(2, 33)})
+MAP.update({33: 12, 34: 34, 35: 35, 36: 36})
+SKIP_FILES = ("02_build_system", "buildsys")      # yeni bölümün dosyaları zaten yeni numaralı
 
 NUM = r"\d+(?![.\d])"
 SEP = r"(?:\s*(?:,|ve|–|-)\s*)"
 PAT = re.compile(rf"(?<!\[)Bölüm ({NUM}(?:{SEP}{NUM})*)('\w+)?")
 SKIP_LINE = re.compile(r"<i>.*</i>|Yiu|Kernighan|Linden|Reek|Barr|Beningo|Noviello|White|"
-                       r"RM0090|PM0214|DS8626|UM1472|AAPCS|IHI 0042|N1570|docs\.|belgenin")
+                       r"RM0090|PM0214|DS8626|UM1472|AAPCS|IHI 0042|N1570|docs\.|belgenin|F42x|STM32F405/407")
 
 # Sayının okunuşunun son kelimesi: (son ünlü kalın mı, sert ünsüzle mi bitiyor, ünlüyle mi bitiyor)
 _ONES = {1: "bir", 2: "iki", 3: "üç", 4: "dört", 5: "beş", 6: "altı", 7: "yedi", 8: "sekiz", 9: "dokuz"}
@@ -95,13 +98,16 @@ def main():
     apply = "--apply" in sys.argv
     total = 0
     for p in files():
+        if any(k in str(p) for k in SKIP_FILES):
+            continue
         text = p.read_text(encoding="utf-8")
         out, changed = [], 0
         in_code = False
         for line in text.split("\n"):
             if p.suffix == ".md" and line.lstrip().startswith("```"):
                 in_code = not in_code
-            if not SKIP_LINE.search(line):
+            heading = p.suffix == ".md" and line.startswith("#")   # başlıkları renumber düzeltti
+            if not SKIP_LINE.search(line) and not heading:
                 new = PAT.sub(convert, line)
                 if new != line:
                     changed += 1

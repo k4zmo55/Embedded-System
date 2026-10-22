@@ -5,7 +5,7 @@
  *   0x0800 0000: başlangıç stack işaretçisi (SP)
  *   0x0800 0004: Reset_Handler'ın adresi
  * Bu programda global değişken olmadığı için .data/.bss hazırlığı yok;
- * tam startup kodu Bölüm 12'de yazılır.
+ * tam startup kodu Bölüm 13'te yazılır.
  */
 #include <stdint.h>
 

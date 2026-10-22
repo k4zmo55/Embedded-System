@@ -1,0 +1,14 @@
+# Makefile.2 — değişkenler, otomatik değişkenler ve örüntü kuralı (Bölüm 2.4).
+#   make -f Makefile.2
+
+CC      = arm-none-eabi-gcc
+CFLAGS  = -mcpu=cortex-m4 -mthumb -O0 -g -Wall -Wextra
+LDFLAGS = -mcpu=cortex-m4 -mthumb -nostdlib -T linker.ld
+
+OBJS = main.o led.o startup.o
+
+blink.elf: $(OBJS) linker.ld
+	$(CC) $(LDFLAGS) $(OBJS) -o $@
+
+%.o: %.c led.h
+	$(CC) $(CFLAGS) -c $< -o $@

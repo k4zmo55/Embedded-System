@@ -47,39 +47,39 @@ Kitap bu katmanları aşağıdan yukarıya kurar. Her katman bir öncekinin üze
 | Kısım | Bölüm | Ne yapacaksın? |
 |---|---|---|
 | <b>I — Başlarken</b> | [1. Gömülü Sistemlere Giriş ve Geliştirme Ortamı](01_introduction.md) | Kartı tanı, araçları kur, HAL'siz ilk programını yükle |
-| | [2. Datasheet ve Reference Manual Okumak](02_reading_datasheets.md) | Datasheet, reference manual, errata ve şematikte aradığını bul |
-| <b>II — Gömülü Sistemler için C</b> | [3. Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](03_data_types.md) | İkilik/onaltılık sistem, `stdint.h`, taşma, endianness |
-| | [4. Bit Düzeyinde İşlemler](04_bitwise_operations.md) | SET, CLEAR, TOGGLE, CHECK; register alanlarını güvenle değiştir |
-| | [5. `volatile`, `const`, `static`, `extern`](05_keywords.md) | Değişkenlerin bellekte nerede yaşadığını ve derleyicinin onlara ne yaptığını gör |
-| | [6. İşaretçiler ve Fonksiyon İşaretçileri](06_pointers.md) | Adreslerle çalış, callback ve atlama tabloları yaz |
-| | [7. Struct, Union, Bit-field ve Register Haritalama](07_structs.md) | Padding'i hesapla, kendi `stm32f407xx.h` başlığını yaz |
-| | [8. Bellek Yönetimi: Stack, Heap ve Statik Bellek](08_memory.md) | Stack taşmasını ölç, memory pool yaz |
-| | [9. Önişlemci, Makrolar ve Inline Fonksiyonlar](09_preprocessor.md) | Güvenli makrolar, X-macro, GCC öznitelikleri |
-| <b>III — Mimari, Derleme ve Açılış</b> | [10. ARM Cortex-M4 Mimarisi](10_cortex_m4.md) | Register'lar, MSP/PSP, modlar, istisna stack çerçevesi |
-| | 11. Derleme Süreci ve Bellek Haritası | `-E`, `-S`, `-c`, link; ELF, `objcopy`; adres uzayı, bus matrisi, bit-banding |
-| | 12. Linker Script, Startup Kodu ve Reset Akışı | VMA/LMA, map dosyası; reset'ten `main`'e kadar her adımı kendin yaz |
-| <b>IV — Temel Çevre Birimleri</b> | 13. RCC: Saat Ağacı ve Çevre Birimi Saatleri | HSE + PLL ile 168 MHz, Flash bekleme durumları |
-| | 14. GPIO Sürücüsü | İlk sürücü API'n, buton ve debounce |
-| | 15. İstisnalar, Kesmeler ve NVIC | Öncelikler, pending/active, kritik bölge |
-| | 16. EXTI: Harici Kesmeler | Kesmeyle buton okuma |
-| | 17. SysTick ile Zaman Tabanı | `delay_ms`, `millis`, bloklamayan zamanlama |
-| | 18. Zamanlayıcılar (TIM): Sayma ve Periyodik Kesme | PSC/ARR hesabı, periyodik kesme |
-| | 19. PWM Üretimi ve Input Capture | LED parlaklığı, servo, frekans ölçümü |
-| | 20. ADC ile Analog Okuma | Potansiyometre, dahili sıcaklık sensörü |
-| <b>V — Seri Haberleşme</b> | 21. UART: Temeller ve Polling Sürücüsü | Baud rate hesabı, `printf` yönlendirme |
-| | 22. UART Kesmeleri ve Ring Buffer | Kesmeli alma, komut satırı arayüzü |
-| | 23. SPI | Kart üzerindeki ivmeölçerle konuş |
-| | 24. I2C | Olay sırası, MPU6050 sürücüsü, bus kurtarma |
-| | 25. CAN-Bus Protokolü | Çerçeve yapısı, arbitrasyon, bit zamanlaması |
-| | 26. bxCAN Sürücüsü | Filtreler, posta kutuları, iki düğümlü ağ |
-| <b>VI — İleri Konular</b> | 27. DMA | CPU'suz veri taşıma, dairesel tampon, UART+DMA |
-| | 28. Fault'lar, Watchdog ve Güvenilir Yazılım | HardFault analizi, IWDG/WWDG |
-| | 29. Düşük Güç Modları | Sleep, Stop, Standby; akım ölçümü |
-| | 30. RTOS Kavramları ve Bağlam Değiştirme | Kendi mini zamanlayıcını yaz |
-| | 31. FreeRTOS Entegrasyonu | Görevler, kuyruklar, mutex'ler |
-| | 32. Thread-Safe Sürücü Tasarımı ve Yazılım Mimarisi | Sürücüleri RTOS'a uyarla, katmanlı mimari |
-| <b>VII — Profesyonel Geliştirme ve Mülakat</b> | 33. Make, CMake ve GCC Bayrakları | Gerçek bir build sistemi |
-| | 34. Kod Kalitesi: MISRA C, Statik Analiz ve Birim Test | Donanımsız test, statik analiz |
+| | [2. Proje Dosyaları: make, CMake, Linker Script ve Startup](02_build_system.md) | Makefile ve CMakeLists.txt yaz, `linker.ld` ve `startup.c`'yi sıfırdan kur |
+| | [3. Datasheet ve Reference Manual Okumak](03_reading_datasheets.md) | Datasheet, reference manual, errata ve şematikte aradığını bul |
+| <b>II — Gömülü Sistemler için C</b> | [4. Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim](04_data_types.md) | İkilik/onaltılık sistem, `stdint.h`, taşma, endianness |
+| | [5. Bit Düzeyinde İşlemler](05_bitwise_operations.md) | SET, CLEAR, TOGGLE, CHECK; register alanlarını güvenle değiştir |
+| | [6. `volatile`, `const`, `static`, `extern`](06_keywords.md) | Değişkenlerin bellekte nerede yaşadığını ve derleyicinin onlara ne yaptığını gör |
+| | [7. İşaretçiler ve Fonksiyon İşaretçileri](07_pointers.md) | Adreslerle çalış, callback ve atlama tabloları yaz |
+| | [8. Struct, Union, Bit-field ve Register Haritalama](08_structs.md) | Padding'i hesapla, kendi `stm32f407xx.h` başlığını yaz |
+| | [9. Bellek Yönetimi: Stack, Heap ve Statik Bellek](09_memory.md) | Stack taşmasını ölç, memory pool yaz |
+| | [10. Önişlemci, Makrolar ve Inline Fonksiyonlar](10_preprocessor.md) | Güvenli makrolar, X-macro, GCC öznitelikleri |
+| <b>III — Mimari, Derleme ve Açılış</b> | [11. ARM Cortex-M4 Mimarisi](11_cortex_m4.md) | Register'lar, MSP/PSP, modlar, istisna stack çerçevesi |
+| | 12. Derleme Süreci ve Bellek Haritası | `-E`, `-S`, `-c`, link; ELF, `objcopy`, GCC bayrakları; adres uzayı, bus matrisi |
+| | 13. Linker Script ve Startup: İleri Konular | Map dosyası, CCM ve `.noinit`, bütün kesmeleriyle vektör tablosu, C kütüphanesi |
+| <b>IV — Temel Çevre Birimleri</b> | 14. RCC: Saat Ağacı ve Çevre Birimi Saatleri | HSE + PLL ile 168 MHz, Flash bekleme durumları |
+| | 15. GPIO Sürücüsü | İlk sürücü API'n, buton ve debounce |
+| | 16. İstisnalar, Kesmeler ve NVIC | Öncelikler, pending/active, kritik bölge |
+| | 17. EXTI: Harici Kesmeler | Kesmeyle buton okuma |
+| | 18. SysTick ile Zaman Tabanı | `delay_ms`, `millis`, bloklamayan zamanlama |
+| | 19. Zamanlayıcılar (TIM): Sayma ve Periyodik Kesme | PSC/ARR hesabı, periyodik kesme |
+| | 20. PWM Üretimi ve Input Capture | LED parlaklığı, servo, frekans ölçümü |
+| | 21. ADC ile Analog Okuma | Potansiyometre, dahili sıcaklık sensörü |
+| <b>V — Seri Haberleşme</b> | 22. UART: Temeller ve Polling Sürücüsü | Baud rate hesabı, `printf` yönlendirme |
+| | 23. UART Kesmeleri ve Ring Buffer | Kesmeli alma, komut satırı arayüzü |
+| | 24. SPI | Kart üzerindeki ivmeölçerle konuş |
+| | 25. I2C | Olay sırası, MPU6050 sürücüsü, bus kurtarma |
+| | 26. CAN-Bus Protokolü | Çerçeve yapısı, arbitrasyon, bit zamanlaması |
+| | 27. bxCAN Sürücüsü | Filtreler, posta kutuları, iki düğümlü ağ |
+| <b>VI — İleri Konular</b> | 28. DMA | CPU'suz veri taşıma, dairesel tampon, UART+DMA |
+| | 29. Fault'lar, Watchdog ve Güvenilir Yazılım | HardFault analizi, IWDG/WWDG |
+| | 30. Düşük Güç Modları | Sleep, Stop, Standby; akım ölçümü |
+| | 31. RTOS Kavramları ve Bağlam Değiştirme | Kendi mini zamanlayıcını yaz |
+| | 32. FreeRTOS Entegrasyonu | Görevler, kuyruklar, mutex'ler |
+| | 33. Thread-Safe Sürücü Tasarımı ve Yazılım Mimarisi | Sürücüleri RTOS'a uyarla, katmanlı mimari |
+| <b>VII — Profesyonel Geliştirme ve Mülakat</b> | 34. Kod Kalitesi: MISRA C, Statik Analiz ve Birim Test | Donanımsız test, statik analiz |
 | | 35. GDB ve OpenOCD ile Hata Ayıklama | Breakpoint, watchpoint, register inceleme |
 | | 36. Mülakata Hazırlık: Soru Bankası ve Canlı Kodlama | Bütün konuların tekrarı ve canlı kodlama kalıpları |
 
@@ -127,7 +127,7 @@ Firmadan firmaya değişse de çoğu süreç şu aşamalardan oluşur:
 | <b>Ön eleme / yazılı test</b> | C çıktı tahmini, `sizeof`, bit işlemi, `volatile` gibi kısa sorular; bazen çevrim içi kodlama testi | Kısım II bölümlerinin teorik soruları ve mülakat soruları |
 | <b>Teknik görüşme</b> | Kesmeler, bellek, protokoller, mimari üzerine sözlü sorular; "şunu nasıl yaparsın?" | Her bölümün "Mülakat Soruları ve Cevapları" kısmı |
 | <b>Canlı kodlama (whiteboard)</b> | Tahtada veya paylaşılan bir editörde 15–30 dakikalık kod yazma: ring buffer, bit sayma, sürücü fonksiyonu, durum makinesi | Her bölümdeki "(Canlı kodlama)" etiketli sorular, lab soruları, Bölüm 36 |
-| <b>Sistem tasarımı</b> | "Bir veri kaydedici / motor kontrol kartı yazılımı tasarla": katmanlar, görevler, kesmeler, bellek bütçesi | Bölüm 32 ve 36 |
+| <b>Sistem tasarımı</b> | "Bir veri kaydedici / motor kontrol kartı yazılımı tasarla": katmanlar, görevler, kesmeler, bellek bütçesi | Bölüm 33 ve 36 |
 | <b>Pratik / lab görevi</b> | Bazı firmalar bir kart verip "şu sensörü oku" der veya hatalı bir kodu düzelttirir | Mini projeler ve "hata bul" lab soruları |
 | <b>Proje ve davranışsal görüşme</b> | Yaptığın projeleri anlatman, karşılaştığın bir hatayı nasıl çözdüğün | Mini projeler anlatılabilir birer proje olarak tasarlandı |
 
@@ -171,10 +171,10 @@ Kitabı baştan sona okumaya vaktin yoksa şu sırayı izle:
 
 | Süre | Ne çalış? |
 |---|---|
-| 1. hafta | [Bölüm 3](03_data_types.md)–9: gömülü C. Bütün mülakat sorularını kâğıtta çöz. |
-| 2. hafta | [Bölüm 10](10_cortex_m4.md), 12, 15 ve 16: mimari, linker, açılış ve kesmeler. "Reset'ten `main`'e" sorusunu ezbere değil anlayarak anlatabil. |
-| 3. hafta | Bölüm 14, 18 ve 21–24: GPIO, zamanlayıcı, UART (ring buffer!), SPI, I2C. Hesap sorularını tekrar et. |
-| 4. hafta | Bölüm 27–31 ve 36: DMA, fault, RTOS ve soru bankası. Canlı kodlama kalıplarını süre tutarak yaz. |
+| 1. hafta | [Bölüm 4](04_data_types.md)–10: gömülü C. Bütün mülakat sorularını kâğıtta çöz. |
+| 2. hafta | [Bölüm 2](02_build_system.md), 11, 13, 16 ve 17: proje dosyaları, mimari, açılış ve kesmeler. "Reset'ten `main`'e" sorusunu ezbere değil anlayarak anlatabil. |
+| 3. hafta | Bölüm 15, 19 ve 22–25: GPIO, zamanlayıcı, UART (ring buffer!), SPI, I2C. Hesap sorularını tekrar et. |
+| 4. hafta | Bölüm 28–33 ve 36: DMA, fault, RTOS ve soru bankası. Canlı kodlama kalıplarını süre tutarak yaz. |
 
 ### Konulara göre mülakat yol haritası
 
@@ -182,19 +182,20 @@ Sık sorulan konuların kitaptaki yeri:
 
 | Mülakat konusu | Bölümler |
 |---|---|
-| Bit işlemleri, maskeler, bit bulmacaları | 4, 36 |
-| `volatile`, `const`, `static`, `extern` | 5 |
-| İşaretçiler, fonksiyon işaretçileri, `memcpy`/`memmove` | 6 |
-| `sizeof`, padding, struct ve union soruları | 7 |
-| Stack/heap, bellek sızıntısı, `malloc` gömülüde | 8 |
-| Makro tuzakları | 9 |
-| Reset'ten `main`'e kadar neler olur? | 10, 12 |
-| Kesmeler, öncelikler, ISR kuralları, kritik bölge | 10, 15, 16 |
-| Zamanlayıcı ve baud rate hesapları | 18, 19, 21 |
-| Ring buffer (canlı kodlama klasiği) | 22 |
-| SPI / I2C / UART / CAN karşılaştırmaları | 21–26 |
-| DMA, HardFault, watchdog | 27, 28 |
-| RTOS: mutex/semafor, öncelik tersine dönmesi, bağlam değiştirme | 30–32 |
+| Bit işlemleri, maskeler, bit bulmacaları | 5, 36 |
+| `volatile`, `const`, `static`, `extern` | 6 |
+| İşaretçiler, fonksiyon işaretçileri, `memcpy`/`memmove` | 7 |
+| `sizeof`, padding, struct ve union soruları | 8 |
+| Stack/heap, bellek sızıntısı, `malloc` gömülüde | 9 |
+| Makro tuzakları | 10 |
+| Derleme, bağlama, `.data`/`.bss`, VMA/LMA, Makefile | 2, 12 |
+| Reset'ten `main`'e kadar neler olur? | 2, 11, 13 |
+| Kesmeler, öncelikler, ISR kuralları, kritik bölge | 11, 16, 17 |
+| Zamanlayıcı ve baud rate hesapları | 19, 20, 22 |
+| Ring buffer (canlı kodlama klasiği) | 23 |
+| SPI / I2C / UART / CAN karşılaştırmaları | 22–27 |
+| DMA, HardFault, watchdog | 28, 29 |
+| RTOS: mutex/semafor, öncelik tersine dönmesi, bağlam değiştirme | 31–33 |
 | Debug ve test yaklaşımı | 34, 35 |
 
 ---
@@ -205,18 +206,18 @@ Sık sorulan konuların kitaptaki yeri:
 |---|---|
 | <b>{{board.name}}</b> ({{board.order_code}}) | Kitabın kartı. Üzerinde programlayıcı/debugger (ST-LINK) olduğu için ayrıca bir şey gerekmez. |
 | USB Type-A – Mini-B kablo | Karta güç vermek ve ST-LINK ile programlamak için |
-| USB-TTL seri dönüştürücü (<b>3.3 V</b>) | UART bölümleri (Bölüm 21–22) ve sonrasında `printf` çıktısı için |
+| USB-TTL seri dönüştürücü (<b>3.3 V</b>) | UART bölümleri (Bölüm 22–23) ve sonrasında `printf` çıktısı için |
 | Lojik analizör (8 kanal, 24 MHz; ucuz klonlar yeterli) | UART, SPI, I2C, CAN ve PWM sinyallerini görmek için |
 | Breadboard, jumper kablolar, LED'ler, 330 Ω–10 kΩ dirençler, buton, 10 kΩ potansiyometre | GPIO, EXTI ve ADC deneyleri |
-| MPU6050 modülü (GY-521) | I2C bölümü (Bölüm 24) |
-| 2 adet CAN alıcı-verici modülü (SN65HVD230, 3.3 V) | İki düğümlü CAN ağı (Bölüm 26) |
-| SG90 servo motor | PWM bölümü (Bölüm 19) |
+| MPU6050 modülü (GY-521) | I2C bölümü (Bölüm 25) |
+| 2 adet CAN alıcı-verici modülü (SN65HVD230, 3.3 V) | İki düğümlü CAN ağı (Bölüm 27) |
+| SG90 servo motor | PWM bölümü (Bölüm 20) |
 
 | Yazılım | Not |
 |---|---|
 | <b>Arm GNU Toolchain</b> ({{tools.gcc_version}}) | `arm-none-eabi-gcc`, `gdb`, `objdump`, `size`... Kurulum: [1.6](01_introduction.md#16-geliştirme-ortamını-kurmak) |
 | <b>OpenOCD</b> ({{tools.openocd_version}}) | Karta program yüklemek ve GDB ile bağlanmak için |
-| <b>GNU Make</b>, ileride <b>CMake</b> ve <b>Ninja</b> | Derleme |
+| <b>GNU Make</b>, <b>CMake</b> ve <b>Ninja</b> | Derleme. Kurulum ve kullanımı: [Bölüm 2](02_build_system.md) |
 | <b>VS Code</b> (isteğe bağlı: Cortex-Debug eklentisi) | Kod yazmak ve grafik arayüzle hata ayıklamak için |
 | PulseView (sigrok) | Lojik analizör yazılımı |
 
@@ -238,7 +239,7 @@ Gömülü yazılımcının asıl ders kitabı üreticinin belgeleridir. Bu kitap
 | <b>{{docs.es}}</b> Errata Sheet ({{docs.es_rev}}) | Bilinen silikon hataları ve geçici çözümleri |
 | AN4013, AN4031, AN2606, AN4488 | Zamanlayıcılar, DMA, sistem bootloader'ı, donanım tasarımı uygulama notları |
 
-Belgelerin nasıl okunacağı [Bölüm 1](01_introduction.md)'de ilk kez, [Bölüm 2](02_reading_datasheets.md)'de ayrıntılı olarak anlatılır.
+Belgelerin nasıl okunacağı [Bölüm 1](01_introduction.md)'de ilk kez, [Bölüm 3](03_reading_datasheets.md)'te ayrıntılı olarak anlatılır.
 
 ---
 

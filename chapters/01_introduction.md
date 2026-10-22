@@ -45,7 +45,7 @@ Gerçek zamanlı bir sistemde bir işin <b>doğru sonucu doğru zamanda</b> üre
 | <b>Yumuşak (soft) gerçek zaman</b> | Ara sıra gecikme kabul edilebilir, sadece kalite düşer | Video oynatma: bir kare geç gelirse görüntü takılır ama sistem çalışmaya devam eder |
 
 > [!NOTE]
-> "Gerçek zamanlı" demek "çok hızlı" demek değildir. 1 saniyede bir ölçüm yapıp bunu hiç geciktirmeyen bir sistem gerçek zamanlıdır; ortalaması 1 µs olan ama ara sıra 100 ms takılan bir sistem değildir. Bu kavram Bölüm 30'da RTOS ile birlikte tekrar ele alınacak.
+> "Gerçek zamanlı" demek "çok hızlı" demek değildir. 1 saniyede bir ölçüm yapıp bunu hiç geciktirmeyen bir sistem gerçek zamanlıdır; ortalaması 1 µs olan ama ara sıra 100 ms takılan bir sistem değildir. Bu kavram Bölüm 31'de RTOS ile birlikte tekrar ele alınacak.
 
 ---
 
@@ -93,7 +93,7 @@ Donanım seçimi yazılım yaklaşımını da belirler:
 | <b>RTOS</b> (FreeRTOS, Zephyr, ThreadX) | Küçük bir çekirdek görevleri önceliğe göre çalıştırır; zamanlama öngörülebilir. | Birden fazla zamanlama gereksinimi olan, karmaşıklaşan MCU yazılımları |
 | <b>Gömülü Linux</b> | Tam işletim sistemi: dosya sistemi, ağ yığını, süreçler, sürücüler. | Ağ, ekran, dosya sistemi, büyük yazılım yığını gereken; saniyelik açılışın sorun olmadığı sistemler |
 
-Bu kitap bare-metal ile başlar, Bölüm 30–32'de RTOS'a geçer. İkisinin temeli aynıdır: register'ları, kesmeleri ve belleği anlamak.
+Bu kitap bare-metal ile başlar, Bölüm 31–33'te RTOS'a geçer. İkisinin temeli aynıdır: register'ları, kesmeleri ve belleği anlamak.
 
 ---
 
@@ -148,7 +148,7 @@ Bir mikrodenetleyicinin adı rastgele değildir; her harf bir özelliği anlatı
 | `6` | Sıcaklık aralığı | –40 … +85 °C (endüstriyel) |
 
 > [!NOTE]
-> Aynı reference manual (`{{docs.rm}}`) STM32F405/415/407/417/427/437/429/439 yongalarının hepsini anlatır. Bir çevre biriminin senin yongada olup olmadığını <b>datasheet</b> söyler. Örneğin `{{docs.rm}}` Ethernet'i anlatır ama STM32F405'te Ethernet yoktur. Bu yüzden ikisini birlikte okursun; ayrıntısı [Bölüm 2](02_reading_datasheets.md)'de.
+> Aynı reference manual (`{{docs.rm}}`) STM32F405/415/407/417/427/437/429/439 yongalarının hepsini anlatır. Bir çevre biriminin senin yongada olup olmadığını <b>datasheet</b> söyler. Örneğin `{{docs.rm}}` Ethernet'i anlatır ama STM32F405'te Ethernet yoktur. Bu yüzden ikisini birlikte okursun; ayrıntısı [Bölüm 3](03_reading_datasheets.md)'te.
 
 ---
 
@@ -179,9 +179,9 @@ Kitapta en çok kullanacağın parçalar (kılavuzun 7.5 ve 7.6 bölümlerinden)
 | B1 kullanıcı butonu (USER) | PA0 | Basılıyken 1 okunur ([1.14](#114-uygulamalı-lab-ve-kodlama-soruları)'teki Lab 1.4) |
 | B2 reset butonu | NRST | Yongayı resetler |
 | LD1 (COM), LD2 (PWR) | ST-LINK'e bağlı | Programlama sırasında LD1 kırmızı-yeşil yanıp söner |
-| 3 eksenli ivmeölçer | SPI1 (PA5, PA6, PA7), CS = PE3 | Bölüm 23'te |
-| Ses DAC'ı | I2C1 (PB6, PB9) + I2S3 | Bölüm 24'te kimliğini okuyacağız |
-| X2 kristali | PH0, PH1 | {{board.hse}} HSE saat kaynağı (Bölüm 13) |
+| 3 eksenli ivmeölçer | SPI1 (PA5, PA6, PA7), CS = PE3 | Bölüm 24'te |
+| Ses DAC'ı | I2C1 (PB6, PB9) + I2S3 | Bölüm 25'te kimliğini okuyacağız |
+| X2 kristali | PH0, PH1 | {{board.hse}} HSE saat kaynağı (Bölüm 14) |
 | P1, P2 başlıkları | Bütün pinler | Breadboard'a bağlantı için |
 
 ### Blok şeması
@@ -291,7 +291,7 @@ Bir mikrodenetleyicide "LED'i yak" diye bir fonksiyon yoktur. Yonganın içinde,
 
 ### Adresler nereden geliyor?
 
-Bu kitabın en önemli alışkanlığı şudur: <b>Her sayının belgede bir kaynağı vardır.</b> Kodu yazmadan önce adresleri reference manual'dan bulalım. Burada sadece yolu göreceksin; nasıl aranacağını [Bölüm 2](02_reading_datasheets.md) adım adım anlatıyor.
+Bu kitabın en önemli alışkanlığı şudur: <b>Her sayının belgede bir kaynağı vardır.</b> Kodu yazmadan önce adresleri reference manual'dan bulalım. Burada sadece yolu göreceksin; nasıl aranacağını [Bölüm 3](03_reading_datasheets.md) adım adım anlatıyor.
 
 <b>Taban adresleri.</b> Reference manual'ın "Memory and bus architecture" bölümündeki Table 1, her çevre biriminin adres aralığını verir:
 
@@ -327,7 +327,7 @@ Aynı yöntemle çıkış veri register'ı `GPIOx_ODR`'nin ofsetinin `0x14` oldu
 
 ### Proje dosyaları
 
-Bölümün kodu: [`code/01_introduction/blink/`](../code/01_introduction/blink/). Dört dosyadan oluşur:
+Bölümün kodu: [`code/01_introduction/blink/`](../code/01_introduction/blink/). Dört dosyadan oluşur. Şimdilik `main.c` dışındakileri hazır al; her birini sıfırdan nasıl yazacağını [Bölüm 2](02_build_system.md) anlatıyor.
 
 ```
 blink/
@@ -371,13 +371,13 @@ int main(void)
 
 Şimdilik satırları şöyle oku:
 
-- `#define RCC_AHB1ENR (*(volatile uint32_t *)0x40023830u)`: "`RCC_AHB1ENR` dediğim yer, `0x40023830` adresindeki 32 bitlik değerdir." Bu satırdan sonra register'ı bir değişken gibi okuyup yazabilirsin. Neden böyle yazıldığı [Bölüm 6](06_pointers.md) (işaretçiler) ve [Bölüm 5](05_keywords.md)'te (`volatile`) açıklanıyor.
+- `#define RCC_AHB1ENR (*(volatile uint32_t *)0x40023830u)`: "`RCC_AHB1ENR` dediğim yer, `0x40023830` adresindeki 32 bitlik değerdir." Bu satırdan sonra register'ı bir değişken gibi okuyup yazabilirsin. Neden böyle yazıldığı [Bölüm 7](07_pointers.md) (işaretçiler) ve [Bölüm 6](06_keywords.md)'da (`volatile`) açıklanıyor.
 - `|= (1u << 3)`: "Bit 3'ü 1 yap, diğer bitlere dokunma." `1u << 3` sayısı `0b1000`'dir.
 - `&= ~(3u << 24)`: "Bit 25 ve 24'ü 0 yap, diğerlerine dokunma." İki adımlı bu temizle-yaz kalıbının adı <b>read-modify-write</b>'tır.
 - `^= (1u << 12)`: "Bit 12'yi tersle." 1 ise 0, 0 ise 1 olur.
-- `delay()`: İşlemciyi boş bir döngüde döndürerek bekletir. Kaba bir yöntemdir; doğrusunu Bölüm 17'de SysTick ile yapacağız.
+- `delay()`: İşlemciyi boş bir döngüde döndürerek bekletir. Kaba bir yöntemdir; doğrusunu Bölüm 18'de SysTick ile yapacağız.
 
-Bit işlemleri [Bölüm 4](04_bitwise_operations.md)'ün konusu. Şimdilik "belgede bit 3 diyorsa koddaki `1u << 3` ona karşılık gelir" demen yeterli.
+Bit işlemleri [Bölüm 5](05_bitwise_operations.md)'in konusu. Şimdilik "belgede bit 3 diyorsa koddaki `1u << 3` ona karşılık gelir" demen yeterli.
 
 <b>`startup.c`:</b> İşlemci reset'ten çıkınca `main`'i bilmez. Flash'ın en başındaki <b>vektör tablosuna</b> bakar: ilk 4 byte stack'in başlangıç adresi, sonraki 4 byte ilk çalışacak fonksiyonun (`Reset_Handler`) adresidir.
 
@@ -427,7 +427,7 @@ SECTIONS
 Vektör tablosu (`.isr_vector`) Flash'ın en başına (`0x0800 0000`), ardından kod (`.text`) yerleşir. `_estack`, 128 KB'lık ana SRAM'in bittiği adrestir: `0x2000 0000 + 0x2 0000` = `0x2002 0000`.
 
 > [!WARNING]
-> Bu en küçük startup kodu, global değişkenlerin ilk değerlerini RAM'e kopyalamaz ve sıfırlanması gerekenleri sıfırlamaz (`.data` ve `.bss`). Bu yüzden bu bölümdeki programlarda <b>global değişken kullanma</b>; sadece fonksiyon içindeki (yerel) değişkenleri ve `const` dizileri kullan. Eksiksiz startup kodu Bölüm 12'de yazılacak.
+> Bu en küçük startup kodu, global değişkenlerin ilk değerlerini RAM'e kopyalamaz ve sıfırlanması gerekenleri sıfırlamaz (`.data` ve `.bss`). Bu yüzden bu bölümdeki programlarda <b>global değişken kullanma</b>; sadece fonksiyon içindeki (yerel) değişkenleri ve `const` dizileri kullan. Eksiksiz startup kodunu [Bölüm 2](02_build_system.md)'de yazacağız.
 
 <b>`Makefile`:</b>
 
@@ -463,7 +463,7 @@ flash: $(PROG).elf
 | `-ffreestanding` | Standart C kütüphanesi ve işletim sistemi yok; `main` özel muamele görmez |
 | `-nostdlib` | Standart kütüphaneyi ve hazır startup dosyalarını bağlama; her şey bizim |
 | `-T linker.ld` | Bizim linker script'imizi kullan |
-| `-Wl,-Map=blink.map` | Neyin nereye yerleştiğini gösteren map dosyasını üret (Bölüm 12) |
+| `-Wl,-Map=blink.map` | Neyin nereye yerleştiğini gösteren map dosyasını üret (Bölüm 13) |
 
 ---
 
@@ -494,13 +494,13 @@ Bu komut OpenOCD'yi çalıştırır. OpenOCD:
 
 1. `board/stm32f4discovery.cfg` dosyasından kartın ST-LINK üzerinden SWD ile bağlandığını öğrenir.
 2. Yongayı durdurur (`halted due to debug-request`). Durduğu anda `pc` (program sayacı) `Reset_Handler`'ın adresini, `msp` (stack işaretçisi) `_estack`'in değerini gösterir: bunlar vektör tablosundan okunan değerlerdir.
-3. Yonganın kimliğini okur (`device id = 0x101F6413`: STM32F40x/41x ailesi; ayrıntısı [Bölüm 2](02_reading_datasheets.md)'de) ve programı Flash'a yazar.
+3. Yonganın kimliğini okur (`device id = 0x101F6413`: STM32F40x/41x ailesi; ayrıntısı [Bölüm 3](03_reading_datasheets.md)'te) ve programı Flash'a yazar.
 4. Yazılanı geri okuyup karşılaştırır (`Verified OK`) ve yongayı resetler.
 
 Reset'ten sonra <b>yeşil LED yanıp sönmeye başlar.</b>
 
 > [!NOTE]
-> LED yaklaşık 0,25 saniyede bir durum değiştirir. Hesap kabaca şöyle: reset sonrası işlemci {{board.hsi}} HSI saatiyle çalışır; `delay` döngüsünün her turu yaklaşık 8 saat çevrimi sürer; 500 000 × 8 / 16 000 000 ≈ 0,25 s. Bu sadece bir tahmindir: optimizasyon seviyesini değiştirirsen süre de değişir. Kesin zamanlama Bölüm 17'nin konusu.
+> LED yaklaşık 0,25 saniyede bir durum değiştirir. Hesap kabaca şöyle: reset sonrası işlemci {{board.hsi}} HSI saatiyle çalışır; `delay` döngüsünün her turu yaklaşık 8 saat çevrimi sürer; 500 000 × 8 / 16 000 000 ≈ 0,25 s. Bu sadece bir tahmindir: optimizasyon seviyesini değiştirirsen süre de değişir. Kesin zamanlama Bölüm 18'in konusu.
 
 ### Adım 3 — Binary'nin içine bakmak
 
@@ -514,7 +514,7 @@ arm-none-eabi-nm -n blink.elf
 ```
 
 - İlk 4 byte `00 00 02 20`. Cortex-M <b>little-endian</b>'dır: en düşük anlamlı byte önce gelir. Ters çevirince `0x2002 0000` = `_estack`. İşlemci açılınca stack işaretçisine (SP) bu değeri yükler.
-- Sonraki 4 byte `79 00 00 08` → `0x0800 0079`. `nm` çıktısında `Reset_Handler` `0x0800 0078`'de. Aradaki 1 fark bir hata değildir: adresin en düşük biti, fonksiyonun <b>Thumb</b> komut setinde olduğunu işlemciye söyler. Cortex-M sadece Thumb çalıştırdığı için bu bit her zaman 1 olmalıdır ([Bölüm 10](10_cortex_m4.md) ve 12).
+- Sonraki 4 byte `79 00 00 08` → `0x0800 0079`. `nm` çıktısında `Reset_Handler` `0x0800 0078`'de. Aradaki 1 fark bir hata değildir: adresin en düşük biti, fonksiyonun <b>Thumb</b> komut setinde olduğunu işlemciye söyler. Cortex-M sadece Thumb çalıştırdığı için bu bit her zaman 1 olmalıdır ([Bölüm 2](02_build_system.md) ve [Bölüm 11](11_cortex_m4.md)).
 
 ### C'den makine koduna
 
@@ -526,7 +526,7 @@ arm-none-eabi-nm -n blink.elf
 arm-none-eabi-objdump -d blink.elf | grep -A7 '<main>:'
 ```
 
-Tek satırlık C kodu üç adımlı bir işlemdir: register'ı <b>oku</b> (`ldr`), bit 3'ü <b>değiştir</b> (`orr #8`), sonucu geri <b>yaz</b> (`str`). Bu read-modify-write dizisinin arasına bir kesme girerse ne olacağı, [Bölüm 4](04_bitwise_operations.md) ve 17'de önemli bir mülakat konusu olarak karşına çıkacak.
+Tek satırlık C kodu üç adımlı bir işlemdir: register'ı <b>oku</b> (`ldr`), bit 3'ü <b>değiştir</b> (`orr #8`), sonucu geri <b>yaz</b> (`str`). Bu read-modify-write dizisinin arasına bir kesme girerse ne olacağı, [Bölüm 5](05_bitwise_operations.md) ve 18'de önemli bir mülakat konusu olarak karşına çıkacak.
 
 ---
 
@@ -536,21 +536,19 @@ Tek satırlık C kodu üç adımlı bir işlemdir: register'ı <b>oku</b> (`ldr`
 
 | Programdaki yer | Konu | Bölüm |
 |---|---|---|
-| Adresleri ve bit numaralarını bulmak | Datasheet ve reference manual okumak | [2](02_reading_datasheets.md) |
-| `uint32_t`, `0x40023830u` | Veri tipleri, onaltılık sayılar | [3](03_data_types.md) |
-| <code>&#124;=</code>, `&= ~`, `^=`, `<<` | Bit işlemleri | 4 |
-| `volatile` | Derleyici optimizasyonu ve donanım register'ları | 5 |
-| `*(volatile uint32_t *)0x...` | İşaretçiyle adrese erişim | 6 |
-| `#define` | Önişlemci ve makrolar | 9 |
-| `-mthumb`, Thumb biti, `ldr`/`orr`/`str` | Cortex-M4 mimarisi ve komut seti | 10 |
-| `make`, `-c`, `objcopy`, `size`, `nm`, `objdump` | Derleme süreci | 11 |
-| `0x0800 0000`, `0x2000 0000`, `0x4002 xxxx` | Bellek haritası ve bus'lar | 12 |
-| `linker.ld` | Linker script | 13 |
-| `startup.c`, vektör tablosu | Açılış kodu | 14 |
-| `RCC_AHB1ENR`, {{board.hsi}} HSI | Saat ağacı | 15 |
-| `GPIOD_MODER`, `GPIOD_ODR` | GPIO | 16 |
-| `delay()` | SysTick ve zamanlayıcılar | 19, 20 |
-| `make flash`, OpenOCD | Hata ayıklama altyapısı | 37 |
+| `Makefile`, `linker.ld`, `startup.c`, vektör tablosu | Proje dosyaları: make, CMake, linker script, startup | [2](02_build_system.md) |
+| Adresleri ve bit numaralarını bulmak | Datasheet ve reference manual okumak | [3](03_reading_datasheets.md) |
+| `uint32_t`, `0x40023830u` | Veri tipleri, onaltılık sayılar | [4](04_data_types.md) |
+| <code>&#124;=</code>, `&= ~`, `^=`, `<<` | Bit işlemleri | [5](05_bitwise_operations.md) |
+| `volatile` | Derleyici optimizasyonu ve donanım register'ları | [6](06_keywords.md) |
+| `*(volatile uint32_t *)0x...` | İşaretçiyle adrese erişim | [7](07_pointers.md) |
+| `#define` | Önişlemci ve makrolar | [10](10_preprocessor.md) |
+| `-mthumb`, Thumb biti, `ldr`/`orr`/`str` | Cortex-M4 mimarisi ve komut seti | [11](11_cortex_m4.md) |
+| `-c`, `objcopy`, `size`, `nm`, `objdump`; `0x0800 0000`, `0x4002 xxxx` | Derleme süreci ve bellek haritası | 12 |
+| `RCC_AHB1ENR`, {{board.hsi}} HSI | Saat ağacı | 14 |
+| `GPIOD_MODER`, `GPIOD_ODR` | GPIO | 15 |
+| `delay()` | SysTick ve zamanlayıcılar | 18, 19 |
+| `make flash`, OpenOCD | Hata ayıklama altyapısı | 35 |
 
 ---
 
@@ -585,7 +583,7 @@ Tek satırlık C kodu üç adımlı bir işlemdir: register'ı <b>oku</b> (`ldr`
 | `Error: init mode failed (unable to connect to the target)` | Yonga uyku modunda, SWD pinleri başka işe ayarlanmış veya kablo sorunlu | Reset (B2) butonuna basılı tutarken komutu çalıştır, buton bırak; başka bir USB kablosu dene |
 | Program yüklendi ama LED yanmıyor | GPIOD'nin saati açılmamış veya yanlış MODER alanına yazılmış | <code>RCC_AHB1ENR &#124;= (1u &lt;&lt; 3)</code> satırını ve `LED_GREEN * 2` kaydırmasını kontrol et ([Lab 1.3](#114-uygulamalı-lab-ve-kodlama-soruları)) |
 | LED sürekli yanık veya sönük kalıyor | `delay` döngüsü optimizasyonla silinmiş (`volatile` unutulmuş) | `delay`'in parametresinin `volatile` olduğundan emin ol; `-O0` ile derle |
-| Global bir değişkenin değeri saçma | En küçük startup `.data`'yı kopyalamıyor, `.bss`'i sıfırlamıyor | Bu bölümde global değişken kullanma; Bölüm 12'deki startup'a geç |
+| Global bir değişkenin değeri saçma | En küçük startup `.data`'yı kopyalamıyor, `.bss`'i sıfırlamıyor | Bu bölümde global değişken kullanma; [Bölüm 2](02_build_system.md)'deki proje şablonunu kullan |
 
 ---
 
@@ -814,7 +812,7 @@ Tam kod: `lab4_button.c`.
 
 <b>İdeal cevap:</b> M0/M0+ (Armv6-M): en küçük komut seti, donanım bölme yok, en düşük güç ve maliyet. M3 (Armv7-M): Thumb-2 komut setinin tamamı, donanım bölme, bit-banding, daha gelişmiş kesme yönetimi. M4 (Armv7E-M): M3 + DSP komutları (SIMD, MAC) + isteğe bağlı tek hassasiyetli FPU; sinyal işleme ve motor kontrolü için. M7: 6 aşamalı süperskalar pipeline, komut ve veri önbelleği, TCM bellek, isteğe bağlı çift hassasiyetli FPU; en yüksek performans, ama önbellek yüzünden DMA ile çalışırken önbellek tutarlılığına dikkat etmek gerekir.
 
-<b>Sık yapılan hata:</b> M7'nin önbelleğinin getirdiği DMA tutarlılık sorununu (Bölüm 27) bilmemek. Bunu eklemek seni öne çıkarır.
+<b>Sık yapılan hata:</b> M7'nin önbelleğinin getirdiği DMA tutarlılık sorununu (Bölüm 28) bilmemek. Bunu eklemek seni öne çıkarır.
 
 ---
 
@@ -845,15 +843,15 @@ Konuşarak yaz: "Önce saati açıyorum, çünkü STM32'de çevre birimleri saat
 - `MODER`'de pin başına 2 bit olduğunu unutup `1u << 12` yazmak.
 - `=` ile yazıp diğer pinlerin ayarlarını silmek.
 - `volatile`'ı unutmak.
-- `1 << 31` gibi işaretli kaydırma (tanımsız davranış; `1u` kullan, [Bölüm 4](04_bitwise_operations.md)).
+- `1 << 31` gibi işaretli kaydırma (tanımsız davranış; `1u` kullan, [Bölüm 5](05_bitwise_operations.md)).
 
-<b>Ek puan:</b> "ODR yerine BSRR kullanırsam yazma atomik olur, kesme araya girse bile başka pinleri bozmam" demek (Bölüm 14).
+<b>Ek puan:</b> "ODR yerine BSRR kullanırsam yazma atomik olur, kesme araya girse bile başka pinleri bozmam" demek (Bölüm 15).
 
 ---
 
 <b>S8. Kart açıldığında ilk çalışan kod nedir?</b>
 
-<b>İdeal cevap (kısa):</b> Cortex-M reset'ten çıkınca vektör tablosunun ilk kelimesini MSP'ye, ikinci kelimesini PC'ye yükler; yani ilk çalışan kod <b>reset handler</b>'dır, `main` değil. Reset handler `.data`'yı Flash'tan RAM'e kopyalar, `.bss`'i sıfırlar, saat gibi sistem ayarlarını yapar (`SystemInit`), C kütüphanesini başlatır ve `main`'i çağırır. (STM32'de vektör tablosunun hangi bellekte aranacağını BOOT0/BOOT1 pinleri belirler.) Uzun cevap Bölüm 12'de.
+<b>İdeal cevap (kısa):</b> Cortex-M reset'ten çıkınca vektör tablosunun ilk kelimesini MSP'ye, ikinci kelimesini PC'ye yükler; yani ilk çalışan kod <b>reset handler</b>'dır, `main` değil. Reset handler `.data`'yı Flash'tan RAM'e kopyalar, `.bss`'i sıfırlar, saat gibi sistem ayarlarını yapar (`SystemInit`), C kütüphanesini başlatır ve `main`'i çağırır. (STM32'de vektör tablosunun hangi bellekte aranacağını BOOT0/BOOT1 pinleri belirler.) Uzun cevap [Bölüm 2](02_build_system.md)'de.
 
 <b>Sık yapılan hata:</b> "`main` çalışır" demek.
 
@@ -895,5 +893,5 @@ Konuşarak yaz: "Önce saati açıyorum, çünkü STM32'de çevre birimleri saat
 <b>Çevrim içi</b>
 
 - [Embedded Artistry](https://embeddedartistry.com/): gömülü yazılım makaleleri ve terimler sözlüğü
-- [Interrupt (Memfault) blogu](https://interrupt.memfault.com/): "Zero to main()" yazı dizisi (Bölüm 12 ile birlikte okunmalı)
+- [Interrupt (Memfault) blogu](https://interrupt.memfault.com/): "Zero to main()" yazı dizisi (Bölüm 13 ile birlikte okunmalı)
 - [Arm Developer: Cortex-M karşılaştırma tablosu](https://developer.arm.com/Processors)

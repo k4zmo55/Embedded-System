@@ -24,7 +24,7 @@ Okur: C'yi az bilen ya da hiç bilmeyen, ama gömülü yazılımcı olmak isteye
 | <b>MCU</b> | STM32F407VGT6: Arm Cortex-M4F, 168 MHz, 1 MB Flash, 192 KB SRAM (112 + 16 + 64 KB CCM) |
 | <b>Kart üzerinde</b> | ST-LINK/V2-A programlayıcı/debugger, 4 kullanıcı LED'i (PD12–PD15), kullanıcı butonu (PA0), 3 eksenli ivmeölçer (SPI1), ses DAC'ı (I2C1 + I2S), 8 MHz kristal |
 | <b>Ek donanım</b> | USB-TTL dönüştürücü (3.3 V), lojik analizör (8 kanal, 24 MHz yeter), MPU6050 modülü, 2 adet CAN alıcı-verici modülü (SN65HVD230), breadboard, LED, buton, potansiyometre, SG90 servo |
-| <b>Araçlar</b> | Arm GNU Toolchain (`arm-none-eabi-gcc`), OpenOCD, GDB, Make, CMake, VS Code |
+| <b>Araçlar</b> | Arm GNU Toolchain (`arm-none-eabi-gcc`), OpenOCD, GDB, Make, CMake, Ninja, VS Code |
 
 Kitapta alıntılanacak resmî belgeler (her alıntının altında belge adı, sürümü, şekil/tablo numarası ve sayfası yazılır):
 
@@ -95,19 +95,32 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 - <b>Mini proje:</b> Dört LED ile dönen ışık (LED chaser)
 - <b>Mülakat:</b> MCU ile MPU farkı; bare-metal ne zaman, RTOS ne zaman, Linux ne zaman seçilir; Harvard ve von Neumann
 
-### Bölüm 2 — Datasheet ve Reference Manual Okumak
+### Bölüm 2 — Proje Dosyaları: make, CMake, Linker Script ve Startup
 
-- 2.1 Belge ailesi: Datasheet, Reference Manual, Programming Manual, Errata, Application Note, User Manual, şematik: hangisinde ne aranır?
-- 2.2 Datasheet'in anatomisi: özellik listesi, blok şeması, pin çıkışı (LQFP100), pin tanım tablosu, alternate function tablosu
-- 2.3 Elektriksel karakteristikler: mutlak maksimum değerler, çalışma koşulları, I/O karakteristikleri, 5 V toleranslı pinler (FT)
-- 2.4 Reference Manual'ın anatomisi: bir çevre birimi bölümünün yapısı (giriş → özellikler → işlevsel tanım → kesmeler → register'lar)
-- 2.5 Register açıklaması okumak: adres ofseti, reset değeri, bit alanı çizelgesi, erişim tipleri, "Reserved, must be kept at reset value"
-- 2.6 Register haritası tabloları ve taban adresi + ofset hesabı
-- 2.7 Uygulamalı iz sürme: "LD4 yeşil LED'ini yakmak için neyi okumalıyım?" UM1472 → şematik → DS8626 → RM0090 bellek haritası → RCC → GPIO
-- 2.8 Programming Manual (PM0214) ile çekirdek çevre birimleri: NVIC, SysTick, SCB
-- 2.9 Errata okumak: ES0182'den gerçek bir örnek ve geçici çözümü
-- 2.10 Şematik okumak: LED, buton ve kristal devreleri (MB997 alıntıları)
-- 2.11 Belgede kaybolmamak için çalışma düzeni: yer imleri, arama, revizyon takibi
+- 2.1 Bir proje hangi dosyalardan oluşur? Derleme, bağlama, `objcopy` akışı
+- 2.2 Elle derlemek: `-c`, `-o`, `-T`, `-nostdlib`
+- 2.3 make ve ilk Makefile: hedef, bağımlılık, tarif (TAB); değiştirilme zamanıyla karar
+- 2.4 Makefile'ı büyütmek: değişkenler, örüntü kuralı, `$@ $< $^`, `build/` klasörü, `-MMD -MP`, `flash`/`clean`, `.PHONY`
+- 2.5 CMake: toolchain dosyası, `CMakeLists.txt`, Ninja; Makefile karşılıkları
+- 2.6 `linker.ld`: section'lar (`.text`, `.rodata`, `.data`, `.bss`), DS8626 bellek haritası, `MEMORY`, `SECTIONS`, `KEEP`, `> SRAM AT> FLASH` (VMA/LMA), linker sembolleri, `_estack`
+- 2.7 `startup.c`: PM0214 vektör tablosu, reset zinciri, `Reset_Handler` (`.data` kopyala, `.bss` sıfırla, `main`), `weak`/`alias` varsayılan işleyiciler
+- 2.8 Kendi projeni kurmak: proje şablonu; başka yongaya taşırken neler değişir
+- <b>Mini proje:</b> Şablondan butonla LED değiştiren "button" projesi (make + CMake)
+- <b>Mülakat:</b> Reset'ten `main`'e; `.data`/`.bss`; VMA/LMA; make'in karar mekanizması; çapraz derleme ve toolchain dosyası
+
+### Bölüm 3 — Datasheet ve Reference Manual Okumak
+
+- 3.1 Belge ailesi: Datasheet, Reference Manual, Programming Manual, Errata, Application Note, User Manual, şematik: hangisinde ne aranır?
+- 3.2 Datasheet'in anatomisi: özellik listesi, blok şeması, pin çıkışı (LQFP100), pin tanım tablosu, alternate function tablosu
+- 3.3 Elektriksel karakteristikler: mutlak maksimum değerler, çalışma koşulları, I/O karakteristikleri, 5 V toleranslı pinler (FT)
+- 3.4 Reference Manual'ın anatomisi: bir çevre birimi bölümünün yapısı (giriş → özellikler → işlevsel tanım → kesmeler → register'lar)
+- 3.5 Register açıklaması okumak: adres ofseti, reset değeri, bit alanı çizelgesi, erişim tipleri, "Reserved, must be kept at reset value"
+- 3.6 Register haritası tabloları ve taban adresi + ofset hesabı
+- 3.7 Uygulamalı iz sürme: "LD4 yeşil LED'ini yakmak için neyi okumalıyım?" UM1472 → şematik → DS8626 → RM0090 bellek haritası → RCC → GPIO
+- 3.8 Programming Manual (PM0214) ile çekirdek çevre birimleri: NVIC, SysTick, SCB
+- 3.9 Errata okumak: ES0182'den gerçek bir örnek ve geçici çözümü
+- 3.10 Şematik okumak: LED, buton ve kristal devreleri (MB997 alıntıları)
+- 3.11 Belgede kaybolmamak için çalışma düzeni: yer imleri, arama, revizyon takibi
 - <b>Mini proje:</b> Kartın "kimlik kartı": DBGMCU_IDCODE, flash boyutu ve 96 bitlik benzersiz ID'yi belgeden bulup GDB ile oku
 - <b>Mülakat:</b> "Hiç görmediğin bir sensörü sürmen istense nereden başlarsın?"; reset değeri neden önemlidir; `rc_w1` bit nasıl temizlenir
 
@@ -115,93 +128,93 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ## Kısım II — Gömülü Sistemler için C
 
-### Bölüm 3 — Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim
+### Bölüm 4 — Veri Tipleri, Sayı Sistemleri ve Bellekte Gösterim
 
-- 3.1 İkilik, onaltılık ve onluk sistemler arasında hızlı dönüşüm; bit, nibble, byte, word (Cortex-M'de word = 32 bit)
-- 3.2 İşaretsiz ve işaretli sayılar, ikiye tümleyen (two's complement), taşma (overflow) ve sarma (wrap-around)
-- 3.3 `int`'in boyutu neden belirsiz? `<stdint.h>` (`uint8_t`, `int32_t`, `uintptr_t`) ve `<stdbool.h>`
-- 3.4 Tamsayı terfisi (integer promotion) ve olağan aritmetik dönüşümler: `uint8_t` işlemlerinde gizli tuzaklar
-- 3.5 İşaretli/işaretsiz karşılaştırma tuzağı (`-1 > 1u`)
-- 3.6 Endianness: little-endian ve big-endian, Cortex-M'de bellek düzeni, ağ/sensör verisinde byte sırası çevirme
-- 3.7 Kayan nokta (`float`) ve donanım FPU; sabit noktalı (fixed-point, Q formatı) aritmetiğe giriş
+- 4.1 İkilik, onaltılık ve onluk sistemler arasında hızlı dönüşüm; bit, nibble, byte, word (Cortex-M'de word = 32 bit)
+- 4.2 İşaretsiz ve işaretli sayılar, ikiye tümleyen (two's complement), taşma (overflow) ve sarma (wrap-around)
+- 4.3 `int`'in boyutu neden belirsiz? `<stdint.h>` (`uint8_t`, `int32_t`, `uintptr_t`) ve `<stdbool.h>`
+- 4.4 Tamsayı terfisi (integer promotion) ve olağan aritmetik dönüşümler: `uint8_t` işlemlerinde gizli tuzaklar
+- 4.5 İşaretli/işaretsiz karşılaştırma tuzağı (`-1 > 1u`)
+- 4.6 Endianness: little-endian ve big-endian, Cortex-M'de bellek düzeni, ağ/sensör verisinde byte sırası çevirme
+- 4.7 Kayan nokta (`float`) ve donanım FPU; sabit noktalı (fixed-point, Q formatı) aritmetiğe giriş
 - <b>Mini proje:</b> Bellek dökümü (hex dump) fonksiyonu ve endianness dedektörü
 - <b>Mülakat:</b> "Sistemin little-endian mı big-endian mı olduğunu bulan kod yaz"; `char`'ın işaretli olup olmadığı; `sizeof` soruları
 
-### Bölüm 4 — Bit Düzeyinde İşlemler
+### Bölüm 5 — Bit Düzeyinde İşlemler
 
-- 4.1 Operatörler: `&`, `|`, `^`, `~`, `<<`, `>>`; mantıksal operatörlerle (`&&`, `||`, `!`) farkı
-- 4.2 Maske kavramı ve dört temel işlem: SET, CLEAR, TOGGLE, CHECK
-- 4.3 Çok bitli alanlar: alanı temizle, sonra yaz (read-modify-write); `MODER` gibi 2 bitlik alanlar
-- 4.4 Bit işlemi makroları ve inline fonksiyonları: `BIT(n)`, `FIELD_PREP`, `FIELD_GET` tarzı yardımcılar
-- 4.5 Kaydırma tuzakları: `1 << 31` tanımsız davranışı, işaretli sağa kaydırma, tip genişliğinden fazla kaydırma
-- 4.6 Read-modify-write'ın atomik olmaması ve donanım çözümleri: `BSRR`, bit-banding
-- 4.7 Klasik bit bulmacaları: bit sayma (popcount), 2'nin kuvveti mi, en düşük 1 biti bulma, bitleri ters çevirme, nibble takası, XOR ile takas
+- 5.1 Operatörler: `&`, `|`, `^`, `~`, `<<`, `>>`; mantıksal operatörlerle (`&&`, `||`, `!`) farkı
+- 5.2 Maske kavramı ve dört temel işlem: SET, CLEAR, TOGGLE, CHECK
+- 5.3 Çok bitli alanlar: alanı temizle, sonra yaz (read-modify-write); `MODER` gibi 2 bitlik alanlar
+- 5.4 Bit işlemi makroları ve inline fonksiyonları: `BIT(n)`, `FIELD_PREP`, `FIELD_GET` tarzı yardımcılar
+- 5.5 Kaydırma tuzakları: `1 << 31` tanımsız davranışı, işaretli sağa kaydırma, tip genişliğinden fazla kaydırma
+- 5.6 Read-modify-write'ın atomik olmaması ve donanım çözümleri: `BSRR`, bit-banding
+- 5.7 Klasik bit bulmacaları: bit sayma (popcount), 2'nin kuvveti mi, en düşük 1 biti bulma, bitleri ters çevirme, nibble takası, XOR ile takas
 - <b>Mini proje:</b> Register değerini alan alan çözen "register decoder" komut satırı aracı
 - <b>Lab:</b> Hatalı maskeleme kodlarını düzelt; verilen register açıklamasından maske makroları yaz
 - <b>Mülakat:</b> Canlı kodlama: `count_set_bits`, `reverse_bits`, `is_power_of_two`; "n. biti değiştirmeden diğerlerini temizle"
 
-### Bölüm 5 — `volatile`, `const`, `static`, `extern`: Anahtar Kelimeler ve Bellek
+### Bölüm 6 — `volatile`, `const`, `static`, `extern`: Anahtar Kelimeler ve Bellek
 
-- 5.1 Bir değişken bellekte nerede yaşar? `.text`, `.rodata`, `.data`, `.bss`, stack, heap (Flash ve RAM karşılıkları)
-- 5.2 `volatile`: derleyici optimizasyonu, gerçek `-O2` assembly çıktısıyla `volatile`'lı ve `volatile`'sız karşılaştırma
-- 5.3 `volatile`'ın üç kullanım yeri: donanım register'ı, ISR ile paylaşılan değişken, çoklu görev; `volatile`'ın çözmediği şey (atomiklik)
-- 5.4 `const`: Flash'a yerleşen veri, `const` işaretçi türleri, `const volatile` (salt okunur durum register'ı)
-- 5.5 `static`: dosya kapsamı (iç bağlantı), fonksiyon içinde kalıcı değişken, `static` fonksiyonlar
-- 5.6 `extern` ve bağlantı (linkage): birden fazla kaynak dosyada değişken paylaşmak, header'da tanım yapmamak
-- 5.7 Kapsam (scope), ömür (lifetime) ve bağlantı (linkage) tablosu
-- 5.8 Kısaca: `register`, `restrict`, `inline`, `_Atomic`
+- 6.1 Bir değişken bellekte nerede yaşar? `.text`, `.rodata`, `.data`, `.bss`, stack, heap (Flash ve RAM karşılıkları)
+- 6.2 `volatile`: derleyici optimizasyonu, gerçek `-O2` assembly çıktısıyla `volatile`'lı ve `volatile`'sız karşılaştırma
+- 6.3 `volatile`'ın üç kullanım yeri: donanım register'ı, ISR ile paylaşılan değişken, çoklu görev; `volatile`'ın çözmediği şey (atomiklik)
+- 6.4 `const`: Flash'a yerleşen veri, `const` işaretçi türleri, `const volatile` (salt okunur durum register'ı)
+- 6.5 `static`: dosya kapsamı (iç bağlantı), fonksiyon içinde kalıcı değişken, `static` fonksiyonlar
+- 6.6 `extern` ve bağlantı (linkage): birden fazla kaynak dosyada değişken paylaşmak, header'da tanım yapmamak
+- 6.7 Kapsam (scope), ömür (lifetime) ve bağlantı (linkage) tablosu
+- 6.8 Kısaca: `register`, `restrict`, `inline`, `_Atomic`
 - <b>Mini proje:</b> Butona basılma sayısını ISR'da sayan, ana döngüde gösteren program; önce `volatile`'sız (çalışmaz), sonra `volatile`'lı
 - <b>Mülakat:</b> "`volatile` ne zaman kullanılır?"; "`const volatile` mümkün mü?"; "`static` değişken nerede saklanır?"; `volatile` işaretçi türlerini okumak (`volatile int *p` ile `int * volatile p`)
 
-### Bölüm 6 — İşaretçiler ve Fonksiyon İşaretçileri
+### Bölüm 7 — İşaretçiler ve Fonksiyon İşaretçileri
 
-- 6.1 Adres, işaretçi, `*` ve `&`; işaretçinin boyutu
-- 6.2 İşaretçi aritmetiği: tip boyutuna göre ilerleme, diziler ve işaretçilerin ilişkisi
-- 6.3 Dizgiler (string) ve `char *`; kendi `strlen`, `strcpy`, `memcpy`, `memset` uygulamalarımız
-- 6.4 `const` ile işaretçi: dört kombinasyon ve sağdan sola okuma kuralı
-- 6.5 İşaretçinin işaretçisi, işaretçi dizileri, çok boyutlu diziler
-- 6.6 `void *` ve genel (generic) fonksiyonlar
-- 6.7 Bir tamsayıyı adrese çevirmek: register'a işaretçiyle erişim (`*(volatile uint32_t *)0x40020C14`)
-- 6.8 Fonksiyon işaretçileri: söz dizimi, `typedef`, callback'ler, atlama tabloları (jump table), durum makinesi
-- 6.9 Tehlikeli işaretçiler: NULL, sarkan (dangling), başıboş (wild) işaretçi, hizasız erişim
+- 7.1 Adres, işaretçi, `*` ve `&`; işaretçinin boyutu
+- 7.2 İşaretçi aritmetiği: tip boyutuna göre ilerleme, diziler ve işaretçilerin ilişkisi
+- 7.3 Dizgiler (string) ve `char *`; kendi `strlen`, `strcpy`, `memcpy`, `memset` uygulamalarımız
+- 7.4 `const` ile işaretçi: dört kombinasyon ve sağdan sola okuma kuralı
+- 7.5 İşaretçinin işaretçisi, işaretçi dizileri, çok boyutlu diziler
+- 7.6 `void *` ve genel (generic) fonksiyonlar
+- 7.7 Bir tamsayıyı adrese çevirmek: register'a işaretçiyle erişim (`*(volatile uint32_t *)0x40020C14`)
+- 7.8 Fonksiyon işaretçileri: söz dizimi, `typedef`, callback'ler, atlama tabloları (jump table), durum makinesi
+- 7.9 Tehlikeli işaretçiler: NULL, sarkan (dangling), başıboş (wild) işaretçi, hizasız erişim
 - <b>Mini proje:</b> Fonksiyon işaretçisi tablosuyla komut yorumlayıcı ("led on", "led off", "blink 3")
 - <b>Mülakat:</b> Canlı kodlama: `memcpy` (çakışan bölgeler için `memmove`), bağlı liste ters çevirme; `int (*fp[4])(int)` gibi bildirimleri okumak; "Adres 0x20000000'e 0xAA55 yaz"
 
-### Bölüm 7 — Struct, Union, Bit-field ve Register Haritalama
+### Bölüm 8 — Struct, Union, Bit-field ve Register Haritalama
 
-- 7.1 Yapılar (struct) ve `typedef`
-- 7.2 Hizalama (alignment) ve dolgu (padding): `sizeof` neden beklenenden büyük çıkar; `offsetof`
-- 7.3 Paketleme (`__attribute__((packed))`) ve Cortex-M4'te hizasız erişimin bedeli
-- 7.4 Birlikler (union): aynı belleğe farklı bakış, protokol paketleri, tip dönüştürme (type punning)
-- 7.5 Bit-field'lar ve register haritalamada neden tehlikeli olduğu (sıra, genişlik ve erişim derleyiciye bağlı)
-- 7.6 Struct overlay ile register haritalama: `GPIO_TypeDef`, `__IO`, ayrılmış (reserved) alanlar
-- 7.7 Kendi `stm32f407xx.h` başlığımızı yazmak: GPIO ve RCC register yapıları, taban adresleri, `_Static_assert` ile ofset doğrulama
-- 7.8 CMSIS aygıt başlığıyla karşılaştırma
+- 8.1 Yapılar (struct) ve `typedef`
+- 8.2 Hizalama (alignment) ve dolgu (padding): `sizeof` neden beklenenden büyük çıkar; `offsetof`
+- 8.3 Paketleme (`__attribute__((packed))`) ve Cortex-M4'te hizasız erişimin bedeli
+- 8.4 Birlikler (union): aynı belleğe farklı bakış, protokol paketleri, tip dönüştürme (type punning)
+- 8.5 Bit-field'lar ve register haritalamada neden tehlikeli olduğu (sıra, genişlik ve erişim derleyiciye bağlı)
+- 8.6 Struct overlay ile register haritalama: `GPIO_TypeDef`, `__IO`, ayrılmış (reserved) alanlar
+- 8.7 Kendi `stm32f407xx.h` başlığımızı yazmak: GPIO ve RCC register yapıları, taban adresleri, `_Static_assert` ile ofset doğrulama
+- 8.8 CMSIS aygıt başlığıyla karşılaştırma
 - <b>Mini proje:</b> Sensör paketi ayrıştırıcı (union + struct) ve struct overlay'li LED sürücüsü
 - <b>Mülakat:</b> "Bu struct'ın `sizeof`'u kaç?" (5–6 klasik örnek); "Bit-field'ı register için kullanır mısın?"; struct'ı ağ üzerinden göndermenin tehlikeleri
 
-### Bölüm 8 — Bellek Yönetimi: Stack, Heap ve Statik Bellek
+### Bölüm 9 — Bellek Yönetimi: Stack, Heap ve Statik Bellek
 
-- 8.1 Bir programın bellek düzeni ve Cortex-M'deki karşılığı
-- 8.2 Stack: fonksiyon çağrısı, stack frame, yerel değişkenler, özyineleme (recursion) maliyeti
-- 8.3 Stack taşması (stack overflow): belirtileri, stack boyutunu ölçmek (stack painting / watermark)
-- 8.4 Heap: `malloc`/`free` nasıl çalışır, parçalanma (fragmentation), bellek sızıntısı (memory leak)
-- 8.5 Gömülü sistemde neden dinamik bellekten kaçınılır? (MISRA C, güvenlik kritik standartlar)
-- 8.6 Alternatifler: statik ayırma, sabit boyutlu blok havuzu (memory pool), arena ayırıcı
-- 8.7 "Segmentation fault" MCU'da neye karşılık gelir? Geçersiz adres, HardFault ve MPU
+- 9.1 Bir programın bellek düzeni ve Cortex-M'deki karşılığı
+- 9.2 Stack: fonksiyon çağrısı, stack frame, yerel değişkenler, özyineleme (recursion) maliyeti
+- 9.3 Stack taşması (stack overflow): belirtileri, stack boyutunu ölçmek (stack painting / watermark)
+- 9.4 Heap: `malloc`/`free` nasıl çalışır, parçalanma (fragmentation), bellek sızıntısı (memory leak)
+- 9.5 Gömülü sistemde neden dinamik bellekten kaçınılır? (MISRA C, güvenlik kritik standartlar)
+- 9.6 Alternatifler: statik ayırma, sabit boyutlu blok havuzu (memory pool), arena ayırıcı
+- 9.7 "Segmentation fault" MCU'da neye karşılık gelir? Geçersiz adres, HardFault ve MPU
 - <b>Mini proje:</b> Sabit boyutlu blok havuzu (memory pool) ayırıcısı ve birim testleri
 - <b>Mülakat:</b> Stack ve heap farkı; "Bir fonksiyondan yerel dizinin adresini döndürmek"; canlı kodlama: basit `malloc`/`free` ya da memory pool
 
-### Bölüm 9 — Önişlemci, Makrolar ve Inline Fonksiyonlar
+### Bölüm 10 — Önişlemci, Makrolar ve Inline Fonksiyonlar
 
-- 9.1 Önişlemcinin işi: `#include`, `#define`, `gcc -E` ile çıktıyı görmek
-- 9.2 Nesne ve fonksiyon benzeri makrolar; parantez tuzakları, yan etkili argümanlar (`SQUARE(i++)`)
-- 9.3 Çok satırlı makrolarda `do { } while (0)`
-- 9.4 `#` ve `##` operatörleri; X-macro tekniği (hata kodu tabloları, register listeleri)
-- 9.5 Koşullu derleme: `#if`, `#ifdef`, debug/release, kart seçimi; include guard ve `#pragma once`
-- 9.6 `static inline` fonksiyonlar ve makrolarla karşılaştırma
-- 9.7 `_Static_assert`, `__FILE__`/`__LINE__` ile `assert`
-- 9.8 GCC öznitelikleri: `weak`, `section`, `aligned`, `packed`, `used`, `naked`, `always_inline`
+- 10.1 Önişlemcinin işi: `#include`, `#define`, `gcc -E` ile çıktıyı görmek
+- 10.2 Nesne ve fonksiyon benzeri makrolar; parantez tuzakları, yan etkili argümanlar (`SQUARE(i++)`)
+- 10.3 Çok satırlı makrolarda `do { } while (0)`
+- 10.4 `#` ve `##` operatörleri; X-macro tekniği (hata kodu tabloları, register listeleri)
+- 10.5 Koşullu derleme: `#if`, `#ifdef`, debug/release, kart seçimi; include guard ve `#pragma once`
+- 10.6 `static inline` fonksiyonlar ve makrolarla karşılaştırma
+- 10.7 `_Static_assert`, `__FILE__`/`__LINE__` ile `assert`
+- 10.8 GCC öznitelikleri: `weak`, `section`, `aligned`, `packed`, `used`, `naked`, `always_inline`
 - <b>Mini proje:</b> X-macro ile hata kodu ve log sistemi
 - <b>Mülakat:</b> "`#define MIN(a,b)` yaz ve hatalarını söyle"; makro mu inline mı; "Bir yıldaki saniye sayısını makroyla yaz" (taşma tuzağı)
 
@@ -209,138 +222,137 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ## Kısım III — Mimari, Derleme ve Açılış
 
-### Bölüm 10 — ARM Cortex-M4 Mimarisi
+### Bölüm 11 — ARM Cortex-M4 Mimarisi
 
-- 10.1 Cortex-M4'ün blok şeması: çekirdek, NVIC, MPU, FPU, debug birimleri, bus arayüzleri
-- 10.2 Çekirdek register'ları: R0–R12, SP (R13), LR (R14), PC (R15)
-- 10.3 Özel register'lar: xPSR (APSR, IPSR, EPSR), PRIMASK, FAULTMASK, BASEPRI, CONTROL
-- 10.4 İki stack işaretçisi: MSP ve PSP; ne zaman hangisi kullanılır?
-- 10.5 Çalışma modları ve yetki seviyeleri: Thread/Handler, privileged/unprivileged
-- 10.6 İstisna girişinde stack çerçevesi (stacking), 8 byte hizalama, EXC_RETURN değerleri
-- 10.7 Thumb-2 komut setine kısa bakış: `LDR`, `STR`, `MOV`, `ADD`, `B`, `BL`, `BX LR`, `PUSH`, `POP`
-- 10.8 AAPCS çağrı kuralı: parametreler R0–R3'te, dönüş R0'da, korunan register'lar
-- 10.9 FPU ve tembel stacking (lazy stacking)
+- 11.1 Cortex-M4'ün blok şeması: çekirdek, NVIC, MPU, FPU, debug birimleri, bus arayüzleri
+- 11.2 Çekirdek register'ları: R0–R12, SP (R13), LR (R14), PC (R15)
+- 11.3 Özel register'lar: xPSR (APSR, IPSR, EPSR), PRIMASK, FAULTMASK, BASEPRI, CONTROL
+- 11.4 İki stack işaretçisi: MSP ve PSP; ne zaman hangisi kullanılır?
+- 11.5 Çalışma modları ve yetki seviyeleri: Thread/Handler, privileged/unprivileged
+- 11.6 İstisna girişinde stack çerçevesi (stacking), 8 byte hizalama, EXC_RETURN değerleri
+- 11.7 Thumb-2 komut setine kısa bakış: `LDR`, `STR`, `MOV`, `ADD`, `B`, `BL`, `BX LR`, `PUSH`, `POP`
+- 11.8 AAPCS çağrı kuralı: parametreler R0–R3'te, dönüş R0'da, korunan register'lar
+- 11.9 FPU ve tembel stacking (lazy stacking)
 - <b>Mini proje:</b> Inline assembly ile CONTROL ve xPSR'ı okuyup yazdıran program; MSP'den PSP'ye geçiş
 - <b>Mülakat:</b> MSP/PSP farkı; istisna girişinde donanımın stack'e ne koyduğu; "LR'de 0xFFFFFFF9 görürsen ne anlarsın?"
 
-### Bölüm 11 — Derleme Süreci ve Bellek Haritası
+### Bölüm 12 — Derleme Süreci ve Bellek Haritası
 
-- 11.1 Dört aşama: önişleme (`-E`), derleme (`-S`), assembly (`-c`), bağlama (link); cross-compiler ve `arm-none-eabi` adı
-- 11.2 Nesne dosyası ve ELF: section'lar, semboller, relocation (`readelf`, `objdump`, `nm`); `size` çıktısı ve Flash/RAM kullanımı
-- 11.3 ELF, BIN, HEX: karta ne yüklenir? `objcopy`
-- 11.4 Optimizasyon seviyeleri (`-O0`, `-Og`, `-O2`, `-Os`) ve üretilen koda etkisi; basit bir Makefile
-- 11.5 Cortex-M'nin 4 GB'lık adres uzayı ve STM32F407 bellek haritası (Flash, SRAM1/SRAM2, CCM, sistem belleği, OTP)
-- 11.6 Bus matrisi: I-Code, D-Code, System bus, DMA'lar; AHB1/AHB2/AHB3, APB1/APB2 ve köprüler; çevre birimi taban adresleri
-- 11.7 Memory-mapped I/O ve bit-banding: tek bir biti atomik yazmak, adres hesabı
-- <b>Mini proje:</b> İki kaynak dosyalı projeyi elle, adım adım derleyip her ara dosyayı incelemek; bit-banding ile LED sürüp BSRR/ODR/bit-band yöntemlerini assembly'de karşılaştırmak
-- <b>Mülakat:</b> Derleme ve bağlama farkı; `.bss` neden Flash'ta yer kaplamaz?; memory-mapped ve port-mapped I/O; bit-band adres hesabı; AHB ile APB farkı
+- 12.1 Dört aşama: önişleme (`-E`), derleme (`-S`), assembly (`-c`), bağlama; cross-compiler ve `arm-none-eabi` adı
+- 12.2 Nesne dosyası ve ELF: section'lar, semboller, relocation (`readelf`, `objdump`, `nm`); `size` çıktısı
+- 12.3 ELF, BIN, HEX: karta ne yüklenir? `objcopy`
+- 12.4 GCC bayrakları: optimizasyon seviyeleri (`-O0`, `-Og`, `-O2`, `-Os`), uyarılar (`-Wshadow`, `-Wconversion`, `-Wdouble-promotion`), mimari (`-mfpu`, `-mfloat-abi`), `-ffunction-sections` + `--gc-sections`, `nano.specs`; debug ve release yapılandırması
+- 12.5 Cortex-M'nin 4 GB'lık adres uzayı ve STM32F407 bellek haritası (Flash, SRAM1/SRAM2, CCM, sistem belleği, OTP)
+- 12.6 Bus matrisi: I-Code, D-Code, System bus, DMA'lar; AHB1/AHB2/AHB3, APB1/APB2 ve köprüler; çevre birimi taban adresleri
+- 12.7 Memory-mapped I/O ve bit-banding
+- <b>Mini proje:</b> İki kaynak dosyalı projeyi adım adım derleyip her ara dosyayı incelemek; `-O0` ve `-Os` ile boyut karşılaştırması
+- <b>Mülakat:</b> `-O0`'da çalışıp `-O2`'de bozulan kod; memory-mapped ve port-mapped I/O; bit-band adres hesabı; AHB ile APB farkı
 
-### Bölüm 12 — Linker Script, Startup Kodu ve Reset Akışı
+### Bölüm 13 — Linker Script ve Startup: İleri Konular
 
-- 12.1 Linker'ın işi; `MEMORY` ve `SECTIONS` blokları; `.isr_vector`, `.text`, `.rodata`, `.data`, `.bss`
-- 12.2 VMA ve LMA (`AT>`), linker sembolleri (`_sidata`, `_sdata`, `_ebss`, `_estack`), `KEEP`, `ALIGN`, `PROVIDE`, `--gc-sections`
-- 12.3 Map dosyasını okumak; özel yerleşimler: RAM'de çalışan fonksiyon, CCM'ye veri, `.noinit`
-- 12.4 Açılış: BOOT pinleri, 0x00000000 eşlemesi, vektör tablosunun ilk iki girişi
-- 12.5 Reset_Handler: `.data` kopyalama, `.bss` sıfırlama, `SystemInit`, FPU'yu açmak (CPACR), `main`; C ve assembly (`startup.s`) sürümleri
-- 12.6 `weak`/`alias` ile varsayılan kesme fonksiyonları, bütün IRQ'larıyla vektör tablosu, VTOR
-- 12.7 newlib-nano, `__libc_init_array`, syscalls (`_sbrk`, `_write`); GDB ile reset'ten `main`'e yürümek
-- <b>Mini proje:</b> HAL'siz, CMSIS'siz, tamamen kendi dosyalarımızla (startup, linker, header) çalışan proje şablonu; `.noinit` sayaçla "kaç kez reset oldum?"
-- <b>Mülakat:</b> "Reset'ten `main`'e kadar neler olur?"; VMA/LMA; `const` dizi nereye yerleşir; `main`'den dönülürse ne olur; vektör tablosu taşınabilir mi?
+- 13.1 Map dosyasını okumak; `--gc-sections` neyi attı?
+- 13.2 Özel yerleşimler: RAM'de çalışan fonksiyon, CCM'ye veri, `.noinit`, heap ve stack bölgeleri
+- 13.3 Açılış: BOOT pinleri, sistem bootloader'ı, VTOR ile vektör tablosunu taşımak
+- 13.4 Bütün IRQ'larıyla vektör tablosu (RM0090 vektör tablosu), `SystemInit`, FPU'yu açmak (CPACR)
+- 13.5 Assembly startup (`startup.s`) ile karşılaştırma
+- 13.6 newlib-nano, `__libc_init_array`, syscalls (`_sbrk`, `_write`); GDB ile reset'ten `main`'e yürümek
+- <b>Mini proje:</b> `.noinit` sayaçla "kaç kez reset oldum?"; RAM'den çalışan fonksiyon
+- <b>Mülakat:</b> `const` dizi nereye yerleşir; `main`'den dönülürse ne olur; vektör tablosu taşınabilir mi?
 
 ---
 
 ## Kısım IV — Temel Çevre Birimleri (Register Seviyesinde Sürücüler)
 
-### Bölüm 13 — RCC: Saat Ağacı ve Çevre Birimi Saatleri
+### Bölüm 14 — RCC: Saat Ağacı ve Çevre Birimi Saatleri
 
-- 13.1 Saat neden gerekli? Saat ağacının (clock tree) okunması (RM0090 Figure 21 alıntısı)
-- 13.2 Saat kaynakları: HSI (16 MHz RC), HSE (8 MHz kristal), LSI, LSE
-- 13.3 PLL: M, N, P, Q bölücüleri, VCO aralığı, 168 MHz ve USB için 48 MHz hesabı
-- 13.4 AHB, APB1, APB2 ön bölücüleri; zamanlayıcı saatinin ×2 kuralı
-- 13.5 Flash bekleme durumları (latency) ve gerilim aralığı tablosu
-- 13.6 Adım adım 168 MHz'e çıkmak: HSE'yi aç → PLL'i ayarla → Flash latency → saat kaynağını değiştir
-- 13.7 Çevre birimi saatini açmak/kapatmak ve çevre birimini resetlemek (`AHB1ENR`, `AHB1RSTR`...)
-- 13.8 MCO pini ile saati osiloskop/lojik analizörle ölçmek
-- 13.9 Clock Security System (CSS) ve HSE arızası
+- 14.1 Saat neden gerekli? Saat ağacının (clock tree) okunması (RM0090 Figure 21 alıntısı)
+- 14.2 Saat kaynakları: HSI (16 MHz RC), HSE (8 MHz kristal), LSI, LSE
+- 14.3 PLL: M, N, P, Q bölücüleri, VCO aralığı, 168 MHz ve USB için 48 MHz hesabı
+- 14.4 AHB, APB1, APB2 ön bölücüleri; zamanlayıcı saatinin ×2 kuralı
+- 14.5 Flash bekleme durumları (latency) ve gerilim aralığı tablosu
+- 14.6 Adım adım 168 MHz'e çıkmak: HSE'yi aç → PLL'i ayarla → Flash latency → saat kaynağını değiştir
+- 14.7 Çevre birimi saatini açmak/kapatmak ve çevre birimini resetlemek (`AHB1ENR`, `AHB1RSTR`...)
+- 14.8 MCO pini ile saati osiloskop/lojik analizörle ölçmek
+- 14.9 Clock Security System (CSS) ve HSE arızası
 - <b>Mini proje:</b> Saat yapılandırma sürücüsü + LED yanıp sönme hızıyla saat değişimini gözlemlemek
 - <b>Mülakat:</b> "Çevre birimi neden çalışmıyor?" (saat açılmamış); PLL hesabı; Flash latency neden gerekir; güç tüketimi ile saat ilişkisi
 
-### Bölüm 14 — GPIO Sürücüsü
+### Bölüm 15 — GPIO Sürücüsü
 
-- 14.1 Bir GPIO pininin iç yapısı (RM0090 I/O port bit yapısı alıntısı)
-- 14.2 Register'lar: MODER, OTYPER, OSPEEDR, PUPDR, IDR, ODR, BSRR, LCKR, AFRL/AFRH
-- 14.3 Push-pull ve open-drain; pull-up/pull-down; hız ayarı ve EMI
-- 14.4 ODR ile BSRR farkı: atomik set/reset
-- 14.5 Alternate function: DS8626 AF tablosundan pin seçmek
-- 14.6 Sürücü tasarımı: `gpio_init()`, `gpio_write()`, `gpio_read()`, `gpio_toggle()` API'si ve yapılandırma struct'ı
-- 14.7 Buton okumak ve yazılımsal debounce
-- 14.8 Elektriksel sınırlar: pin başına akım, LED direnci hesabı, 5 V toleransı
+- 15.1 Bir GPIO pininin iç yapısı (RM0090 I/O port bit yapısı alıntısı)
+- 15.2 Register'lar: MODER, OTYPER, OSPEEDR, PUPDR, IDR, ODR, BSRR, LCKR, AFRL/AFRH
+- 15.3 Push-pull ve open-drain; pull-up/pull-down; hız ayarı ve EMI
+- 15.4 ODR ile BSRR farkı: atomik set/reset
+- 15.5 Alternate function: DS8626 AF tablosundan pin seçmek
+- 15.6 Sürücü tasarımı: `gpio_init()`, `gpio_write()`, `gpio_read()`, `gpio_toggle()` API'si ve yapılandırma struct'ı
+- 15.7 Buton okumak ve yazılımsal debounce
+- 15.8 Elektriksel sınırlar: pin başına akım, LED direnci hesabı, 5 V toleransı
 - <b>Mini proje:</b> Butonla LED modları arasında geçiş yapan durum makinesi
 - <b>Mülakat:</b> Open-drain ne zaman kullanılır (I2C, seviye çevirme); "Bir pini atomik olarak nasıl değiştirirsin?"; debounce algoritması yaz (canlı kodlama)
 
-### Bölüm 15 — İstisnalar, Kesmeler ve NVIC
+### Bölüm 16 — İstisnalar, Kesmeler ve NVIC
 
-- 15.1 Polling ve kesme (interrupt) karşılaştırması
-- 15.2 Cortex-M istisna modeli: Reset, NMI, HardFault, MemManage, BusFault, UsageFault, SVCall, PendSV, SysTick, IRQ'lar
-- 15.3 NVIC register'ları: ISER, ICER, ISPR, ICPR, IABR, IPR (PM0214 alıntıları)
-- 15.4 Öncelik: STM32F4'te 4 bit, PRIGROUP, preemption ve subpriority
-- 15.5 Pending ve active durumları; bir kesmenin yaşam döngüsü
-- 15.6 Tail-chaining, late arrival, kesme gecikmesi (latency)
-- 15.7 Kesmeleri maskelemek: PRIMASK, BASEPRI, FAULTMASK; kritik bölge (critical section)
-- 15.8 İyi ISR yazmak: kısa tut, bayrak temizle, paylaşılan veride atomiklik
+- 16.1 Polling ve kesme (interrupt) karşılaştırması
+- 16.2 Cortex-M istisna modeli: Reset, NMI, HardFault, MemManage, BusFault, UsageFault, SVCall, PendSV, SysTick, IRQ'lar
+- 16.3 NVIC register'ları: ISER, ICER, ISPR, ICPR, IABR, IPR (PM0214 alıntıları)
+- 16.4 Öncelik: STM32F4'te 4 bit, PRIGROUP, preemption ve subpriority
+- 16.5 Pending ve active durumları; bir kesmenin yaşam döngüsü
+- 16.6 Tail-chaining, late arrival, kesme gecikmesi (latency)
+- 16.7 Kesmeleri maskelemek: PRIMASK, BASEPRI, FAULTMASK; kritik bölge (critical section)
+- 16.8 İyi ISR yazmak: kısa tut, bayrak temizle, paylaşılan veride atomiklik
 - <b>Mini proje:</b> İki farklı öncelikli kesmeyle iç içe geçme (nesting) deneyi ve GDB ile active bitlerini izlemek
 - <b>Mülakat:</b> "ISR içinde `printf` neden kullanılmaz?"; ISR'dan değer döndürülebilir mi; öncelik tersine dönmesi (priority inversion) kavramına giriş; "Kesme gecikmesini nasıl ölçersin?"
 
-### Bölüm 16 — EXTI: Harici Kesmeler
+### Bölüm 17 — EXTI: Harici Kesmeler
 
-- 16.1 EXTI denetleyicisi: 23 hat, olay (event) ve kesme farkı
-- 16.2 SYSCFG_EXTICR ile pin seçimi (her hatta tek port)
-- 16.3 IMR, EMR, RTSR, FTSR, SWIER, PR register'ları; PR bitinin `rc_w1` ile temizlenmesi
-- 16.4 EXTI0–4, EXTI9_5 ve EXTI15_10 kesme vektörleri
-- 16.5 Kesmeyle buton okuma ve kesme içinde debounce
+- 17.1 EXTI denetleyicisi: 23 hat, olay (event) ve kesme farkı
+- 17.2 SYSCFG_EXTICR ile pin seçimi (her hatta tek port)
+- 17.3 IMR, EMR, RTSR, FTSR, SWIER, PR register'ları; PR bitinin `rc_w1` ile temizlenmesi
+- 17.4 EXTI0–4, EXTI9_5 ve EXTI15_10 kesme vektörleri
+- 17.5 Kesmeyle buton okuma ve kesme içinde debounce
 - <b>Mini proje:</b> Kesme tabanlı buton ile LED sayacı ve basılı tutma algılama
 - <b>Mülakat:</b> "PA0 ve PB0'ı aynı anda EXTI ile kullanabilir miyim?"; pending bitini temizlemezsen ne olur?
 
-### Bölüm 17 — SysTick ile Zaman Tabanı
+### Bölüm 18 — SysTick ile Zaman Tabanı
 
-- 17.1 SysTick zamanlayıcısı: CTRL, LOAD, VAL, CALIB register'ları
-- 17.2 Yeniden yükleme değeri hesabı: 1 ms tick
-- 17.3 Bloklayan `delay_ms()` ve sorunları
-- 17.4 `millis()` ile bloklamayan zamanlama, sayaç taşmasına dayanıklı karşılaştırma
-- 17.5 Basit bir işbirlikçi (cooperative) görev zamanlayıcısı
+- 18.1 SysTick zamanlayıcısı: CTRL, LOAD, VAL, CALIB register'ları
+- 18.2 Yeniden yükleme değeri hesabı: 1 ms tick
+- 18.3 Bloklayan `delay_ms()` ve sorunları
+- 18.4 `millis()` ile bloklamayan zamanlama, sayaç taşmasına dayanıklı karşılaştırma
+- 18.5 Basit bir işbirlikçi (cooperative) görev zamanlayıcısı
 - <b>Mini proje:</b> Farklı periyotlarda çalışan üç görevli süper döngü
 - <b>Mülakat:</b> "`if (now - start >= timeout)` neden taşmaya dayanıklıdır?"; SysTick ile genel amaçlı timer farkı
 
-### Bölüm 18 — Zamanlayıcılar (TIM): Sayma ve Periyodik Kesme
+### Bölüm 19 — Zamanlayıcılar (TIM): Sayma ve Periyodik Kesme
 
-- 18.1 STM32F407'nin zamanlayıcıları: basic, general-purpose, advanced (RM0090 karşılaştırma tablosu)
-- 18.2 Zaman tabanı birimi: PSC, ARR, CNT; güncelleme olayı (update event)
-- 18.3 Frekans hesabı: `f = f_TIM / ((PSC + 1) × (ARR + 1))`
-- 18.4 Gölge register'lar (preload) ve ARPE, UG, URS bitleri
-- 18.5 Sayma yönleri: yukarı, aşağı, merkez hizalı
-- 18.6 Periyodik kesme sürücüsü ve tek darbe (one-pulse) modu
+- 19.1 STM32F407'nin zamanlayıcıları: basic, general-purpose, advanced (RM0090 karşılaştırma tablosu)
+- 19.2 Zaman tabanı birimi: PSC, ARR, CNT; güncelleme olayı (update event)
+- 19.3 Frekans hesabı: `f = f_TIM / ((PSC + 1) × (ARR + 1))`
+- 19.4 Gölge register'lar (preload) ve ARPE, UG, URS bitleri
+- 19.5 Sayma yönleri: yukarı, aşağı, merkez hizalı
+- 19.6 Periyodik kesme sürücüsü ve tek darbe (one-pulse) modu
 - <b>Mini proje:</b> TIM6 ile tam 1 Hz LED, lojik analizörle doğrulama
 - <b>Mülakat:</b> Canlı hesap: "84 MHz saatle 1 kHz kesme için PSC/ARR?"; preload neden var?
 
-### Bölüm 19 — PWM Üretimi ve Input Capture
+### Bölüm 20 — PWM Üretimi ve Input Capture
 
-- 19.1 Capture/compare kanalları ve CCR register'ları
-- 19.2 PWM mod 1 ve mod 2, kenar ve merkez hizalı PWM, görev oranı (duty cycle) hesabı
-- 19.3 LED parlaklığı ve SG90 servo kontrolü
-- 19.4 Input capture: frekans ve darbe genişliği ölçmek, PWM input modu
-- 19.5 Gelişmiş zamanlayıcı (TIM1): tamamlayıcı çıkışlar, ölü zaman (dead-time), MOE biti
-- 19.6 Encoder arayüzü modu (kısaca)
+- 20.1 Capture/compare kanalları ve CCR register'ları
+- 20.2 PWM mod 1 ve mod 2, kenar ve merkez hizalı PWM, görev oranı (duty cycle) hesabı
+- 20.3 LED parlaklığı ve SG90 servo kontrolü
+- 20.4 Input capture: frekans ve darbe genişliği ölçmek, PWM input modu
+- 20.5 Gelişmiş zamanlayıcı (TIM1): tamamlayıcı çıkışlar, ölü zaman (dead-time), MOE biti
+- 20.6 Encoder arayüzü modu (kısaca)
 - <b>Mini proje:</b> Bir zamanlayıcının ürettiği PWM'i diğer zamanlayıcıyla ölçen "kendi kendini test eden" frekansmetre
 - <b>Mülakat:</b> PWM çözünürlüğü ile frekansı arasındaki ödünleşim; motor sürmede ölü zaman neden gerekir?
 
-### Bölüm 20 — ADC ile Analog Okuma
+### Bölüm 21 — ADC ile Analog Okuma
 
-- 20.1 SAR ADC'nin çalışma prensibi, çözünürlük, referans gerilimi, örnekleme süresi
-- 20.2 STM32F407 ADC'si: kanallar, regular ve injected gruplar, tek/sürekli/tarama modları
-- 20.3 Örnekleme süresi ve dönüşüm süresi hesabı
-- 20.4 Polling ile tek kanal okuma; potansiyometre
-- 20.5 Dahili sıcaklık sensörü ve VREFINT ile kalibrasyon
-- 20.6 Zamanlayıcı tetiklemeli örnekleme
+- 21.1 SAR ADC'nin çalışma prensibi, çözünürlük, referans gerilimi, örnekleme süresi
+- 21.2 STM32F407 ADC'si: kanallar, regular ve injected gruplar, tek/sürekli/tarama modları
+- 21.3 Örnekleme süresi ve dönüşüm süresi hesabı
+- 21.4 Polling ile tek kanal okuma; potansiyometre
+- 21.5 Dahili sıcaklık sensörü ve VREFINT ile kalibrasyon
+- 21.6 Zamanlayıcı tetiklemeli örnekleme
 - <b>Mini proje:</b> Potansiyometre ile LED parlaklığı (ADC → PWM)
 - <b>Mülakat:</b> Nyquist; ADC hatasının kaynakları; "12 bitlik ADC'de 1 LSB kaç mV?"
 
@@ -348,78 +360,78 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ## Kısım V — Seri Haberleşme Protokolleri (Register Seviyesinde)
 
-### Bölüm 21 — UART: Temeller ve Polling Sürücüsü
+### Bölüm 22 — UART: Temeller ve Polling Sürücüsü
 
-- 21.1 Seri ve paralel, senkron ve asenkron, simplex/half/full-duplex
-- 21.2 UART çerçevesi: start, veri, parite, stop bitleri; TTL, RS-232, RS-485 seviyeleri
-- 21.3 USART blok şeması ve register'ları: SR, DR, BRR, CR1, CR2, CR3
-- 21.4 Baud rate üreteci: USARTDIV, mantissa/fraction, OVER8; hata yüzdesi hesabı
-- 21.5 Polling ile gönderme ve alma: TXE, TC, RXNE bayrakları
-- 21.6 `printf`'i UART'a yönlendirmek (`_write`)
-- 21.7 Hata bayrakları: ORE, FE, NE, PE
-- 21.8 Lojik analizörle çerçeveyi çözmek
+- 22.1 Seri ve paralel, senkron ve asenkron, simplex/half/full-duplex
+- 22.2 UART çerçevesi: start, veri, parite, stop bitleri; TTL, RS-232, RS-485 seviyeleri
+- 22.3 USART blok şeması ve register'ları: SR, DR, BRR, CR1, CR2, CR3
+- 22.4 Baud rate üreteci: USARTDIV, mantissa/fraction, OVER8; hata yüzdesi hesabı
+- 22.5 Polling ile gönderme ve alma: TXE, TC, RXNE bayrakları
+- 22.6 `printf`'i UART'a yönlendirmek (`_write`)
+- 22.7 Hata bayrakları: ORE, FE, NE, PE
+- 22.8 Lojik analizörle çerçeveyi çözmek
 - <b>Mini proje:</b> Seri terminalden LED kontrolü
 - <b>Mülakat:</b> Baud rate hesabı (canlı); TXE ile TC farkı; "Alıcı ile verici baud rate'i %5 farklıysa ne olur?"
 
-### Bölüm 22 — UART Kesmeleri ve Ring Buffer
+### Bölüm 23 — UART Kesmeleri ve Ring Buffer
 
-- 22.1 Kesme tabanlı alma ve gönderme: RXNEIE, TXEIE
-- 22.2 Dairesel tampon (circular / ring buffer): baş/kuyruk indeksleri, dolu/boş ayrımı, 2'nin kuvveti boyut
-- 22.3 Tek üretici-tek tüketici için kilitsiz (lock-free) tampon ve `volatile`
-- 22.4 Satır tabanlı komut ayrıştırma
-- 22.5 Overrun'ı önlemek ve hata yönetimi
+- 23.1 Kesme tabanlı alma ve gönderme: RXNEIE, TXEIE
+- 23.2 Dairesel tampon (circular / ring buffer): baş/kuyruk indeksleri, dolu/boş ayrımı, 2'nin kuvveti boyut
+- 23.3 Tek üretici-tek tüketici için kilitsiz (lock-free) tampon ve `volatile`
+- 23.4 Satır tabanlı komut ayrıştırma
+- 23.5 Overrun'ı önlemek ve hata yönetimi
 - <b>Mini proje:</b> Komut satırı arayüzü (CLI): `help`, `led`, `adc`, `reg read/write`
 - <b>Mülakat:</b> Canlı kodlama klasiği: ring buffer'ı tahtaya yaz; ISR ile ana döngü arasında veri paylaşımı
 
-### Bölüm 23 — SPI
+### Bölüm 24 — SPI
 
-- 23.1 SPI hattı: SCLK, MOSI, MISO, NSS; master/slave, tam çift yönlü veri değişimi
-- 23.2 CPOL ve CPHA: dört mod ve zamanlama diyagramları (RM0090 alıntısı)
-- 23.3 SPI register'ları: CR1, CR2, SR, DR; BR ön bölücüsü
-- 23.4 NSS yönetimi: yazılım (SSM/SSI) ve donanım
-- 23.5 Gönder-al sırası, TXE/RXNE/BSY bayrakları ve doğru kapatma sırası
-- 23.6 Kart üzerindeki ivmeölçerle konuşmak: datasheet'ten okuma/yazma protokolünü çıkarmak, WHO_AM_I ile çip tespiti (kart revizyonuna göre LIS3DSH veya IIS2DLPC)
-- 23.7 İvme verisini okumak ve eğim göstergesi
-- 23.8 Half-duplex (bidirectional) mod
+- 24.1 SPI hattı: SCLK, MOSI, MISO, NSS; master/slave, tam çift yönlü veri değişimi
+- 24.2 CPOL ve CPHA: dört mod ve zamanlama diyagramları (RM0090 alıntısı)
+- 24.3 SPI register'ları: CR1, CR2, SR, DR; BR ön bölücüsü
+- 24.4 NSS yönetimi: yazılım (SSM/SSI) ve donanım
+- 24.5 Gönder-al sırası, TXE/RXNE/BSY bayrakları ve doğru kapatma sırası
+- 24.6 Kart üzerindeki ivmeölçerle konuşmak: datasheet'ten okuma/yazma protokolünü çıkarmak, WHO_AM_I ile çip tespiti (kart revizyonuna göre LIS3DSH veya IIS2DLPC)
+- 24.7 İvme verisini okumak ve eğim göstergesi
+- 24.8 Half-duplex (bidirectional) mod
 - <b>Mini proje:</b> Kartı eğdikçe ilgili yöndeki LED'in yandığı "su terazisi"
 - <b>Mülakat:</b> SPI ile I2C karşılaştırması; CPOL/CPHA soruları; "Birden fazla slave nasıl bağlanır? Daisy chain?"
 
-### Bölüm 24 — I2C
+### Bölüm 25 — I2C
 
-- 24.1 I2C hattı: open-drain, pull-up direnci hesabı, adresleme (7/10 bit)
-- 24.2 START, STOP, ACK/NACK, repeated START, clock stretching, arbitrasyon
-- 24.3 STM32F4 I2C çevre birimi: CR1, CR2, OAR1, DR, SR1, SR2, CCR, TRISE
-- 24.4 CCR ve TRISE hesabı (standart 100 kHz, hızlı 400 kHz)
-- 24.5 Master gönderme ve alma olay sırası (EV5, EV6, EV8...); 1, 2 ve N byte okuma özel durumları
-- 24.6 Register okuma/yazma protokolü: "register adresini yaz → repeated START → oku"
-- 24.7 MPU6050 sürücüsü; I2C bus tarayıcı
-- 24.8 Takılan hattı kurtarmak (bus recovery) ve ES0182 I2C errata'ları
+- 25.1 I2C hattı: open-drain, pull-up direnci hesabı, adresleme (7/10 bit)
+- 25.2 START, STOP, ACK/NACK, repeated START, clock stretching, arbitrasyon
+- 25.3 STM32F4 I2C çevre birimi: CR1, CR2, OAR1, DR, SR1, SR2, CCR, TRISE
+- 25.4 CCR ve TRISE hesabı (standart 100 kHz, hızlı 400 kHz)
+- 25.5 Master gönderme ve alma olay sırası (EV5, EV6, EV8...); 1, 2 ve N byte okuma özel durumları
+- 25.6 Register okuma/yazma protokolü: "register adresini yaz → repeated START → oku"
+- 25.7 MPU6050 sürücüsü; I2C bus tarayıcı
+- 25.8 Takılan hattı kurtarmak (bus recovery) ve ES0182 I2C errata'ları
 - <b>Mini proje:</b> I2C bus tarayıcı + MPU6050 ile eğim ölçer
 - <b>Mülakat:</b> Neden open-drain? Pull-up değeri neye göre seçilir? Clock stretching nedir? "SDA low'da takıldı, ne yaparsın?"
 
-### Bölüm 25 — CAN-Bus Protokolü
+### Bölüm 26 — CAN-Bus Protokolü
 
-- 25.1 CAN'in doğuşu ve kullanım alanları (otomotiv, savunma, endüstri)
-- 25.2 Fiziksel katman: diferansiyel sinyalleşme, CAN_H/CAN_L, 120 Ω sonlandırma, alıcı-verici
-- 25.3 Dominant ve recessive bitler, kablolu-VE (wired-AND)
-- 25.4 Çerçeve yapıları: veri, uzak (remote), hata, aşırı yük; standart (11 bit) ve genişletilmiş (29 bit) ID
-- 25.5 Bit arbitrasyonu: düşük ID neden kazanır?
-- 25.6 Bit stuffing, CRC, ACK alanı
-- 25.7 Bit zamanlaması: time quantum, SYNC/PROP/PHASE1/PHASE2, örnekleme noktası
-- 25.8 Hata yönetimi: TEC/REC sayaçları, error active/passive, bus-off
-- 25.9 CAN FD'ye kısa bakış
+- 26.1 CAN'in doğuşu ve kullanım alanları (otomotiv, savunma, endüstri)
+- 26.2 Fiziksel katman: diferansiyel sinyalleşme, CAN_H/CAN_L, 120 Ω sonlandırma, alıcı-verici
+- 26.3 Dominant ve recessive bitler, kablolu-VE (wired-AND)
+- 26.4 Çerçeve yapıları: veri, uzak (remote), hata, aşırı yük; standart (11 bit) ve genişletilmiş (29 bit) ID
+- 26.5 Bit arbitrasyonu: düşük ID neden kazanır?
+- 26.6 Bit stuffing, CRC, ACK alanı
+- 26.7 Bit zamanlaması: time quantum, SYNC/PROP/PHASE1/PHASE2, örnekleme noktası
+- 26.8 Hata yönetimi: TEC/REC sayaçları, error active/passive, bus-off
+- 26.9 CAN FD'ye kısa bakış
 - <b>Mülakat:</b> Arbitrasyon nasıl çalışır? Neden 120 Ω? Bus-off'tan nasıl çıkılır? CAN ile RS-485 karşılaştırması
 
-### Bölüm 26 — bxCAN Sürücüsü
+### Bölüm 27 — bxCAN Sürücüsü
 
-- 26.1 bxCAN blok şeması: gönderme posta kutuları (mailbox), alma FIFO'ları, filtre bankaları
-- 26.2 Çalışma modları: init, normal, sleep; loopback ve silent modlar
-- 26.3 BTR register'ı ve bit zamanlaması hesabı (500 kbit/s örneği)
-- 26.4 Filtreler: ID/maske modu ve liste modu, 16/32 bit ölçek, FIFO ataması
-- 26.5 Mesaj göndermek: TIxR, TDTxR, TDLxR/TDHxR
-- 26.6 Mesaj almak: RF0R, RIxR; kesmeyle alma
-- 26.7 Önce loopback ile tek kartta, sonra iki düğümle (iki kart veya kart + USB-CAN adaptörü)
-- 26.8 Hata durumlarını izlemek: ESR register'ı
+- 27.1 bxCAN blok şeması: gönderme posta kutuları (mailbox), alma FIFO'ları, filtre bankaları
+- 27.2 Çalışma modları: init, normal, sleep; loopback ve silent modlar
+- 27.3 BTR register'ı ve bit zamanlaması hesabı (500 kbit/s örneği)
+- 27.4 Filtreler: ID/maske modu ve liste modu, 16/32 bit ölçek, FIFO ataması
+- 27.5 Mesaj göndermek: TIxR, TDTxR, TDLxR/TDHxR
+- 27.6 Mesaj almak: RF0R, RIxR; kesmeyle alma
+- 27.7 Önce loopback ile tek kartta, sonra iki düğümle (iki kart veya kart + USB-CAN adaptörü)
+- 27.8 Hata durumlarını izlemek: ESR register'ı
 - <b>Mini proje:</b> İki düğümlü CAN ağı: butona basınca diğer düğümün LED'i yanar; periyodik "heartbeat" mesajı
 - <b>Mülakat:</b> Filtre ayarı canlı soru: "Sadece 0x100–0x10F ID'lerini kabul et"; posta kutusu önceliği
 
@@ -427,90 +439,80 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ## Kısım VI — İleri Düzey Konular
 
-### Bölüm 27 — DMA
+### Bölüm 28 — DMA
 
-- 27.1 DMA neden var? CPU yükünü ölçmek
-- 27.2 STM32F4 DMA mimarisi: DMA1/DMA2, 8 stream, 8 kanal, istek eşleme tablosu (RM0090 alıntısı)
-- 27.3 Register'lar: SxCR, SxNDTR, SxPAR, SxM0AR, SxFCR; LISR/HISR bayrakları
-- 27.4 Bellekten belleğe (M2M) kopyalama ve `memcpy` ile hız karşılaştırması
-- 27.5 Çevre biriminden belleğe: ADC tarama + DMA
-- 27.6 Bellekten çevre birimine: UART TX DMA
-- 27.7 Dairesel mod (circular), yarım/tam transfer kesmeleri, çift tampon (double buffer)
-- 27.8 UART RX DMA + IDLE hattı algılama ile değişken uzunluklu paket alma
-- 27.9 FIFO, burst ve CCM RAM kısıtı
+- 28.1 DMA neden var? CPU yükünü ölçmek
+- 28.2 STM32F4 DMA mimarisi: DMA1/DMA2, 8 stream, 8 kanal, istek eşleme tablosu (RM0090 alıntısı)
+- 28.3 Register'lar: SxCR, SxNDTR, SxPAR, SxM0AR, SxFCR; LISR/HISR bayrakları
+- 28.4 Bellekten belleğe (M2M) kopyalama ve `memcpy` ile hız karşılaştırması
+- 28.5 Çevre biriminden belleğe: ADC tarama + DMA
+- 28.6 Bellekten çevre birimine: UART TX DMA
+- 28.7 Dairesel mod (circular), yarım/tam transfer kesmeleri, çift tampon (double buffer)
+- 28.8 UART RX DMA + IDLE hattı algılama ile değişken uzunluklu paket alma
+- 28.9 FIFO, burst ve CCM RAM kısıtı
 - <b>Mini proje:</b> DMA ile sürekli ADC örnekleme + UART'a blok halinde aktarma (veri kaydedici)
 - <b>Mülakat:</b> DMA ile cache tutarlılığı (Cortex-M7'ye bakış); "DMA transferi bitmeden tamponu değiştirirsen?"; ping-pong buffer
 
-### Bölüm 28 — Fault'lar, Watchdog ve Güvenilir Yazılım
+### Bölüm 29 — Fault'lar, Watchdog ve Güvenilir Yazılım
 
-- 28.1 Fault türleri: HardFault, MemManage, BusFault, UsageFault; ne zaman hangisi oluşur?
-- 28.2 Fault durum register'ları: CFSR (MMFSR, BFSR, UFSR), HFSR, MMFAR, BFAR
-- 28.3 Fault handler yazmak: stack çerçevesinden PC ve LR'yi bulmak, hatalı satıra ulaşmak
-- 28.4 Fault'ları bilerek tetiklemek: sıfıra bölme, hizasız erişim, geçersiz adres, stack taşması
-- 28.5 Bağımsız watchdog (IWDG) ve pencere watchdog'u (WWDG)
-- 28.6 Reset sebebini bulmak (RCC_CSR) ve kaydetmek
-- 28.7 Brown-out reset (BOR), assert stratejisi, savunmacı programlama
+- 29.1 Fault türleri: HardFault, MemManage, BusFault, UsageFault; ne zaman hangisi oluşur?
+- 29.2 Fault durum register'ları: CFSR (MMFSR, BFSR, UFSR), HFSR, MMFAR, BFAR
+- 29.3 Fault handler yazmak: stack çerçevesinden PC ve LR'yi bulmak, hatalı satıra ulaşmak
+- 29.4 Fault'ları bilerek tetiklemek: sıfıra bölme, hizasız erişim, geçersiz adres, stack taşması
+- 29.5 Bağımsız watchdog (IWDG) ve pencere watchdog'u (WWDG)
+- 29.6 Reset sebebini bulmak (RCC_CSR) ve kaydetmek
+- 29.7 Brown-out reset (BOR), assert stratejisi, savunmacı programlama
 - <b>Mini proje:</b> Fault anında register'ları `.noinit` alana yazıp reset sonrası UART'tan rapor eden "kara kutu"
 - <b>Mülakat:</b> "Sahada cihaz kilitleniyor, nasıl debug edersin?"; watchdog'u nerede beslersin (ve nerede beslemezsin); HardFault analizi
 
-### Bölüm 29 — Düşük Güç Modları
+### Bölüm 30 — Düşük Güç Modları
 
-- 29.1 Güç tüketiminin bileşenleri: dinamik ve statik güç, saat ve gerilim etkisi
-- 29.2 Sleep, Stop ve Standby modları (RM0090 PWR alıntısı)
-- 29.3 WFI ve WFE, SLEEPONEXIT
-- 29.4 Uyandırma kaynakları: EXTI, RTC, WKUP pini
-- 29.5 Stop'tan sonra saatleri yeniden kurmak
-- 29.6 JP1 jumper'ı ile akım ölçmek
+- 30.1 Güç tüketiminin bileşenleri: dinamik ve statik güç, saat ve gerilim etkisi
+- 30.2 Sleep, Stop ve Standby modları (RM0090 PWR alıntısı)
+- 30.3 WFI ve WFE, SLEEPONEXIT
+- 30.4 Uyandırma kaynakları: EXTI, RTC, WKUP pini
+- 30.5 Stop'tan sonra saatleri yeniden kurmak
+- 30.6 JP1 jumper'ı ile akım ölçmek
 - <b>Mini proje:</b> Butonla uyanan, ölçüm yapıp tekrar uyuyan düşük güçlü sensör düğümü
 - <b>Mülakat:</b> Pil ömrü hesabı; "Uyku modunda neden hâlâ yüksek akım çekiyorum?" (açık pinler, saatler)
 
-### Bölüm 30 — RTOS Kavramları ve Bağlam Değiştirme
+### Bölüm 31 — RTOS Kavramları ve Bağlam Değiştirme
 
-- 30.1 Süper döngünün sınırları; gerçek zamanlı sistem, katı ve yumuşak gerçek zaman
-- 30.2 Görev (task), zamanlayıcı (scheduler), öncelik tabanlı kesintili (preemptive) zamanlama
-- 30.3 Görev kontrol bloğu (TCB) ve her görevin kendi stack'i
-- 30.4 Cortex-M'de bağlam değiştirme: SysTick, PendSV, SVC ve PSP
-- 30.5 Kendi mini zamanlayıcımızı yazmak (round-robin, 3 görev)
+- 31.1 Süper döngünün sınırları; gerçek zamanlı sistem, katı ve yumuşak gerçek zaman
+- 31.2 Görev (task), zamanlayıcı (scheduler), öncelik tabanlı kesintili (preemptive) zamanlama
+- 31.3 Görev kontrol bloğu (TCB) ve her görevin kendi stack'i
+- 31.4 Cortex-M'de bağlam değiştirme: SysTick, PendSV, SVC ve PSP
+- 31.5 Kendi mini zamanlayıcımızı yazmak (round-robin, 3 görev)
 - <b>Mini proje:</b> 150 satırlık preemptive zamanlayıcı
 - <b>Mülakat:</b> Bağlam değiştirme adım adım; PendSV neden en düşük öncelikte? Görev ile kesme farkı
 
-### Bölüm 31 — FreeRTOS Entegrasyonu
+### Bölüm 32 — FreeRTOS Entegrasyonu
 
-- 31.1 FreeRTOS'u kendi bare-metal projemize eklemek (HAL olmadan): kaynak dosyalar, port, `FreeRTOSConfig.h`
-- 31.2 Görevler: oluşturma, öncelikler, durumlar, `vTaskDelay` ve `vTaskDelayUntil`
-- 31.3 Stack boyutlandırma ve taşma kontrolü (`uxTaskGetStackHighWaterMark`)
-- 31.4 Kuyruklar (queue), semaforlar (binary/counting), mutex'ler
-- 31.5 Öncelik tersine dönmesi (priority inversion) ve öncelik kalıtımı
-- 31.6 Kesme öncelikleri ve `configMAX_SYSCALL_INTERRUPT_PRIORITY`; `FromISR` API'leri
-- 31.7 Heap şemaları (heap_1 ... heap_5) ve statik ayırma
+- 32.1 FreeRTOS'u kendi bare-metal projemize eklemek (HAL olmadan): kaynak dosyalar, port, `FreeRTOSConfig.h`
+- 32.2 Görevler: oluşturma, öncelikler, durumlar, `vTaskDelay` ve `vTaskDelayUntil`
+- 32.3 Stack boyutlandırma ve taşma kontrolü (`uxTaskGetStackHighWaterMark`)
+- 32.4 Kuyruklar (queue), semaforlar (binary/counting), mutex'ler
+- 32.5 Öncelik tersine dönmesi (priority inversion) ve öncelik kalıtımı
+- 32.6 Kesme öncelikleri ve `configMAX_SYSCALL_INTERRUPT_PRIORITY`; `FromISR` API'leri
+- 32.7 Heap şemaları (heap_1 ... heap_5) ve statik ayırma
 - <b>Mini proje:</b> Sensör okuma, işleme ve UART'a yazma görevlerinden oluşan boru hattı (pipeline)
 - <b>Mülakat:</b> Mutex ile binary semafor farkı; Mars Pathfinder öyküsü; deadlock ve önleme
 
-### Bölüm 32 — Thread-Safe Sürücü Tasarımı ve Yazılım Mimarisi
+### Bölüm 33 — Thread-Safe Sürücü Tasarımı ve Yazılım Mimarisi
 
-- 32.1 Yeniden girilebilirlik (reentrancy) ve thread-safety
-- 32.2 Paylaşılan bus'ı korumak: mutex'li I2C/SPI sürücüsü
-- 32.3 Kesme ertelemek (deferred interrupt processing): ISR → semafor/bildirim → görev
-- 32.4 DMA + semafor ile bloklamayan UART sürücüsü
-- 32.5 Katmanlı mimari: donanım soyutlama katmanı (HAL), BSP, sürücü, uygulama
-- 32.6 Arayüz tasarımı: opak tutamaçlar (handle), hata kodları, zaman aşımları
-- 32.7 Olay güdümlü (event-driven) tasarım ve durum makineleri
-- <b>Mini proje:</b> Bölüm 21–27 sürücülerinin RTOS uyumlu sürümleri ile çok sensörlü veri toplayıcı
+- 33.1 Yeniden girilebilirlik (reentrancy) ve thread-safety
+- 33.2 Paylaşılan bus'ı korumak: mutex'li I2C/SPI sürücüsü
+- 33.3 Kesme ertelemek (deferred interrupt processing): ISR → semafor/bildirim → görev
+- 33.4 DMA + semafor ile bloklamayan UART sürücüsü
+- 33.5 Katmanlı mimari: donanım soyutlama katmanı (HAL), BSP, sürücü, uygulama
+- 33.6 Arayüz tasarımı: opak tutamaçlar (handle), hata kodları, zaman aşımları
+- 33.7 Olay güdümlü (event-driven) tasarım ve durum makineleri
+- <b>Mini proje:</b> Bölüm 22–28 sürücülerinin RTOS uyumlu sürümleri ile çok sensörlü veri toplayıcı
 - <b>Mülakat:</b> "Thread-safe bir sürücü tasarla" (tasarım sorusu); reentrant fonksiyon örnekleri
 
 ---
 
 ## Kısım VII — Profesyonel Geliştirme ve Mülakat
-
-### Bölüm 33 — Make, CMake ve GCC Bayrakları
-
-- 33.1 Makefile'ı büyütmek: değişkenler, örüntü kuralları, bağımlılık dosyaları (`-MMD`)
-- 33.2 CMake ile cross-compile: toolchain dosyası, hedefler, Ninja
-- 33.3 GCC uyarıları: `-Wall`, `-Wextra`, `-Werror`, `-Wshadow`, `-Wconversion`
-- 33.4 Mimari bayrakları: `-mcpu=cortex-m4`, `-mthumb`, `-mfpu=fpv4-sp-d16`, `-mfloat-abi=hard`
-- 33.5 Boyut optimizasyonu: `-Os`, `-ffunction-sections`, `-fdata-sections`, `--gc-sections`, `--specs=nano.specs`, LTO
-- 33.6 Debug ve release yapılandırmaları
-- <b>Mülakat:</b> `-O2` ile çalışan kod `-O0`'da çalışıyor ama `-O2`'de bozuluyorsa sebep ne olabilir?
 
 ### Bölüm 34 — Kod Kalitesi: MISRA C, Statik Analiz ve Birim Test
 

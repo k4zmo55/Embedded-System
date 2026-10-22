@@ -1,0 +1,14 @@
+# Makefile.1 — en basit hâli: her dosya için ayrı, açık bir kural (Bölüm 2.3).
+#   make -f Makefile.1
+
+blink.elf: main.o led.o startup.o linker.ld
+	arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -nostdlib -T linker.ld main.o led.o startup.o -o blink.elf
+
+main.o: main.c led.h
+	arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -O0 -g -Wall -Wextra -c main.c -o main.o
+
+led.o: led.c led.h
+	arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -O0 -g -Wall -Wextra -c led.c -o led.o
+
+startup.o: startup.c
+	arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -O0 -g -Wall -Wextra -c startup.c -o startup.o

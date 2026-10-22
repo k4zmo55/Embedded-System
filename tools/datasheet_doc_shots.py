@@ -1,4 +1,4 @@
-"""Bölüm 2 (datasheet ve reference manual okumak) için belge alıntıları.
+"""Bölüm 3 (datasheet ve reference manual okumak) için belge alıntıları.
 
 Kullanım: python tools/datasheet_doc_shots.py [çıktı klasörü]
 """

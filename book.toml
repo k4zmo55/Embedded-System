@@ -16,15 +16,15 @@ preface = "00_preface.md"
 
 [[book.parts]]
 title = "Başlarken"
-chapters = ["01_introduction.md", "02_reading_datasheets.md"]
+chapters = ["01_introduction.md", "02_build_system.md", "03_reading_datasheets.md"]
 
 [[book.parts]]
 title = "Gömülü Sistemler için C"
-chapters = ["03_data_types.md", "04_bitwise_operations.md", "05_keywords.md", "06_pointers.md", "07_structs.md", "08_memory.md", "09_preprocessor.md"]
+chapters = ["04_data_types.md", "05_bitwise_operations.md", "06_keywords.md", "07_pointers.md", "08_structs.md", "09_memory.md", "10_preprocessor.md"]
 
 [[book.parts]]
 title = "Mimari, Derleme ve Açılış"
-chapters = ["10_cortex_m4.md"]
+chapters = ["11_cortex_m4.md"]
 
 # ---------------------------------------------------------------------------
 

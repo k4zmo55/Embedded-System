@@ -1,4 +1,4 @@
-"""Bölüm 7 için terminal görüntüleri.
+"""Bölüm 8 için terminal görüntüleri.
 
 Bütün çıktılar gerçektir: host programları gcc ile derlenip çalıştırılır; ARM'a ait
 yerleşim arm-none-eabi-gdb (ptype /o), assembly ise objdump çıktısından alınır.
@@ -14,8 +14,8 @@ from book import ROOT
 
 set_default_out("images/structs")
 
-CODE = ROOT / "code" / "07_structs"
-PATH = "~/Embedded_System/code/07_structs"
+CODE = ROOT / "code" / "08_structs"
+PATH = "~/Embedded_System/code/08_structs"
 TITLE = f"mehmet@ubuntu: {PATH}"
 MAKE = shutil.which("make") or "mingw32-make"
 

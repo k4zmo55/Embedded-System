@@ -1,4 +1,4 @@
-"""Bölüm 3 için terminal görüntüleri.
+"""Bölüm 4 için terminal görüntüleri.
 
 Bütün çıktılar gerçektir: host programları gcc ile derlenip çalıştırılır, ARM'a ait
 bilgiler arm-none-eabi-gcc ve objdump çıktısından alınır. Host'ta çalıştırılabilir
@@ -15,8 +15,8 @@ from book import ROOT
 
 set_default_out("images/types")
 
-CODE = ROOT / "code" / "03_data_types"
-PATH = "~/Embedded_System/code/03_data_types"
+CODE = ROOT / "code" / "04_data_types"
+PATH = "~/Embedded_System/code/04_data_types"
 TITLE = f"mehmet@ubuntu: {PATH}"
 MAKE = shutil.which("make") or "mingw32-make"
 

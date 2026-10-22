@@ -1,4 +1,4 @@
-"""Bölüm 5 için terminal görüntüleri.
+"""Bölüm 6 için terminal görüntüleri.
 
 Derleme, nm, size, objdump çıktıları ve linker hataları gerçektir. Linker hata
 mesajlarındaki Windows yolları ve geçici dosya adları Ubuntu'daki karşılıklarına
@@ -16,8 +16,8 @@ from book import ROOT
 
 set_default_out("images/keywords")
 
-CODE = ROOT / "code" / "05_keywords"
-PATH = "~/Embedded_System/code/05_keywords"
+CODE = ROOT / "code" / "06_keywords"
+PATH = "~/Embedded_System/code/06_keywords"
 MAKE = shutil.which("make") or "mingw32-make"
 
 
@@ -34,7 +34,7 @@ def linux_paths(ln):
                 r"arm-none-eabi/14\.2\.1/\.\./\.\./\.\./\.\./arm-none-eabi/bin/ld\.exe",
                 "/opt/arm-gnu-toolchain/bin/../arm-none-eabi/bin/ld", ln)
     ln = re.sub(r"C:\\Users\\mehme\\AppData\\Local\\Temp\\(cc\w+)\.o", r"/tmp/\1.o", ln)
-    ln = ln.replace("C:\\Users\\mehme\\Desktop\\Embedded_System\\code\\05_keywords\\linkage/",
+    ln = ln.replace("C:\\Users\\mehme\\Desktop\\Embedded_System\\code\\06_keywords\\linkage/",
                     "").replace("collect2.exe", "collect2")
     return ln
 

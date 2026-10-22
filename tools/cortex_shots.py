@@ -1,4 +1,4 @@
-"""Bölüm 10 için terminal görüntüleri.
+"""Bölüm 11 için terminal görüntüleri.
 
 Derleme, objdump ve nm çıktıları gerçektir. GDB oturumu (09_gdb_modes.png) temsilidir:
 kart bağlı değilken üretildi; adresler modes.elf'in gerçek sembol adreslerinden ve
@@ -15,8 +15,8 @@ from book import ROOT
 
 set_default_out("images/cortex")
 
-CODE = ROOT / "code" / "10_cortex_m4"
-PATH = "~/Embedded_System/code/10_cortex_m4"
+CODE = ROOT / "code" / "11_cortex_m4"
+PATH = "~/Embedded_System/code/11_cortex_m4"
 TITLE = f"mehmet@ubuntu: {PATH}"
 MAKE = shutil.which("make") or "mingw32-make"
 

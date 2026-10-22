@@ -1,4 +1,4 @@
-"""Bölüm 8 için terminal görüntüleri.
+"""Bölüm 9 için terminal görüntüleri.
 
 Bütün çıktılar gerçektir: host programları gcc ile derlenip çalıştırılır; stack kullanımı
 GCC'nin -fstack-usage çıktısından, boyutlar arm-none-eabi-size'dan, kod objdump'tan alınır.
@@ -15,8 +15,8 @@ from book import ROOT
 
 set_default_out("images/memory")
 
-CODE = ROOT / "code" / "08_memory"
-PATH = "~/Embedded_System/code/08_memory"
+CODE = ROOT / "code" / "09_memory"
+PATH = "~/Embedded_System/code/09_memory"
 TITLE = f"mehmet@ubuntu: {PATH}"
 MAKE = shutil.which("make") or "mingw32-make"
 

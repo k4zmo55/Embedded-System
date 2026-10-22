@@ -1,7 +1,7 @@
 /*
  * linker.ld — STM32F407VG için en küçük linker script.
  * Flash 0x0800 0000'dan, SRAM 0x2000 0000'dan başlar (RM0090, bellek haritası).
- * Ayrıntılısı Bölüm 12'de.
+ * Ayrıntılısı Bölüm 13'te.
  */
 ENTRY(Reset_Handler)
 

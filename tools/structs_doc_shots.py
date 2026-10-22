@@ -1,4 +1,4 @@
-"""Bölüm 7 (struct, union, bit-field) için belge alıntıları: C11 yapı/birlik kuralları,
+"""Bölüm 8 (struct, union, bit-field) için belge alıntıları: C11 yapı/birlik kuralları,
 bit-field yerleşimi, union ile tip dönüştürme; AAPCS32 bileşik tipler; RM0090 GPIO ve
 RCC register haritaları.
 

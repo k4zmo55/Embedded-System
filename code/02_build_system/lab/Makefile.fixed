@@ -1,0 +1,17 @@
+# Lab 2.1 çözümü. steps/ klasörüne kopyalayıp dene:
+#   make -f Makefile.fixed
+#
+# Hata 1: tarif satırı boşlukla başlıyordu -> TAB ile başlamalı ("missing separator").
+# Hata 2: OBJS'te led.o yoktu -> linker led_init'i bulamıyordu ("undefined reference").
+
+CC      = arm-none-eabi-gcc
+CFLAGS  = -mcpu=cortex-m4 -mthumb -O0 -g -Wall -Wextra
+LDFLAGS = -mcpu=cortex-m4 -mthumb -nostdlib -T linker.ld
+
+OBJS = main.o led.o startup.o
+
+blink.elf: $(OBJS) linker.ld
+	$(CC) $(LDFLAGS) $(OBJS) -o $@
+
+%.o: %.c led.h
+	$(CC) $(CFLAGS) -c $< -o $@

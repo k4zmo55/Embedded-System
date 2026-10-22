@@ -1,4 +1,4 @@
-"""Bölüm 6 için terminal görüntüleri.
+"""Bölüm 7 için terminal görüntüleri.
 
 Bütün çıktılar gerçektir: host programları gcc ile derlenip çalıştırılır, ARM'a ait
 bilgiler arm-none-eabi-gcc, objdump ve nm çıktısından alınır. Host'ta çalıştırılabilir
@@ -16,8 +16,8 @@ from book import ROOT
 
 set_default_out("images/pointers")
 
-CODE = ROOT / "code" / "06_pointers"
-PATH = "~/Embedded_System/code/06_pointers"
+CODE = ROOT / "code" / "07_pointers"
+PATH = "~/Embedded_System/code/07_pointers"
 TITLE = f"mehmet@ubuntu: {PATH}"
 MAKE = shutil.which("make") or "mingw32-make"
 
@@ -150,7 +150,7 @@ started = False
 for ln in out:
     if ln.startswith(("arm-none-eabi", "C:", "/")) or "file format" in ln:
         if ln.startswith(("arm-none-eabi-objdump", "arm-none-eabi-nm")):
-            lines.append(t(ln.replace("../05_keywords/systick_blink/", ""), DIM))
+            lines.append(t(ln.replace("../06_keywords/systick_blink/", ""), DIM))
         continue
     if ln.startswith("Contents of section"):
         started = True

@@ -1,4 +1,4 @@
-"""Bölüm 9 için terminal görüntüleri.
+"""Bölüm 10 için terminal görüntüleri.
 
 Bütün çıktılar gerçektir: önişlemci çıktısı gcc -E ile, host programları gcc ile derlenip
 çalıştırılarak, ARM'a ait bilgiler arm-none-eabi-gcc, nm ve objdump ile alınır.
@@ -15,8 +15,8 @@ from book import ROOT
 
 set_default_out("images/preproc")
 
-CODE = ROOT / "code" / "09_preprocessor"
-PATH = "~/Embedded_System/code/09_preprocessor"
+CODE = ROOT / "code" / "10_preprocessor"
+PATH = "~/Embedded_System/code/10_preprocessor"
 TITLE = f"mehmet@ubuntu: {PATH}"
 MAKE = shutil.which("make") or "mingw32-make"
 

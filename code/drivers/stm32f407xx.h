@@ -1,5 +1,5 @@
 /*
- * stm32f407xx.h — Kitabın kendi aygıt başlığı (Bölüm 7'de başlar, her çevre birimi
+ * stm32f407xx.h — Kitabın kendi aygıt başlığı (Bölüm 8'de başlar, her çevre birimi
  * bölümünde büyür).
  *
  * Kaynak: RM0090 Rev 22
