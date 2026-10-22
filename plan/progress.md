@@ -14,7 +14,7 @@ Son güncelleme: 2026-10-22
 | | 5 Bit işlemleri | Sadeleştirildi | (bkz. git log) |
 | | 6 `volatile`, `const`, `static`, `extern` | Sadeleştirildi | (bkz. git log) |
 | | 7 İşaretçiler | Sadeleştirildi | (bkz. git log) |
-| | 8 Struct, union, register haritalama | <b>Sadeleştirilecek</b> | 5aa8841 |
+| | 8 Struct, union, register haritalama | Sadeleştirildi | (bkz. git log) |
 | | 9 Bellek yönetimi | <b>Sadeleştirilecek</b> | 72e7f0f |
 | | 10 Önişlemci ve makrolar | <b>Sadeleştirilecek</b> | 11f874d |
 | III — Mimari, Derleme ve Açılış | 11 ARM Cortex-M4 mimarisi | <b>Sadeleştirilecek</b> | b29505f |
@@ -28,7 +28,7 @@ Tam kitap: 11 bölüm + önsöz (`build/Embedded_System.pdf`). Bölüm 2 kontrol
 
 > <b>Kullanıcı talimatı (2026-10-22):</b> Bölüm 5–11'in hepsini onay beklemeden art arda sadeleştir. Her bölümden sonra commit at ve bu tabloyu güncelle. Oturum/token biterse bir sonraki oturumda tablodaki ilk "Sadeleştirilecek" bölümden devam et. Hepsi bitince kullanıcıya PDF listesini ver, sonra Bölüm 12'ye geç.
 >
-> Açık düzeltmeler (ilgili bölüm sadeleştirilirken yapılacak): Bölüm 8:72 artık olmayan 4.5 AAPCS hizalama tablosuna atıf yapıyor.
+> Açık düzeltmeler (ilgili bölüm sadeleştirilirken yapılacak): 
 
 
 1. Kullanıcının Bölüm 2 düzeltmelerini işle.

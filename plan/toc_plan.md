@@ -183,16 +183,14 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ### Bölüm 8 — Struct, Union, Bit-field ve Register Haritalama
 
-- 8.1 Yapılar (struct) ve `typedef`
-- 8.2 Hizalama (alignment) ve dolgu (padding): `sizeof` neden beklenenden büyük çıkar; `offsetof`
-- 8.3 Paketleme (`__attribute__((packed))`) ve Cortex-M4'te hizasız erişimin bedeli
-- 8.4 Birlikler (union): aynı belleğe farklı bakış, protokol paketleri, tip dönüştürme (type punning)
-- 8.5 Bit-field'lar ve register haritalamada neden tehlikeli olduğu (sıra, genişlik ve erişim derleyiciye bağlı)
-- 8.6 Struct overlay ile register haritalama: `GPIO_TypeDef`, `__IO`, ayrılmış (reserved) alanlar
-- 8.7 Kendi `stm32f407xx.h` başlığımızı yazmak: GPIO ve RCC register yapıları, taban adresleri, `_Static_assert` ile ofset doğrulama
-- 8.8 CMSIS aygıt başlığıyla karşılaştırma
-- <b>Mini proje:</b> Sensör paketi ayrıştırıcı (union + struct) ve struct overlay'li LED sürücüsü
-- <b>Mülakat:</b> "Bu struct'ın `sizeof`'u kaç?" (5–6 klasik örnek); "Bit-field'ı register için kullanır mısın?"; struct'ı ağ üzerinden göndermenin tehlikeleri
+- 8.1 Yapılar ve `typedef`; adlı ilk değer, `const` işaretçiyle geçirme
+- 8.2 Hizalama ve dolgu; alanları sıralamak, `offsetof`, GDB `ptype /o`
+- 8.3 Paketleme ve bedeli
+- 8.4 Birlikler; etiketli birlik
+- 8.5 Bit-field'lar register'lar için neden kullanılmaz
+- 8.6 Struct overlay ve kendi `stm32f407xx.h` başlığımız; `RESERVED` alanları, `_Static_assert`; CMSIS başlığıyla ilişkisi
+- <b>Mini proje:</b> Kendi başlığımızla, sayısal adressiz LED sürücüsü
+- <b>Mülakat:</b> "Bu struct'ın `sizeof`'u kaç?"; "Bit-field'ı register için kullanır mısın?"; struct'ı UART'tan göndermenin tehlikeleri; HAL'siz register erişimi
 
 ### Bölüm 9 — Bellek Yönetimi: Stack, Heap ve Statik Bellek
 
@@ -380,7 +378,7 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 - 23.1 Kesme tabanlı alma ve gönderme: RXNEIE, TXEIE
 - 23.2 Dairesel tampon (circular / ring buffer): baş/kuyruk indeksleri, dolu/boş ayrımı, 2'nin kuvveti boyut
 - 23.3 Tek üretici-tek tüketici için kilitsiz (lock-free) tampon ve `volatile`
-- 23.4 Satır tabanlı komut ayrıştırma
+- 23.4 Satır tabanlı komut ayrıştırma; ikili paket ayrıştırıcı (sync, uzunluk, checksum; byte byte ve union ile, Bölüm 8'den taşındı)
 - 23.5 Overrun'ı önlemek ve hata yönetimi
 - <b>Mini proje:</b> Komut satırı arayüzü (CLI): `help`, `led`, `adc`, `reg read/write`
 - <b>Mülakat:</b> Canlı kodlama klasiği: ring buffer'ı tahtaya yaz; ISR ile ana döngü arasında veri paylaşımı

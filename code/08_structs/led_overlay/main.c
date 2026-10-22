@@ -42,7 +42,7 @@ static void delay(volatile uint32_t n)
 int main(void)
 {
     RCC->AHB1ENR |= RCC_AHB1ENR_GPIODEN_Msk;      /* GPIOD saati */
-    (void)RCC->AHB1ENR;                           /* ES0182 2.2.13: bir okuma bekle */
+    (void)RCC->AHB1ENR;                           /* saat açıldıktan sonra kısa bekleme (ES0182 2.2.13) */
 
     for (uint32_t i = 0; i < NUM_LEDS; i++) {
         led_init(&leds[i]);
