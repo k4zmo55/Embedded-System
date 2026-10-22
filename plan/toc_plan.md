@@ -206,14 +206,14 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ### Bölüm 10 — Önişlemci, Makrolar ve Inline Fonksiyonlar
 
-- 10.1 Önişlemcinin işi: `#include`, `#define`, `gcc -E` ile çıktıyı görmek
-- 10.2 Nesne ve fonksiyon benzeri makrolar; parantez tuzakları, yan etkili argümanlar (`SQUARE(i++)`)
+- 10.1 Önişlemcinin işi: `gcc -E`, `#include`
+- 10.2 Nesne ve fonksiyon benzeri makrolar; parantez, çift değerlendirme, yan etkili argüman
 - 10.3 Çok satırlı makrolarda `do { } while (0)`
-- 10.4 `#` ve `##` operatörleri; X-macro tekniği (hata kodu tabloları, register listeleri)
-- 10.5 Koşullu derleme: `#if`, `#ifdef`, debug/release, kart seçimi; include guard ve `#pragma once`
-- 10.6 `static inline` fonksiyonlar ve makrolarla karşılaştırma
-- 10.7 `_Static_assert`, `__FILE__`/`__LINE__` ile `assert`
-- 10.8 GCC öznitelikleri: `weak`, `section`, `aligned`, `packed`, `used`, `naked`, `always_inline`
+- 10.4 `#` ve `##`; X-macro
+- 10.5 Koşullu derleme; include guard
+- 10.6 `static inline` fonksiyonlar ve makrolar
+- 10.7 `_Static_assert`, `__FILE__`/`__LINE__` ile `ASSERT`
+- 10.8 GCC öznitelikleri: `weak`, `section`, `aligned`, `packed`, `used`, `naked`
 - <b>Mini proje:</b> X-macro ile hata kodu ve log sistemi
 - <b>Mülakat:</b> "`#define MIN(a,b)` yaz ve hatalarını söyle"; makro mu inline mı; "Bir yıldaki saniye sayısını makroyla yaz" (taşma tuzağı)
 
