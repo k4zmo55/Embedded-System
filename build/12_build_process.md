@@ -192,7 +192,7 @@ Bu üç dosya da `-Wall -Wextra` ile <b>uyarısız</b> derleniyor. Uyarıları h
 | `-mfloat-abi=hard` | `float` işlemleri için FPU komutlarını kullan ([11.9](11_cortex_m4.md#119-fpuyu-açmak)) |
 | `--specs=nano.specs` | C kütüphanesinin küçük sürümünü (newlib-nano) kullan; `printf` gibi fonksiyonlar gerektiğinde |
 
-Kitaptaki programlar şimdiye kadar C kütüphanesini hiç kullanmadı (`-nostdlib`). Bölüm 13'te `printf`'i kullanmak için newlib-nano'yu ekleyeceğiz.
+Kitaptaki programlar şimdiye kadar C kütüphanesini hiç kullanmadı (`-nostdlib`). [Bölüm 13](13_linker_startup.md)'te `printf`'i kullanmak için newlib-nano'yu ekleyeceğiz.
 
 ---
 
@@ -509,4 +509,4 @@ return x * 0.5f;                        /* f soneki: hesap float'ta */
 
 ---
 
-[← Bölüm 11: ARM Cortex-M4 Mimarisi](11_cortex_m4.md) · [İçindekiler](README.md)
+[← Bölüm 11: ARM Cortex-M4 Mimarisi](11_cortex_m4.md) · [İçindekiler](README.md) · [Bölüm 13: Linker Script ve Startup: İleri Konular →](13_linker_startup.md)

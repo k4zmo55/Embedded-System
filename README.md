@@ -32,6 +32,7 @@ Gömülü yazılıma sıfırdan başlayanlar için adım adım bir rehber: göm�
 
 - [Bölüm 11 — ARM Cortex-M4 Mimarisi](build/11_cortex_m4.md)
 - [Bölüm 12 — Derleme Süreci ve Bellek Haritası](build/12_build_process.md)
+- [Bölüm 13 — Linker Script ve Startup: İleri Konular](build/13_linker_startup.md)
 
 ## Bu Repo Nasıl Çalışır?
 

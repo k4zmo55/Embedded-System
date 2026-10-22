@@ -249,14 +249,15 @@ Kitap boyunca tek bir sürücü kütüphanesi büyür: `code/drivers/` altında 
 
 ### Bölüm 13 — Linker Script ve Startup: İleri Konular
 
-- 13.1 Map dosyasını okumak; `--gc-sections` neyi attı?
-- 13.2 Özel yerleşimler: RAM'de çalışan fonksiyon, CCM'ye veri, `.noinit`, heap ve stack bölgeleri
-- 13.3 Açılış: BOOT pinleri, sistem bootloader'ı, VTOR ile vektör tablosunu taşımak
-- 13.4 Bütün IRQ'larıyla vektör tablosu (RM0090 vektör tablosu), `SystemInit`, FPU'yu açmak (CPACR)
-- 13.5 Assembly startup (`startup.s`) ile karşılaştırma
-- 13.6 newlib-nano, `__libc_init_array`, syscalls (`_sbrk`, `_write`); GDB ile reset'ten `main`'e yürümek
-- <b>Mini proje:</b> `.noinit` sayaçla "kaç kez reset oldum?"; RAM'den çalışan fonksiyon
-- <b>Mülakat:</b> `const` dizi nereye yerleşir; `main`'den dönülürse ne olur; vektör tablosu taşınabilir mi?
+- 13.1 Map dosyası, `--print-memory-usage`
+- 13.2 Özel yerleşimler: `.ramfunc` (ve linker köprüsü), `.ccmram`, `.noinit`, heap alanı ve `ASSERT`
+- 13.3 Bütün IRQ'larıyla vektör tablosu (RM0090 Table 62, `tools/gen_startup.py`), weak `SystemInit`, FPU; `startup.s` bir not olarak
+- 13.4 Açılış: BOOT pinleri, ST bootloader'ı, VTOR ile tabloyu taşımak
+- 13.5 newlib-nano, `-nostartfiles`, kendi `syscalls.c`'miz (`_sbrk`, `_write`); `__libc_init_array` bir not olarak
+- <b>Mini proje:</b> `.noinit` sayaçla "kaç kez reset oldum?"
+- <b>Lab:</b> nereye yerleşir? (tablo), vektör tablosunu RAM'e taşımak (VTOR), kendi `SystemInit`'in
+- <b>Mülakat:</b> `const` dizi nereye yerleşir; `main`'den dönülürse ne olur; vektör tablosu taşınabilir mi; `.noinit`; newlib-nano; RAM'den kod
+- GDB ile reset'ten `main`'e yürümek Bölüm 35'e bırakıldı.
 
 ---
 

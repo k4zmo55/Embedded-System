@@ -28,3 +28,4 @@
 
 - [Bölüm 11 — ARM Cortex-M4 Mimarisi](11_cortex_m4.md)
 - [Bölüm 12 — Derleme Süreci ve Bellek Haritası](12_build_process.md)
+- [Bölüm 13 — Linker Script ve Startup: İleri Konular](13_linker_startup.md)

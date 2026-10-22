@@ -463,7 +463,7 @@ flash: $(PROG).elf
 | `-ffreestanding` | Standart C kütüphanesi ve işletim sistemi yok; `main` özel muamele görmez |
 | `-nostdlib` | Standart kütüphaneyi ve hazır startup dosyalarını bağlama; her şey bizim |
 | `-T linker.ld` | Bizim linker script'imizi kullan |
-| `-Wl,-Map=blink.map` | Neyin nereye yerleştiğini gösteren map dosyasını üret (Bölüm 13) |
+| `-Wl,-Map=blink.map` | Neyin nereye yerleştiğini gösteren map dosyasını üret ([Bölüm 13](13_linker_startup.md)) |
 
 ---
 
@@ -893,5 +893,5 @@ Konuşarak yaz: "Önce saati açıyorum, çünkü STM32'de çevre birimleri saat
 <b>Çevrim içi</b>
 
 - [Embedded Artistry](https://embeddedartistry.com/): gömülü yazılım makaleleri ve terimler sözlüğü
-- [Interrupt (Memfault) blogu](https://interrupt.memfault.com/): "Zero to main()" yazı dizisi (Bölüm 13 ile birlikte okunmalı)
+- [Interrupt (Memfault) blogu](https://interrupt.memfault.com/): "Zero to main()" yazı dizisi ([Bölüm 13](13_linker_startup.md) ile birlikte okunmalı)
 - [Arm Developer: Cortex-M karşılaştırma tablosu](https://developer.arm.com/Processors)

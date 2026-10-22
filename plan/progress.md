@@ -18,16 +18,16 @@ Son güncelleme: 2026-10-22
 | | 9 Bellek yönetimi | Sadeleştirildi, onaylandı | (bkz. git log) |
 | | 10 Önişlemci ve makrolar | Sadeleştirildi, onaylandı | (bkz. git log) |
 | III — Mimari, Derleme ve Açılış | 11 ARM Cortex-M4 mimarisi | Sadeleştirildi, onaylandı | (bkz. git log) |
-| | 12 Derleme süreci ve bellek haritası | <b>Kontrol bekliyor</b> | (bkz. git log) |
-| | 13 Linker script ve startup: ileri konular | <b>Sıradaki</b> | — |
-| IV — Temel Çevre Birimleri | 14 RCC (ilk sürücü bölümü) | Bekliyor | — |
+| | 12 Derleme süreci ve bellek haritası | Onaylandı | dbbdab4 |
+| | 13 Linker script ve startup: ileri konular | <b>Kontrol bekliyor</b> | (bkz. git log) |
+| IV — Temel Çevre Birimleri | 14 RCC (ilk sürücü bölümü) | <b>Sıradaki</b> | — |
 
-Tam kitap: 12 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş bölümlerin kontrol PDF'leri: `build/review/Embedded_System_Bolum_04.pdf` … `_11.pdf`. Bölüm 4–11 toplamı 60 229 kelimeden 29 575'e indi (~%51).
+Tam kitap: 13 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş bölümlerin kontrol PDF'leri: `build/review/Embedded_System_Bolum_04.pdf` … `_11.pdf`. Bölüm 4–11 toplamı 60 229 kelimeden 29 575'e indi (~%51).
 
 ## Sıradaki adımlar
 
-1. Kullanıcının Bölüm 12 düzeltmelerini işle (`build/review/Embedded_System_Bolum_12.pdf`).
-2. Bölüm 13'e başla (linker script ve startup: ileri konular; plandaki 13.x maddeleri). `python tools/link_chapter.py 13 13_... "Mimari, Derleme ve Açılış"`; araç CRLF yüzünden book.toml'ü güncellemeyebilir, `grep` ile kontrol et. Yeni bölümler de sade tarzda yazılır: bir kavram ilk kullanıldığı yerde, kullanıldığı kadar; bölüm sonu kısımları 3–6 madde.
+1. Kullanıcının Bölüm 13 düzeltmelerini işle (`build/review/Embedded_System_Bolum_13.pdf`).
+2. Bölüm 14'e (RCC) başla: Kısım IV'ün ilk bölümü; `python tools/link_chapter.py 14 14_... "Temel Çevre Birimleri"` (yeni kısım: book.toml'e `[[book.parts]]` elle eklenebilir). Bölüm 14, `code/13_linker_startup/common/` linker.ld ve startup.c'yi temel alabilir; kendi `SystemInit`'i (168 MHz) yazılacak (13.3'te söz verildi).
 3. Sonraki bölümleri yazarken `plan/toc_plan.md`'deki "(Bölüm N'den taşındı)" notlarına bak: Bölüm 4–11'den çıkarılan konular orada (ADC 21, SPI 24, UART 23, kritik bölge 16, DMA 28, fault 29, RTOS 31).
 4. GitHub: `github.com/k4zmo55/Embedded_System` deposu henüz yok. Kullanıcı boş depoyu açınca `git push -u origin main`.
 
@@ -49,6 +49,8 @@ Tam kitap: 12 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş
 5. Önsöz haritasını ve `plan/toc_plan.md`'yi elle güncelle; `python tools/book.py build`.
 
 ## Biriken notlar
+
+- Bölüm 13: `code/13_linker_startup/common/` (tam vektör tablosu, SystemInit, .ramfunc/.noinit/.ccmram/heap, syscalls.c) sonraki bölümlerin temeli olabilir. Görseller: `tools/linkstart_shots.py`, `tools/linkstart_doc_shots.py`; startup üretici `tools/gen_startup.py`. `-ffreestanding` olmadan `-O2 -nostdlib` Reset_Handler'daki döngüleri memcpy/memset'e çevirip bağlamayı bozuyor.
 
 - 2026-10-22: Yeni Bölüm 2 (make, Makefile, CMake, linker.ld, startup.c) eklendi; eski 2–32 bir kaydı. Eski 33 (Make/CMake) kaldırıldı, GCC bayrakları yeni 12'ye taşındı. Yeni numaralar: Datasheet 3, C 4–10, Cortex 11, derleme 12, linker/startup ileri 13, RCC 14, GPIO 15, NVIC 16, EXTI 17, SysTick 18, TIM 19, PWM 20, ADC 21, UART 22–23, SPI 24, I2C 25, CAN 26–27, DMA 28, fault 29, düşük güç 30, RTOS 31–33, kod kalitesi 34, GDB 35, mülakat 36.
 - `code/02_build_system/template/` proje şablonu (Makefile + CMakeLists + toolchain + linker + startup). Sonraki bölümlerde yeni projeler bundan kurulabilir. `code/06_keywords/common/` ve `code/09_memory/common/linker.ld` eski bölümlerde hâlâ kullanılıyor.
