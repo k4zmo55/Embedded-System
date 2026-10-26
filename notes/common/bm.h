@@ -114,4 +114,28 @@ static inline void bm_dsb(void) { __asm__ volatile("dsb" ::: "memory"); }
 static inline void bm_dsb(void) { }         /* host testlerinde etkisiz */
 #endif
 
+/* ------------------------------------------------------------------ */
+/* Kısa kritik bölge                                                   */
+/* ------------------------------------------------------------------ */
+/*
+ * Kesmeleri kapat, eski PRIMASK'i döndür; bm_irq_restore ile geri yükle.
+ * İç içe çağrılabilir: dıştaki bölge kesmeleri kapalı bulursa kapalı bırakır.
+ *   uint32_t k = bm_irq_save();  ... ;  bm_irq_restore(k);
+ */
+#if defined(__arm__)
+static inline uint32_t bm_irq_save(void)
+{
+    uint32_t primask;
+    __asm__ volatile("mrs %0, primask\n\tcpsid i" : "=r"(primask) :: "memory");
+    return primask;
+}
+static inline void bm_irq_restore(uint32_t primask)
+{
+    __asm__ volatile("msr primask, %0" :: "r"(primask) : "memory");
+}
+#else
+static inline uint32_t bm_irq_save(void) { return 0u; }
+static inline void bm_irq_restore(uint32_t primask) { (void)primask; }
+#endif
+
 #endif /* BM_H */

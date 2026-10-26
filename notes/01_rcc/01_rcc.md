@@ -166,6 +166,7 @@ bm_status_t xxx_init(const xxx_t *dev, const xxx_config_t *cfg)
 | `bm_wait(reg, mask, expect, loops)` | `(reg & mask) == expect` olana kadar en çok `loops` tur bekle; `BM_OK` ya da `BM_ETIMEOUT` |
 | `bm_wait_set` / `bm_wait_clear` | Bitin 1 ya da 0 olmasını bekle |
 | `bm_dsb()` | `DSB` bariyeri (host'ta boş) |
+| `bm_irq_save()` / `bm_irq_restore(k)` | Kısa kritik bölge: kesmeleri kapat, eski PRIMASK'i geri yükle (Not 2'de eklendi) |
 | `BM_CHECK(koşul, hata)` | Koşul tutmazsa hata koduyla dön |
 | `bm_status_t` | `BM_OK`, `BM_ETIMEOUT`, `BM_EINVAL`, `BM_EBUSY` |
 
