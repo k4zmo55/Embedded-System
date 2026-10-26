@@ -164,7 +164,7 @@ def is_external(target):
 
 def find_orphans(listed):
     skip_dirs = {".git", ".claude", "build", "chapters", "sources", "node_modules", ".vscode",
-                 "plan", "code"}
+                 "plan", "code", "notes"}
     out = []
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d not in skip_dirs]

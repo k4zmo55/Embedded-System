@@ -53,6 +53,13 @@ Tam kitap: 18 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş
 4. Ekleri kontrol et: numara değişince "'de/'te", "'in/'nın" ekleri bozulur (linkli referanslar dahil). "[Bölüm N](..) ve M" gibi linksiz ikinci numaraları elle düzelt.
 5. Önsöz haritasını ve `plan/toc_plan.md`'yi elle güncelle; `python tools/book.py build`.
 
+## Bare-metal çalışma notları (`notes/`, kitaptan ayrı)
+
+Kullanıcı isteği (2026-10-26): her çevre birimi için ayrıntılı not + o birimin bare-metal yardımcı kodu + sorular + projeler. Sıra: RCC (bitti, kontrol bekliyor) → GPIO (sıradaki) → ...
+- Her not kendi klasöründe: `notes/01_rcc/` = `01_rcc.md` + `01_rcc.pdf` + `code/` (rcc_helper, host testi, 2 örnek). Ortak `notes/common/bm.h`. PDF: `python tools/note_pdf.py notes/01_rcc/01_rcc.md` (PDF notun yanına yazılır ve git'e girer).
+- `book.py` `find_orphans` `notes/`'u atlıyor. Notlar kitabın `code/drivers/`'ını değiştirmez, üstüne kurulur.
+- Bulunan sorun: `code/drivers/rcc.c` `rcc_init()` yavaşlarken APB bölücülerini SW'den önce yazıyor (PCLK1 kısa süre sınır üstü). Notta 10.1 ve K6'da anlatıldı; kitap sürücüsü henüz düzeltilmedi.
+
 ## Biriken notlar
 
 - Bölüm 18: `code/drivers/systick.{h,c}` (ms arayüzü, tick_hz 1000'i bölmeli, `systick_reload_for` saf), `sched.{h,c}` (zaman parametre, host testli). `stm32f407xx.h`'e SysTick_TypeDef. Görseller: `tools/systick_shots.py`, `tools/systick_doc_shots.py`. SysTick_Handler'ı systick.c tanımlıyor: systick.c'yi bağlayan proje kendi SysTick_Handler'ını yazamaz (on_tick kullanılır).
