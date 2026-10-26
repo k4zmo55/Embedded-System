@@ -55,7 +55,7 @@ Tam kitap: 18 bölüm + önsöz (`build/Embedded_System.pdf`). Sadeleştirilmiş
 
 ## Bare-metal çalışma notları (`notes/`, kitaptan ayrı)
 
-Kullanıcı isteği (2026-10-26): her çevre birimi için ayrıntılı not + o birimin bare-metal yardımcı kodu + sorular + projeler. Sıra: RCC (bitti, kontrol bekliyor) → GPIO (bitti, kontrol bekliyor: `notes/02_gpio/`, gpio_helper + 2 örnek; bm.h'ye bm_irq_save/restore eklendi) → sıradaki birim (NVIC/EXTI ya da kullanıcının seçimi).
+Kullanıcı isteği (2026-10-26): her çevre birimi için ayrıntılı not + o birimin bare-metal yardımcı kodu + sorular + projeler. Sıra: RCC (onaylandı 2026-10-26) → GPIO (bitti, kontrol bekliyor: `notes/02_gpio/`, gpio_helper + 2 örnek; bm.h'ye bm_irq_save/restore eklendi) → sıradaki birim (NVIC/EXTI ya da kullanıcının seçimi).
 - Her not kendi klasöründe: `notes/01_rcc/` = `01_rcc.md` + `01_rcc.pdf` + `code/` (rcc_helper, host testi, 2 örnek). Ortak `notes/common/bm.h`. PDF: `python tools/note_pdf.py notes/01_rcc/01_rcc.md` (PDF notun yanına yazılır ve git'e girer).
 - `book.py` `find_orphans` `notes/`'u atlıyor. Notlar kitabın `code/drivers/`'ını değiştirmez, üstüne kurulur.
 - Bulunan sorun: `code/drivers/rcc.c` `rcc_init()` yavaşlarken APB bölücülerini SW'den önce yazıyor (PCLK1 kısa süre sınır üstü). Notta 10.1 ve K6'da anlatıldı; kitap sürücüsü henüz düzeltilmedi.
